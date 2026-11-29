@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Mon espace client | Vesubia Card Store</title>
 
     <link rel="icon" type="image/png" href="images/logo/logop.png">
@@ -29,29 +30,44 @@
 
     <a href="index.html" class="brand">
         <img src="images/logo/logom.png" alt="Logo Vesubia Card Store">
+
         <span class="brand-name">
             <strong>VESUBIA</strong>
             <small>CARD STORE</small>
         </span>
     </a>
 
-    <button class="menu-toggle" id="menu-toggle"
-            type="button" aria-label="Ouvrir le menu"
-            aria-expanded="false" aria-controls="main-nav">
+    <button class="menu-toggle"
+            id="menu-toggle"
+            type="button"
+            aria-label="Ouvrir le menu"
+            aria-expanded="false"
+            aria-controls="main-nav">
         <span></span>
         <span></span>
         <span></span>
     </button>
 
     <nav class="main-nav" id="main-nav">
+
         <a href="index.html">Accueil</a>
         <a href="boutique.html">Boutique</a>
         <a href="cartes-rares.html">Cartes rares</a>
         <a href="histoire.html">Notre histoire</a>
         <a href="contact.html">Contact</a>
-        <a href="connexion.html"><i class="fa-regular fa-user"></i> Mon compte</a>
-        <a href="avis.html" class="header-avis-btn"><span>★</span> Avis</a>
-        <a href="favoris.html" aria-label="Favoris"><i class="fa-regular fa-heart"></i></a>
+
+        <a href="connexion.html">
+            <i class="fa-regular fa-user"></i> Mon compte
+        </a>
+
+        <a href="avis.html" class="header-avis-btn">
+            <span>★</span> Avis
+        </a>
+
+        <a href="favoris.html" aria-label="Favoris">
+            <i class="fa-regular fa-heart"></i>
+        </a>
+
     </nav>
 
 </header>
@@ -62,14 +78,20 @@
     <div class="dashboard-container">
 
         <div class="dashboard-welcome">
-            <span class="dashboard-eyebrow">ESPACE COLLECTIONNEUR</span>
+
+            <span class="dashboard-eyebrow">
+                ESPACE COLLECTIONNEUR
+            </span>
 
             <h1>
                 Bienvenue,
                 <span id="customer-name">Collectionneur</span>
             </h1>
 
-            <p>Retrouvez ici toutes les informations de votre compte Vesubia.</p>
+            <p>
+                Retrouvez ici toutes les informations de votre compte Vesubia.
+            </p>
+
         </div>
 
 
@@ -77,12 +99,17 @@
 
             <div class="dashboard-card"
                  onclick="window.location.href='favoris.html'"
-                 role="link" tabindex="0"
-                 onkeydown="if(event.key==='Enter')window.location.href='favoris.html'">
+                 role="link"
+                 tabindex="0"
+                 onkeydown="if(event.key==='Enter') window.location.href='favoris.html'">
 
                 <i class="fa-regular fa-heart"></i>
+
                 <h3>Mes favoris</h3>
-                <p>Gardez vos cartes préférées à portée de main.</p>
+
+                <p>
+                    Gardez vos cartes préférées à portée de main.
+                </p>
 
             </div>
 
@@ -91,17 +118,42 @@
 
         <!-- MES RESERVATIONS -->
 
-        <section class="dashboard-section" id="reservations-section">
+        <section class="dashboard-section"
+                 id="reservations-section">
 
             <h2>
                 <i class="fa-solid fa-ticket"></i>
                 Mes réservations
             </h2>
 
-            <p>Retrouvez vos demandes de réservation et leur état d'avancement.</p>
+            <p>
+                Retrouvez vos demandes de réservation et leur état d'avancement.
+            </p>
 
             <div id="customer-reservations">
                 <p>Chargement de vos réservations...</p>
+            </div>
+
+        </section>
+
+
+        <!-- MES RENDEZ-VOUS -->
+
+        <section class="dashboard-section"
+                 id="appointments-section">
+
+            <h2>
+                <i class="fa-regular fa-calendar"></i>
+                Mes rendez-vous
+            </h2>
+
+            <p>
+                Consultez vos rendez-vous avec la boutique
+                et gérez vos disponibilités.
+            </p>
+
+            <div id="customer-appointments">
+                <p>Chargement de vos rendez-vous...</p>
             </div>
 
         </section>
@@ -116,33 +168,63 @@
                 Mon profil
             </h2>
 
-            <p>Consultez et modifiez vos informations personnelles.</p>
+            <p>
+                Consultez et modifiez vos informations personnelles.
+            </p>
 
             <form id="profile-form" class="profile-form">
 
                 <div class="profile-field">
-                    <label for="profile-first-name">Prénom</label>
-                    <input type="text" id="profile-first-name" required>
+
+                    <label for="profile-first-name">
+                        Prénom
+                    </label>
+
+                    <input type="text"
+                           id="profile-first-name"
+                           required>
+
                 </div>
 
                 <div class="profile-field">
-                    <label for="profile-last-name">Nom</label>
-                    <input type="text" id="profile-last-name" required>
+
+                    <label for="profile-last-name">
+                        Nom
+                    </label>
+
+                    <input type="text"
+                           id="profile-last-name"
+                           required>
+
                 </div>
 
                 <div class="profile-field profile-email">
-                    <label for="profile-email">Adresse e-mail</label>
-                    <input type="email" id="profile-email" disabled>
+
+                    <label for="profile-email">
+                        Adresse e-mail
+                    </label>
+
+                    <input type="email"
+                           id="profile-email"
+                           disabled>
+
                 </div>
 
                 <div class="profile-actions">
 
-                    <button type="submit" class="dashboard-button" id="save-profile">
+                    <button type="submit"
+                            class="dashboard-button"
+                            id="save-profile">
+
                         <i class="fa-solid fa-floppy-disk"></i>
                         Enregistrer mes modifications
+
                     </button>
 
-                    <p id="profile-message" class="dashboard-message" role="status"></p>
+                    <p id="profile-message"
+                       class="dashboard-message"
+                       role="status">
+                    </p>
 
                 </div>
 
@@ -160,11 +242,17 @@
                 Sécurité
             </h2>
 
-            <p>Vous êtes connecté à votre espace personnel.</p>
+            <p>
+                Vous êtes connecté à votre espace personnel.
+            </p>
 
-            <button type="button" id="logout-button" class="dashboard-logout">
+            <button type="button"
+                    id="logout-button"
+                    class="dashboard-logout">
+
                 <i class="fa-solid fa-right-from-bracket"></i>
                 Me déconnecter
+
             </button>
 
         </section>
@@ -175,22 +263,48 @@
 
 
 <footer class="site-footer">
-    <p>© 2026 <strong>VESUBIA CARD STORE</strong> — Tous droits réservés.</p>
+
+    <p>
+        © 2026 <strong>VESUBIA CARD STORE</strong>
+        — Tous droits réservés.
+    </p>
+
 </footer>
 
 
 <script>
+
 document.addEventListener("DOMContentLoaded", async () => {
 
-    const firstNameInput = document.getElementById("profile-first-name");
-    const lastNameInput = document.getElementById("profile-last-name");
-    const emailInput = document.getElementById("profile-email");
-    const customerName = document.getElementById("customer-name");
-    const profileMessage = document.getElementById("profile-message");
-    const saveButton = document.getElementById("save-profile");
-    const profileForm = document.getElementById("profile-form");
-    const logoutButton = document.getElementById("logout-button");
-    const reservationsContainer = document.getElementById("customer-reservations");
+    const firstNameInput =
+        document.getElementById("profile-first-name");
+
+    const lastNameInput =
+        document.getElementById("profile-last-name");
+
+    const emailInput =
+        document.getElementById("profile-email");
+
+    const customerName =
+        document.getElementById("customer-name");
+
+    const profileMessage =
+        document.getElementById("profile-message");
+
+    const saveButton =
+        document.getElementById("save-profile");
+
+    const profileForm =
+        document.getElementById("profile-form");
+
+    const logoutButton =
+        document.getElementById("logout-button");
+
+    const reservationsContainer =
+        document.getElementById("customer-reservations");
+
+    const appointmentsContainer =
+        document.getElementById("customer-appointments");
 
 
     // =========================================
@@ -198,17 +312,31 @@ document.addEventListener("DOMContentLoaded", async () => {
     // =========================================
 
     if (typeof supabaseClient === "undefined") {
-        reservationsContainer.textContent = "Connexion à Supabase impossible.";
-        profileMessage.textContent = "Connexion à Supabase impossible.";
+
+        reservationsContainer.textContent =
+            "Connexion à Supabase impossible.";
+
+        appointmentsContainer.textContent =
+            "Connexion à Supabase impossible.";
+
+        profileMessage.textContent =
+            "Connexion à Supabase impossible.";
+
         return;
     }
 
-    const { data, error } = await supabaseClient.auth.getUser();
+
+    const { data, error } =
+        await supabaseClient.auth.getUser();
+
 
     if (error || !data.user) {
+
         window.location.replace("connexion.html");
         return;
+
     }
+
 
     let user = data.user;
 
@@ -219,15 +347,22 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     function displayProfile() {
 
-        const firstName = user.user_metadata?.first_name || "";
-        const lastName = user.user_metadata?.last_name || "";
+        const firstName =
+            user.user_metadata?.first_name || "";
+
+        const lastName =
+            user.user_metadata?.last_name || "";
 
         firstNameInput.value = firstName;
         lastNameInput.value = lastName;
+
         emailInput.value = user.email || "";
 
-        customerName.textContent = firstName || "Collectionneur";
+        customerName.textContent =
+            firstName || "Collectionneur";
+
     }
+
 
     displayProfile();
 
@@ -237,11 +372,14 @@ document.addEventListener("DOMContentLoaded", async () => {
     // =========================================
 
     function formatPrice(price) {
+
         return Number(price || 0).toLocaleString("fr-FR", {
             style: "currency",
             currency: "EUR"
         });
+
     }
+
 
     function formatDate(date) {
 
@@ -258,11 +396,29 @@ document.addEventListener("DOMContentLoaded", async () => {
             month: "long",
             year: "numeric"
         });
+
+    }
+
+
+    function formatAppointmentDate(dateString) {
+
+        if (!dateString) return "Date inconnue";
+
+        const parsed =
+            new Date(dateString + "T12:00:00");
+
+        return parsed.toLocaleDateString("fr-FR", {
+            weekday: "long",
+            day: "numeric",
+            month: "long",
+            year: "numeric"
+        });
+
     }
 
 
     // =========================================
-    // STATUTS
+    // STATUT RESERVATIONS
     // =========================================
 
     function getStatusInfo(status) {
@@ -270,47 +426,589 @@ document.addEventListener("DOMContentLoaded", async () => {
         switch (status) {
 
             case "pending":
+
                 return {
                     icon: "fa-hourglass-half",
                     label: "En attente de validation",
                     color: "#d4a017"
                 };
 
+
             case "confirmed":
+
                 return {
                     icon: "fa-circle-check",
                     label: "Réservation confirmée",
                     color: "#4caf50"
                 };
 
+
             case "completed":
+
                 return {
                     icon: "fa-check-double",
                     label: "Carte(s) récupérée(s)",
                     color: "#4caf50"
                 };
 
+
             case "expired":
+
                 return {
                     icon: "fa-clock",
                     label: "Réservation expirée",
                     color: "#999"
                 };
 
+
             case "cancelled":
+
                 return {
                     icon: "fa-circle-xmark",
                     label: "Réservation annulée",
                     color: "#e53935"
                 };
 
+
+            case "rejected":
+
+                return {
+                    icon: "fa-circle-xmark",
+                    label: "Réservation refusée",
+                    color: "#e53935"
+                };
+
+
             default:
+
                 return {
                     icon: "fa-circle-question",
                     label: "Statut inconnu",
                     color: "#999"
                 };
+
         }
+
+    }
+
+
+    // =========================================
+    // CREATION CARTE RESERVATION
+    // =========================================
+
+    function createReservationCard(reservation) {
+
+        const statusInfo =
+            getStatusInfo(reservation.status);
+
+        const card =
+            document.createElement("article");
+
+        card.className = "reservation-card";
+
+        card.style.cssText = `
+            display:block;
+            width:100%;
+            box-sizing:border-box;
+            margin:20px 0;
+            padding:22px;
+            border:1px solid rgba(212,160,23,0.25);
+            border-radius:14px;
+            background:rgba(255,255,255,0.025);
+        `;
+
+
+        // HEADER
+
+        const header =
+            document.createElement("div");
+
+        header.style.cssText = `
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            flex-wrap:wrap;
+            gap:12px;
+            margin-bottom:18px;
+        `;
+
+
+        const title =
+            document.createElement("h3");
+
+        title.textContent =
+            "Réservation #" + reservation.id.slice(0, 8);
+
+        title.style.margin = "0";
+
+
+        const status =
+            document.createElement("span");
+
+        status.style.cssText = `
+            display:inline-flex;
+            align-items:center;
+            gap:8px;
+            color:${statusInfo.color};
+            font-weight:600;
+        `;
+
+
+        const statusIcon =
+            document.createElement("i");
+
+        statusIcon.className =
+            "fa-solid " + statusInfo.icon;
+
+
+        const statusLabel =
+            document.createElement("span");
+
+        statusLabel.textContent =
+            statusInfo.label;
+
+
+        status.append(statusIcon, statusLabel);
+
+        header.append(title, status);
+
+
+        // ARTICLES
+
+        const details =
+            document.createElement("div");
+
+        details.style.cssText = `
+            display:flex;
+            flex-direction:column;
+            gap:10px;
+        `;
+
+
+        const items =
+            reservation.reservation_items || [];
+
+        let calculatedTotal = 0;
+
+
+        items.forEach(item => {
+
+            const quantity =
+                Number(item.quantity || 1);
+
+            const subtotal =
+                Number(item.unit_price || 0) * quantity;
+
+            calculatedTotal += subtotal;
+
+
+            const line =
+                document.createElement("div");
+
+            line.style.cssText = `
+                display:flex;
+                justify-content:space-between;
+                align-items:center;
+                gap:12px;
+                padding:10px 0;
+                border-bottom:1px solid rgba(255,255,255,0.08);
+            `;
+
+
+            const name =
+                document.createElement("span");
+
+            name.textContent =
+                `${item.card_name || "Carte"} × ${quantity}`;
+
+
+            const price =
+                document.createElement("span");
+
+            price.textContent =
+                formatPrice(subtotal);
+
+
+            line.append(name, price);
+
+            details.appendChild(line);
+
+        });
+
+
+        // DATE DE LA DEMANDE
+
+        const created =
+            document.createElement("p");
+
+        created.style.cssText = `
+            margin-top:15px;
+            opacity:0.75;
+            font-size:0.9rem;
+        `;
+
+        created.textContent =
+            "Demande envoyée le " +
+            formatDate(reservation.created_at);
+
+
+        card.append(header, details, created);
+
+
+        // EN ATTENTE
+
+        if (reservation.status === "pending") {
+
+            const message =
+                document.createElement("p");
+
+            message.style.cssText = `
+                margin-top:15px;
+                color:#d4a017;
+                line-height:1.6;
+            `;
+
+            message.innerHTML =
+                '<i class="fa-solid fa-hourglass-half"></i> Votre demande est en attente de validation par la boutique.';
+
+            card.appendChild(message);
+
+        }
+
+
+        // CONFIRMEE
+
+        if (reservation.status === "confirmed") {
+
+            const message =
+                document.createElement("p");
+
+            message.style.cssText = `
+                margin-top:15px;
+                color:#4caf50;
+                line-height:1.6;
+            `;
+
+            message.innerHTML =
+                '<i class="fa-solid fa-circle-check"></i> Votre réservation est confirmée.';
+
+            card.appendChild(message);
+
+
+            // CODE DE RETRAIT
+
+            if (reservation.pickup_code) {
+
+                const pickupCodeBox =
+                    document.createElement("div");
+
+                pickupCodeBox.style.cssText = `
+                    margin-top:18px;
+                    padding:16px;
+                    border:1px solid #d4a017;
+                    border-radius:12px;
+                    background:rgba(212,160,23,0.06);
+                `;
+
+
+                const codeTitle =
+                    document.createElement("p");
+
+                codeTitle.textContent =
+                    "Code de retrait";
+
+                codeTitle.style.cssText = `
+                    margin:0 0 10px;
+                    color:#d4a017;
+                    font-weight:700;
+                `;
+
+
+                const codeValue =
+                    document.createElement("div");
+
+                codeValue.textContent =
+                    reservation.pickup_code;
+
+                codeValue.style.cssText = `
+                    font-size:26px;
+                    font-weight:700;
+                    letter-spacing:5px;
+                    color:#d4a017;
+                    margin-bottom:12px;
+                `;
+
+
+                const copyButton =
+                    document.createElement("button");
+
+                copyButton.type = "button";
+
+                copyButton.textContent =
+                    "Copier le code";
+
+                copyButton.className =
+                    "dashboard-button";
+
+
+                copyButton.addEventListener("click", async () => {
+
+                    try {
+
+                        await navigator.clipboard.writeText(
+                            String(reservation.pickup_code)
+                        );
+
+                        copyButton.textContent =
+                            "Code copié !";
+
+                    } catch (err) {
+
+                        prompt(
+                            "Copiez votre code de retrait :",
+                            reservation.pickup_code
+                        );
+
+                    }
+
+                });
+
+
+                pickupCodeBox.append(
+                    codeTitle,
+                    codeValue,
+                    copyButton
+                );
+
+                card.appendChild(pickupCodeBox);
+
+            }
+
+        }
+
+
+        // DATE ET HEURE DU RENDEZ-VOUS
+        // ON UTILISE reservation_date ET reservation_time
+        // PAS expires_at
+
+        if (
+            reservation.reservation_date &&
+            ["confirmed", "pending"].includes(reservation.status)
+        ) {
+
+            const pickupDate =
+                document.createElement("p");
+
+            pickupDate.style.cssText = `
+                margin-top:10px;
+                color:#d4a017;
+            `;
+
+
+            const pickupTime =
+                reservation.reservation_time
+                    ? " à " + reservation.reservation_time.slice(0, 5)
+                    : "";
+
+
+            pickupDate.textContent =
+                "Rendez-vous : " +
+                formatDate(reservation.reservation_date) +
+                pickupTime;
+
+
+            card.appendChild(pickupDate);
+
+        }
+
+
+        // RECUPEREE
+
+        if (reservation.status === "completed") {
+
+            const message =
+                document.createElement("p");
+
+            message.style.cssText = `
+                margin-top:15px;
+                color:#4caf50;
+            `;
+
+            message.innerHTML =
+                '<i class="fa-solid fa-check-double"></i> Votre réservation a été récupérée.';
+
+            card.appendChild(message);
+
+        }
+
+
+        // EXPIREE
+
+        if (reservation.status === "expired") {
+
+            const message =
+                document.createElement("p");
+
+            message.style.cssText = `
+                margin-top:15px;
+                color:#999;
+            `;
+
+            message.textContent =
+                "Cette réservation a expiré.";
+
+            card.appendChild(message);
+
+        }
+
+
+        // ANNULEE
+
+        if (reservation.status === "cancelled") {
+
+            const message =
+                document.createElement("p");
+
+            message.style.cssText = `
+                margin-top:15px;
+                color:#e53935;
+            `;
+
+            message.textContent =
+                "Cette réservation a été annulée.";
+
+            card.appendChild(message);
+
+        }
+
+
+        // REFUSEE
+
+        if (reservation.status === "rejected") {
+
+            const message =
+                document.createElement("p");
+
+            message.style.cssText = `
+                margin-top:15px;
+                color:#e53935;
+            `;
+
+            message.textContent =
+                "Cette réservation a été refusée par la boutique.";
+
+            card.appendChild(message);
+
+        }
+
+
+        // ANNULATION CLIENT
+
+        if (
+            ["pending", "confirmed"].includes(reservation.status)
+        ) {
+
+            const cancelButton =
+                document.createElement("button");
+
+            cancelButton.type = "button";
+
+            cancelButton.textContent =
+                "Annuler ma réservation";
+
+            cancelButton.style.cssText = `
+                margin-top:18px;
+                padding:12px 18px;
+                border:1px solid #e53935;
+                border-radius:8px;
+                background:transparent;
+                color:#e53935;
+                font-weight:600;
+                cursor:pointer;
+            `;
+
+
+            cancelButton.addEventListener("click", async () => {
+
+                const confirmed =
+                    window.confirm(
+                        "Êtes-vous sûr de vouloir annuler cette réservation ? Cette action ne pourra pas être annulée."
+                    );
+
+                if (!confirmed) return;
+
+
+                cancelButton.disabled = true;
+
+                cancelButton.textContent =
+                    "Annulation...";
+
+                cancelButton.style.opacity =
+                    "0.6";
+
+
+                const { error: cancelError } =
+                    await supabaseClient.rpc(
+                        "cancel_reservation",
+                        {
+                            p_reservation_id: reservation.id
+                        }
+                    );
+
+
+                if (cancelError) {
+
+                    console.error(
+                        "Erreur annulation réservation :",
+                        cancelError
+                    );
+
+                    alert(
+                        "Impossible d'annuler la réservation."
+                    );
+
+                    cancelButton.disabled = false;
+
+                    cancelButton.textContent =
+                        "Annuler ma réservation";
+
+                    cancelButton.style.opacity =
+                        "1";
+
+                    return;
+
+                }
+
+
+                await loadReservations();
+
+            });
+
+
+            card.appendChild(cancelButton);
+
+        }
+
+
+        // TOTAL
+
+        const total =
+            document.createElement("p");
+
+        total.style.cssText = `
+            margin-top:15px;
+            font-weight:700;
+            font-size:1.1rem;
+        `;
+
+        total.textContent =
+            "Total : " + formatPrice(calculatedTotal);
+
+        card.appendChild(total);
+
+
+        return card;
+
     }
 
 
@@ -323,124 +1021,311 @@ document.addEventListener("DOMContentLoaded", async () => {
         reservationsContainer.innerHTML =
             "<p>Chargement de vos réservations...</p>";
 
-        const { data, error } = await supabaseClient
-            .from("reservations")
-            .select(`
-                id,
-                status,
-                pickup_code,
-                created_at,
-                reservation_date,
-                reservation_time,
-                reservation_items (
-                    card_name,
-                    unit_price,
-                    quantity
-                )
-            `)
-            .eq("user_id", user.id)
-            .order("created_at", { ascending: false });
+
+        const { data, error } =
+            await supabaseClient
+                .from("reservations")
+                .select(`
+                    id,
+                    status,
+                    pickup_code,
+                    created_at,
+                    reservation_date,
+                    reservation_time,
+                    reservation_items (
+                        card_name,
+                        unit_price,
+                        quantity
+                    )
+                `)
+                .eq("user_id", user.id)
+                .order("created_at", {
+                    ascending: false
+                });
 
 
         if (error) {
 
-            console.error("Erreur réservations :", error);
+            console.error(
+                "Erreur réservations :",
+                error
+            );
 
-            reservationsContainer.innerHTML = `
-                <p>Impossible de charger vos réservations.</p>
-            `;
+            reservationsContainer.innerHTML =
+                "<p>Impossible de charger vos réservations.</p>";
 
             return;
+
         }
 
 
         reservationsContainer.innerHTML = "";
 
 
-        // AUCUNE RESERVATION
+        const reservations =
+            data || [];
 
-        if (!data || data.length === 0) {
 
-            reservationsContainer.innerHTML = `
-                <div style="
-                    display:block !important;
-                    position:static !important;
-                    float:none !important;
-                    clear:both !important;
-                    width:100% !important;
-                    margin:25px 0 0 !important;
-                    padding:0 !important;
-                ">
+        // SEPARATION
 
-                    <div style="
-                        display:block !important;
-                        position:static !important;
-                        margin:0 0 18px !important;
-                        padding:0 !important;
-                    ">
-                        <i class="fa-regular fa-calendar"
-                           style="display:inline-block !important;position:static !important;margin:0 !important;"></i>
-                    </div>
+        const activeReservations =
+            reservations.filter(reservation =>
+                ["pending", "confirmed"].includes(reservation.status)
+            );
 
-                    <p style="
-                        display:block !important;
-                        position:static !important;
-                        float:none !important;
-                        clear:both !important;
-                        width:100% !important;
-                        margin:0 0 20px !important;
-                        padding:0 !important;
-                        line-height:1.8 !important;
-                    ">
-                        Vous n'avez aucune réservation pour le moment.
-                    </p>
 
-                    <div style="
-                        display:block !important;
-                        position:static !important;
-                        float:none !important;
-                        clear:both !important;
-                        margin:0 !important;
-                        padding:0 !important;
-                    ">
+        const archivedReservations =
+            reservations.filter(reservation =>
+                [
+                    "completed",
+                    "expired",
+                    "cancelled",
+                    "rejected"
+                ].includes(reservation.status)
+            );
 
-                        <a href="boutique.html"
-                           class="dashboard-button"
-                           style="
-                                display:inline-flex !important;
-                                position:static !important;
-                                float:none !important;
-                                clear:both !important;
-                                margin:0 !important;
-                                width:auto !important;
-                                height:auto !important;
-                                max-width:max-content !important;
-                                align-items:center !important;
-                                justify-content:center !important;
-                           ">
-                            Découvrir la boutique
-                        </a>
 
-                    </div>
+        // =========================================
+        // RESERVATIONS EN COURS
+        // =========================================
 
-                </div>
-            `;
+        const activeHeading =
+            document.createElement("h3");
 
-            return;
+        activeHeading.textContent =
+            "Réservations en cours";
+
+        activeHeading.style.cssText =
+            "margin:20px 0 0;";
+
+        reservationsContainer.appendChild(activeHeading);
+
+
+        if (activeReservations.length === 0) {
+
+            const emptyActive =
+                document.createElement("p");
+
+            emptyActive.textContent =
+                "Vous n'avez aucune réservation en cours.";
+
+            emptyActive.style.cssText =
+                "margin-top:15px;opacity:0.75;";
+
+            reservationsContainer.appendChild(emptyActive);
+
+        }
+
+        else {
+
+            activeReservations.forEach(reservation => {
+
+                reservationsContainer.appendChild(
+                    createReservationCard(reservation)
+                );
+
+            });
+
         }
 
 
         // =========================================
-        // AFFICHAGE DES RESERVATIONS
+        // HISTORIQUE CACHE
         // =========================================
 
-        data.forEach(reservation => {
+        const historyWrapper =
+            document.createElement("div");
 
-            const statusInfo = getStatusInfo(reservation.status);
+        historyWrapper.style.cssText = `
+            margin-top:28px;
+            border-top:1px solid rgba(212,160,23,0.2);
+            padding-top:18px;
+        `;
 
-            const card = document.createElement("article");
 
-            card.className = "reservation-card";
+        const historyButton =
+            document.createElement("button");
+
+        historyButton.type = "button";
+
+        historyButton.style.cssText = `
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            width:100%;
+            padding:14px 16px;
+            border:1px solid rgba(212,160,23,0.25);
+            border-radius:10px;
+            background:transparent;
+            color:inherit;
+            cursor:pointer;
+            font:inherit;
+            text-align:left;
+        `;
+
+
+        historyButton.innerHTML = `
+            <span>
+                <i class="fa-solid fa-clock-rotate-left"></i>
+                Historique des réservations (${archivedReservations.length})
+            </span>
+
+            <i class="fa-solid fa-chevron-down"></i>
+        `;
+
+
+        const historyContent =
+            document.createElement("div");
+
+        historyContent.hidden = true;
+
+        historyContent.style.cssText =
+            "padding-top:8px;";
+
+
+        if (archivedReservations.length === 0) {
+
+            const emptyHistory =
+                document.createElement("p");
+
+            emptyHistory.textContent =
+                "Votre historique est vide.";
+
+            emptyHistory.style.cssText =
+                "margin-top:15px;opacity:0.7;";
+
+            historyContent.appendChild(emptyHistory);
+
+        }
+
+        else {
+
+            archivedReservations.forEach(reservation => {
+
+                historyContent.appendChild(
+                    createReservationCard(reservation)
+                );
+
+            });
+
+        }
+
+
+        // OUVRIR / FERMER
+
+        historyButton.addEventListener("click", () => {
+
+            historyContent.hidden =
+                !historyContent.hidden;
+
+
+            const icon =
+                historyButton.querySelector(
+                    ".fa-chevron-down, .fa-chevron-up"
+                );
+
+
+            if (icon) {
+
+                icon.className =
+                    historyContent.hidden
+                        ? "fa-solid fa-chevron-down"
+                        : "fa-solid fa-chevron-up";
+
+            }
+
+
+            historyButton.setAttribute(
+                "aria-expanded",
+                String(!historyContent.hidden)
+            );
+
+        });
+
+
+        historyButton.setAttribute(
+            "aria-expanded",
+            "false"
+        );
+
+
+        historyWrapper.append(
+            historyButton,
+            historyContent
+        );
+
+        reservationsContainer.appendChild(
+            historyWrapper
+        );
+
+    }
+
+
+    // =========================================
+    // MES RENDEZ-VOUS
+    // =========================================
+
+    async function loadCustomerAppointments() {
+
+        appointmentsContainer.innerHTML =
+            "<p>Chargement de vos rendez-vous...</p>";
+
+
+        const { data: appointments, error } =
+            await supabaseClient
+                .from("appointments")
+                .select("*")
+                .eq("client_email", user.email)
+                .order("appointment_date", {
+                    ascending: true
+                })
+                .order("start_time", {
+                    ascending: true
+                });
+
+
+        if (error) {
+
+            console.error(
+                "Erreur rendez-vous :",
+                error
+            );
+
+            appointmentsContainer.innerHTML =
+                "<p>Impossible de charger vos rendez-vous.</p>";
+
+            return;
+
+        }
+
+
+        appointmentsContainer.innerHTML = "";
+
+
+        // AUCUN RENDEZ-VOUS
+
+        if (!appointments || appointments.length === 0) {
+
+            appointmentsContainer.innerHTML = `
+                <div style="padding:20px 0;">
+                    <p>Vous n'avez aucun rendez-vous pour le moment.</p>
+                </div>
+            `;
+
+            return;
+
+        }
+
+
+        // AFFICHAGE
+
+        appointments.forEach(appointment => {
+
+            const card =
+                document.createElement("article");
+
+            card.className =
+                "appointment-card";
 
             card.style.cssText = `
                 display:block;
@@ -454,9 +1339,56 @@ document.addEventListener("DOMContentLoaded", async () => {
             `;
 
 
-            // ENTETE
+            const isCancelled =
+                appointment.status === "cancelled";
 
-            const header = document.createElement("div");
+            const isCompleted =
+                appointment.status === "completed";
+
+
+            // STATUT
+
+            let statusLabel =
+                "Rendez-vous confirmé";
+
+            let statusColor =
+                "#4caf50";
+
+            let statusIcon =
+                "fa-circle-check";
+
+
+            if (appointment.status === "pending") {
+
+                statusLabel = "En attente";
+                statusColor = "#d4a017";
+                statusIcon = "fa-hourglass-half";
+
+            }
+
+
+            if (isCancelled) {
+
+                statusLabel = "Rendez-vous annulé";
+                statusColor = "#e53935";
+                statusIcon = "fa-circle-xmark";
+
+            }
+
+
+            if (isCompleted) {
+
+                statusLabel = "Rendez-vous terminé";
+                statusColor = "#999";
+                statusIcon = "fa-check-double";
+
+            }
+
+
+            // HEADER
+
+            const header =
+                document.createElement("div");
 
             header.style.cssText = `
                 display:flex;
@@ -467,326 +1399,262 @@ document.addEventListener("DOMContentLoaded", async () => {
                 margin-bottom:18px;
             `;
 
-            const title = document.createElement("h3");
 
-            title.textContent = "Réservation #" + reservation.id.slice(0,8);
+            const title =
+                document.createElement("h3");
+
+            title.textContent =
+                appointment.appointment_type || "Rendez-vous";
 
             title.style.margin = "0";
 
 
-            const status = document.createElement("span");
+            const status =
+                document.createElement("span");
 
             status.style.cssText = `
-                display:inline-flex;
+                color:${statusColor};
+                font-weight:600;
+                display:flex;
                 align-items:center;
                 gap:8px;
-                color:${statusInfo.color};
-                font-weight:600;
             `;
 
-            const statusIcon = document.createElement("i");
-            statusIcon.className = "fa-solid " + statusInfo.icon;
 
-            const statusLabel = document.createElement("span");
-            statusLabel.textContent = statusInfo.label;
+            const statusIconElement =
+                document.createElement("i");
 
-            status.append(statusIcon, statusLabel);
+            statusIconElement.className =
+                "fa-solid " + statusIcon;
+
+
+            const statusText =
+                document.createElement("span");
+
+            statusText.textContent =
+                statusLabel;
+
+
+            status.append(
+                statusIconElement,
+                statusText
+            );
 
             header.append(title, status);
 
+            card.appendChild(header);
 
-            // ARTICLES
 
-            const details = document.createElement("div");
+            // DATE ET HEURE
 
-            details.style.cssText = `
-                display:flex;
-                flex-direction:column;
-                gap:10px;
+            const dateInfo =
+                document.createElement("div");
+
+            dateInfo.style.cssText = `
+                line-height:1.8;
+                margin-bottom:15px;
             `;
 
-            const items = reservation.reservation_items || [];
 
-            let calculatedTotal = 0;
+            const dateLine =
+                document.createElement("p");
 
+            dateLine.innerHTML =
+                '<i class="fa-regular fa-calendar"></i> ';
 
-            items.forEach(item => {
-
-                const quantity = Number(item.quantity || 1);
-                const unitPrice = Number(item.unit_price || 0);
-                const subtotal = unitPrice * quantity;
-
-                calculatedTotal += subtotal;
-
-                const line = document.createElement("div");
-
-                line.style.cssText = `
-                    display:flex;
-                    justify-content:space-between;
-                    align-items:center;
-                    gap:12px;
-                    padding:10px 0;
-                    border-bottom:1px solid rgba(255,255,255,0.08);
-                `;
-
-                const name = document.createElement("span");
-
-                name.textContent =
-                    `${item.card_name || "Carte"} × ${quantity}`;
-
-                const price = document.createElement("span");
-
-                price.textContent = formatPrice(subtotal);
-
-                line.append(name, price);
-
-                details.appendChild(line);
-
-            });
-
-
-            // DATE DE DEMANDE
-
-            const created = document.createElement("p");
-
-            created.style.cssText = `
-                margin-top:15px;
-                opacity:0.75;
-                font-size:0.9rem;
-            `;
-
-            created.textContent =
-                "Demande envoyée le " + formatDate(reservation.created_at);
-
-
-            // TOTAL
-
-            const total = document.createElement("p");
-
-            total.style.cssText = `
-                margin-top:15px;
-                font-weight:700;
-                font-size:1.1rem;
-            `;
-
-            total.textContent =
-                "Total : " + formatPrice(calculatedTotal);
-
-
-            card.append(header, details, created);
-
-
-            // EN ATTENTE
-
-            if (reservation.status === "pending") {
-
-                const message = document.createElement("p");
-
-                message.style.cssText = `
-                    margin-top:15px;
-                    color:#d4a017;
-                    line-height:1.6;
-                `;
-
-                message.innerHTML =
-                    '<i class="fa-solid fa-hourglass-half"></i> Votre demande est en attente de validation par la boutique.';
-
-                card.appendChild(message);
-            }
-
-
-            // CONFIRMEE
-
-            if (reservation.status === "confirmed") {
-
-                const message = document.createElement("p");
-
-                message.style.cssText = `
-                    margin-top:15px;
-                    color:#4caf50;
-                    line-height:1.6;
-                `;
-
-                message.innerHTML =
-                    '<i class="fa-solid fa-circle-check"></i> Votre réservation est confirmée.';
-
-                card.appendChild(message);
-
-
-                // CODE DE RETRAIT
-
-                if (reservation.pickup_code) {
-
-                    const pickupCodeBox = document.createElement("div");
-
-                    pickupCodeBox.style.cssText = `
-                        margin-top:18px;
-                        padding:16px;
-                        border:1px solid #d4a017;
-                        border-radius:12px;
-                        background:rgba(212,160,23,0.06);
-                    `;
-
-                    const codeTitle = document.createElement("p");
-
-                    codeTitle.textContent = "Code de retrait";
-
-                    codeTitle.style.cssText = `
-                        margin:0 0 10px;
-                        color:#d4a017;
-                        font-weight:700;
-                    `;
-
-
-                    const codeValue = document.createElement("div");
-
-                    codeValue.textContent = reservation.pickup_code;
-
-                    codeValue.style.cssText = `
-                        font-size:26px;
-                        font-weight:700;
-                        letter-spacing:5px;
-                        color:#d4a017;
-                        margin-bottom:12px;
-                    `;
-
-
-                    const copyButton = document.createElement("button");
-
-                    copyButton.type = "button";
-                    copyButton.textContent = "Copier le code";
-                    copyButton.className = "dashboard-button";
-
-
-                    copyButton.addEventListener("click", async () => {
-
-                        try {
-
-                            await navigator.clipboard.writeText(
-                                String(reservation.pickup_code)
-                            );
-
-                            copyButton.textContent = "Code copié !";
-
-                        } catch (err) {
-
-                            prompt(
-                                "Copiez votre code de retrait :",
-                                reservation.pickup_code
-                            );
-
-                        }
-
-                    });
-
-
-                    pickupCodeBox.append(
-                        codeTitle,
-                        codeValue,
-                        copyButton
-                    );
-
-                    card.appendChild(pickupCodeBox);
-
-                }
-
-            }
-
-
-            // DATE DE RETRAIT CHOISIE PAR LE CLIENT
-
-            if (
-                reservation.reservation_date &&
-                (
-                    reservation.status === "confirmed" ||
-                    reservation.status === "pending"
+            dateLine.append(
+                document.createTextNode(
+                    formatAppointmentDate(
+                        appointment.appointment_date
+                    )
                 )
-            ) {
+            );
 
-                const pickupDate = document.createElement("p");
 
-                pickupDate.style.cssText = `
-                    margin-top:10px;
-                    color:#d4a017;
+            const timeLine =
+                document.createElement("p");
+
+            timeLine.innerHTML =
+                '<i class="fa-regular fa-clock"></i> ';
+
+
+            timeLine.append(
+                document.createTextNode(
+                    `${appointment.start_time.slice(0,5)} – ${appointment.end_time.slice(0,5)}`
+                )
+            );
+
+
+            dateInfo.append(
+                dateLine,
+                timeLine
+            );
+
+            card.appendChild(dateInfo);
+
+
+            // NOTES
+
+            if (appointment.notes) {
+
+                const notes =
+                    document.createElement("p");
+
+                notes.style.cssText = `
+                    margin-top:15px;
+                    opacity:0.8;
+                    line-height:1.7;
                 `;
 
-                const pickupTime = reservation.reservation_time
-                    ? " à " + reservation.reservation_time.slice(0, 5)
-                    : "";
+                notes.textContent =
+                    appointment.notes;
 
-                pickupDate.textContent =
-                    "Date de retrait : " +
-                    formatDate(reservation.reservation_date) +
-                    pickupTime;
+                card.appendChild(notes);
 
-                card.appendChild(pickupDate);
             }
 
 
-            // RECUPEREE
+            // ANNULATION
 
-            if (reservation.status === "completed") {
+            if (isCancelled) {
 
-                const message = document.createElement("p");
-
-                message.style.cssText = `
-                    margin-top:15px;
-                    color:#4caf50;
-                `;
-
-                message.innerHTML =
-                    '<i class="fa-solid fa-check-double"></i> Votre réservation a été récupérée.';
-
-                card.appendChild(message);
-            }
-
-
-            // EXPIREE
-
-            if (reservation.status === "expired") {
-
-                const message = document.createElement("p");
+                const message =
+                    document.createElement("p");
 
                 message.style.cssText = `
-                    margin-top:15px;
-                    color:#999;
-                `;
-
-                message.textContent =
-                    "Cette réservation a expiré.";
-
-                card.appendChild(message);
-            }
-
-
-            // ANNULEE
-
-            if (reservation.status === "cancelled") {
-
-                const message = document.createElement("p");
-
-                message.style.cssText = `
-                    margin-top:15px;
                     color:#e53935;
+                    margin-top:15px;
+                    line-height:1.7;
                 `;
 
                 message.textContent =
-                    "Cette réservation a été annulée.";
+                    "Votre rendez-vous a été annulé. Contactez la boutique si vous souhaitez en planifier un nouveau.";
 
                 card.appendChild(message);
+
             }
 
 
-            card.appendChild(total);
+            // TERMINE
 
-            reservationsContainer.appendChild(card);
+            if (isCompleted) {
+
+                const message =
+                    document.createElement("p");
+
+                message.style.cssText = `
+                    color:#999;
+                    margin-top:15px;
+                `;
+
+                message.textContent =
+                    "Ce rendez-vous est terminé.";
+
+                card.appendChild(message);
+
+            }
+
+
+            // ANNULATION CLIENT
+
+            if (!isCancelled && !isCompleted) {
+
+                const cancelButton =
+                    document.createElement("button");
+
+                cancelButton.type = "button";
+
+                cancelButton.className =
+                    "dashboard-button";
+
+                cancelButton.style.cssText = `
+                    margin-top:15px;
+                    background:#e53935;
+                    border-color:#e53935;
+                `;
+
+                cancelButton.innerHTML = `
+                    <i class="fa-solid fa-xmark"></i>
+                    Annuler mon rendez-vous
+                `;
+
+
+                cancelButton.addEventListener("click", async () => {
+
+                    const confirmed =
+                        confirm(
+                            "Êtes-vous sûr de vouloir annuler ce rendez-vous ?"
+                        );
+
+                    if (!confirmed) return;
+
+
+                    cancelButton.disabled = true;
+
+                    cancelButton.innerHTML = `
+                        <i class="fa-solid fa-spinner fa-spin"></i>
+                        Annulation...
+                    `;
+
+
+                    const { error } =
+                        await supabaseClient
+                            .from("appointments")
+                            .update({
+                                status: "cancelled",
+                                updated_at: new Date().toISOString()
+                            })
+                            .eq("id", appointment.id)
+                            .eq("client_email", user.email);
+
+
+                    if (error) {
+
+                        console.error(
+                            "Erreur annulation :",
+                            error
+                        );
+
+                        alert(
+                            "Impossible d'annuler votre rendez-vous."
+                        );
+
+                        cancelButton.disabled = false;
+
+                        cancelButton.innerHTML = `
+                            <i class="fa-solid fa-xmark"></i>
+                            Annuler mon rendez-vous
+                        `;
+
+                        return;
+
+                    }
+
+
+                    await loadCustomerAppointments();
+
+                });
+
+
+                card.appendChild(cancelButton);
+
+            }
+
+
+            appointmentsContainer.appendChild(card);
 
         });
 
     }
 
 
+    // =========================================
+    // CHARGEMENT INITIAL
+    // =========================================
+
     await loadReservations();
+
+    await loadCustomerAppointments();
 
 
     // =========================================
@@ -797,8 +1665,13 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         event.preventDefault();
 
-        const firstName = firstNameInput.value.trim();
-        const lastName = lastNameInput.value.trim();
+
+        const firstName =
+            firstNameInput.value.trim();
+
+        const lastName =
+            lastNameInput.value.trim();
+
 
         if (!firstName || !lastName) {
 
@@ -806,7 +1679,9 @@ document.addEventListener("DOMContentLoaded", async () => {
                 "Veuillez remplir votre prénom et votre nom.";
 
             return;
+
         }
+
 
         saveButton.disabled = true;
 
@@ -814,12 +1689,13 @@ document.addEventListener("DOMContentLoaded", async () => {
             '<i class="fa-solid fa-spinner fa-spin"></i> Enregistrement...';
 
 
-        const { data, error } = await supabaseClient.auth.updateUser({
-            data: {
-                first_name: firstName,
-                last_name: lastName
-            }
-        });
+        const { data, error } =
+            await supabaseClient.auth.updateUser({
+                data: {
+                    first_name: firstName,
+                    last_name: lastName
+                }
+            });
 
 
         saveButton.disabled = false;
@@ -830,15 +1706,18 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         if (error) {
 
-            profileMessage.textContent = "Erreur : " + error.message;
+            profileMessage.textContent =
+                "Erreur : " + error.message;
 
             return;
+
         }
 
 
         user = data.user;
 
-        customerName.textContent = firstName;
+        customerName.textContent =
+            firstName;
 
         profileMessage.textContent =
             "Vos informations ont bien été enregistrées !";
@@ -858,7 +1737,8 @@ document.addEventListener("DOMContentLoaded", async () => {
             '<i class="fa-solid fa-spinner fa-spin"></i> Déconnexion...';
 
 
-        const { error } = await supabaseClient.auth.signOut();
+        const { error } =
+            await supabaseClient.auth.signOut();
 
 
         if (error) {
@@ -870,12 +1750,17 @@ document.addEventListener("DOMContentLoaded", async () => {
 
             console.error(error);
 
-            alert("Impossible de vous déconnecter.");
+            alert(
+                "Impossible de vous déconnecter."
+            );
 
             return;
+
         }
 
-        window.location.href = "connexion.html";
+
+        window.location.href =
+            "connexion.html";
 
     });
 
@@ -884,43 +1769,61 @@ document.addEventListener("DOMContentLoaded", async () => {
     // MENU MOBILE
     // =========================================
 
-    const menuButton = document.getElementById("menu-toggle");
-    const menu = document.getElementById("main-nav");
+    const menuButton =
+        document.getElementById("menu-toggle");
 
-    if (!menuButton || !menu) return;
-
-
-    menuButton.addEventListener("click", () => {
-
-        const opened = menu.classList.toggle("is-open");
-
-        menuButton.classList.toggle("active", opened);
-
-        menuButton.setAttribute("aria-expanded", String(opened));
-
-        menuButton.setAttribute(
-            "aria-label",
-            opened ? "Fermer le menu" : "Ouvrir le menu"
-        );
-
-    });
+    const menu =
+        document.getElementById("main-nav");
 
 
-    menu.querySelectorAll("a").forEach(link => {
+    if (menuButton && menu) {
 
-        link.addEventListener("click", () => {
+        menuButton.addEventListener("click", () => {
 
-            menu.classList.remove("is-open");
+            const opened =
+                menu.classList.toggle("is-open");
 
-            menuButton.classList.remove("active");
+            menuButton.classList.toggle(
+                "active",
+                opened
+            );
 
-            menuButton.setAttribute("aria-expanded", "false");
+            menuButton.setAttribute(
+                "aria-expanded",
+                String(opened)
+            );
+
+            menuButton.setAttribute(
+                "aria-label",
+                opened
+                    ? "Fermer le menu"
+                    : "Ouvrir le menu"
+            );
 
         });
 
-    });
+
+        menu.querySelectorAll("a").forEach(link => {
+
+            link.addEventListener("click", () => {
+
+                menu.classList.remove("is-open");
+
+                menuButton.classList.remove("active");
+
+                menuButton.setAttribute(
+                    "aria-expanded",
+                    "false"
+                );
+
+            });
+
+        });
+
+    }
 
 });
+
 </script>
 
 </body>

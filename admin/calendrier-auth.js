@@ -70,49 +70,130 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     async function loadReservations() {
-        const { data, error } = await supabaseClient
+        const { data: reservationData, error: reservationError } = await supabaseClient
             .from("reservations")
-            .select(`
-                id,
-                user_id,
-                status,
-                pickup_code,
-                created_at,
-                expires_at,
-                reservation_date,
-                reservation_time,
-                total,
-                notes,
-                reservation_items (
-                    card_name,
-                    quantity,
-                    unit_price
-                )
-            `)
+            .select("id, user_id, status, pickup_code, created_at, expires_at, reservation_date, reservation_time, total, notes")
             .order("reservation_date")
             .order("reservation_time");
 
-        if (error) {
-            console.error("Erreur chargement réservations :", error);
+        if (reservationError) {
+            console.error("Erreur chargement réservations :", reservationError);
             reservations = [];
-        } else {
-            reservations = data || [];
+            renderCalendar();
+            updateStats();
+            return;
         }
+
+        const reservationList = reservationData || [];
+
+        const { data: clientData, error: clientError } = await supabaseClient
+            .rpc("admin_reservation_clients");
+
+        if (clientError) {
+            console.error("Erreur informations clients :", clientError);
+        }
+
+        const clientMap = new Map(
+            (clientData || []).map(client => [client.reservation_id, client])
+        );
+
+        reservationList.forEach(reservation => {
+            reservation.client = clientMap.get(reservation.id) || {};
+        });
+
+        if (!reservationList.length) {
+            reservations = [];
+            renderCalendar();
+            updateStats();
+            return;
+        }
+
+        const reservationIds = reservationList.map(r => r.id);
+
+        const { data: itemsData, error: itemsError } = await supabaseClient
+            .from("reservation_items")
+            .select("id, reservation_id, product_id, card_name, quantity, unit_price")
+            .in("reservation_id", reservationIds);
+
+        if (itemsError) {
+            console.error("Erreur chargement des cartes réservées :", itemsError);
+        }
+
+        const itemsList = itemsData || [];
+
+        const productIds = [...new Set(
+            itemsList.map(item => item.product_id).filter(Boolean)
+        )];
+
+        let productsList = [];
+
+        if (productIds.length) {
+            const { data: productData, error: productError } = await supabaseClient
+                .from("products")
+                .select("id, name, image_url")
+                .in("id", productIds);
+
+            if (productError) {
+                console.error("Erreur chargement produits :", productError);
+            } else {
+                productsList = productData || [];
+            }
+        }
+
+        const productsMap = new Map(
+            productsList.map(product => [product.id, product])
+        );
+
+        const itemsMap = new Map();
+
+        itemsList.forEach(item => {
+            const enrichedItem = {
+                ...item,
+                product: productsMap.get(item.product_id) || null
+            };
+
+            if (!itemsMap.has(item.reservation_id)) {
+                itemsMap.set(item.reservation_id, []);
+            }
+
+            itemsMap.get(item.reservation_id).push(enrichedItem);
+        });
+
+        reservations = reservationList.map(reservation => ({
+            ...reservation,
+            reservation_items: itemsMap.get(reservation.id) || []
+        }));
 
         renderCalendar();
         updateStats();
     }
 
+    // ==========================================
+    // STATISTIQUES
+    // ==========================================
+
     function updateStats() {
-        const total = appointments.length + reservations.length;
+        const today = formatDate(new Date());
+
+        const upcomingAppointments = appointments.filter(a =>
+            a.appointment_date >= today &&
+            ["pending", "confirmed"].includes(a.status)
+        );
+
+        const upcomingReservations = reservations.filter(r =>
+            r.reservation_date >= today &&
+            ["pending", "confirmed"].includes(r.status)
+        );
+
+        const total = upcomingAppointments.length + upcomingReservations.length;
 
         const confirmed =
-            appointments.filter(a => a.status === "confirmed").length +
-            reservations.filter(r => r.status === "confirmed").length;
+            upcomingAppointments.filter(a => a.status === "confirmed").length +
+            upcomingReservations.filter(r => r.status === "confirmed").length;
 
         const pending =
-            appointments.filter(a => a.status === "pending").length +
-            reservations.filter(r => r.status === "pending").length;
+            upcomingAppointments.filter(a => a.status === "pending").length +
+            upcomingReservations.filter(r => r.status === "pending").length;
 
         const totalElement = document.getElementById("calendar-stat-total");
         const confirmedElement = document.getElementById("calendar-stat-confirmed");
@@ -122,6 +203,10 @@ document.addEventListener("DOMContentLoaded", () => {
         if (confirmedElement) confirmedElement.textContent = confirmed;
         if (pendingElement) pendingElement.textContent = pending;
     }
+
+    // ==========================================
+    // AFFICHAGE CALENDRIER
+    // ==========================================
 
     function renderCalendar() {
         grid.innerHTML = "";
@@ -174,8 +259,15 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
+    // ==========================================
+    // FILTRAGE CALENDRIER
+    // ==========================================
+
     function getDayAppointments(dateString) {
-        return appointments.filter(a => a.appointment_date === dateString);
+        return appointments.filter(a =>
+            a.appointment_date === dateString &&
+            !["cancelled", "canceled", "rejected"].includes(a.status)
+        );
     }
 
     function getDayReservations(dateString) {
@@ -186,7 +278,8 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function createDayCell(date, currentMonth) {
-        const dateString = formatDate(date);
+
+                const dateString = formatDate(date);
 
         const cell = document.createElement("div");
         cell.className = "calendar-day";
@@ -207,6 +300,7 @@ document.addEventListener("DOMContentLoaded", () => {
         cell.innerHTML = `
             <div class="calendar-day-number">${date.getDate()}</div>
             <div class="calendar-day-events">
+
                 ${dayAppointments.map(appointment => `
                     <div class="calendar-event ${escapeHTML(appointment.status)}"
                          data-type="appointment"
@@ -229,10 +323,11 @@ document.addEventListener("DOMContentLoaded", () => {
                         </span>
                         <span class="calendar-event-name">
                             ${reservation.status === "confirmed" ? "✓ " : "🛒 "}
-                            Réservation
+                            ${escapeHTML(reservation.client?.first_name || "Client")} — Réservation
                         </span>
                     </div>
                 `).join("")}
+
             </div>
         `;
 
@@ -259,6 +354,10 @@ document.addEventListener("DOMContentLoaded", () => {
         grid.appendChild(cell);
     }
 
+    // ==========================================
+    // DETAILS JOUR
+    // ==========================================
+
     function showDayDetails(dateString) {
         selectedDate = dateString;
 
@@ -279,6 +378,7 @@ document.addEventListener("DOMContentLoaded", () => {
                         year: "numeric"
                     })}
                 </h3>
+
                 <button type="button" id="calendar-add-day">
                     Ajouter un rendez-vous
                 </button>
@@ -297,18 +397,47 @@ document.addEventListener("DOMContentLoaded", () => {
                         ${escapeHTML(appointment.status)}
                     </span>
 
-                    <button type="button"
-                            class="calendar-edit-button"
-                            data-id="${escapeHTML(appointment.id)}">
-                        Modifier
-                    </button>
+                    <div class="calendar-appointment-actions"
+                         style="display:flex;gap:8px;flex-wrap:wrap;">
+
+                        <button type="button"
+                                class="calendar-edit-button"
+                                data-id="${escapeHTML(appointment.id)}">
+                            Modifier
+                        </button>
+
+                        ${appointment.status !== "cancelled" &&
+                          appointment.status !== "completed" ? `
+                            <button type="button"
+                                    class="calendar-cancel-button"
+                                    data-id="${escapeHTML(appointment.id)}">
+                                Annuler
+                            </button>
+                        ` : ""}
+
+                        ${["confirmed", "pending"].includes(appointment.status) ? `
+                            <button type="button"
+                                    class="calendar-complete-button"
+                                    data-id="${escapeHTML(appointment.id)}"
+                                    style="background:#238636;color:white;border:0;border-radius:8px;padding:9px 12px;cursor:pointer;">
+                                ✓ Marquer comme effectué
+                            </button>
+                        ` : ""}
+
+                        <button type="button"
+                                class="calendar-delete-button"
+                                data-id="${escapeHTML(appointment.id)}">
+                            Supprimer définitivement
+                        </button>
+                    </div>
                 </div>
             `).join("")}
 
             ${dayReservations.map(reservation => `
                 <div class="calendar-detail-item">
                     <div>
-                        <strong>🛒 Demande de réservation</strong>
+                        <strong>🛒 ${escapeHTML((reservation.client?.first_name || "") + " " + (reservation.client?.last_name || "") || "Demande de réservation")}</strong>
+                        <p>${escapeHTML(reservation.client?.email || "")}</p>
                         <p>${escapeHTML(formatTime(reservation.reservation_time))}</p>
                         <p>${reservation.status === "pending" ? "En attente" : "Acceptée"}</p>
                     </div>
@@ -337,6 +466,18 @@ document.addEventListener("DOMContentLoaded", () => {
             });
         });
 
+        details.querySelectorAll(".calendar-cancel-button").forEach(button => {
+            button.addEventListener("click", () => cancelAppointment(button.dataset.id));
+        });
+
+        details.querySelectorAll(".calendar-complete-button").forEach(button => {
+            button.addEventListener("click", () => completeAppointment(button.dataset.id));
+        });
+
+        details.querySelectorAll(".calendar-delete-button").forEach(button => {
+            button.addEventListener("click", () => deleteAppointment(button.dataset.id));
+        });
+
         details.querySelectorAll(".calendar-reservation-button").forEach(button => {
             button.addEventListener("click", () => {
                 const reservation = reservations.find(r => r.id === button.dataset.id);
@@ -344,6 +485,10 @@ document.addEventListener("DOMContentLoaded", () => {
             });
         });
     }
+
+    // ==========================================
+    // DETAILS RESERVATION
+    // ==========================================
 
     function showReservationDetails(reservation) {
         if (!details) return;
@@ -369,6 +514,14 @@ document.addEventListener("DOMContentLoaded", () => {
                     ${escapeHTML(reservation.status)}
                     <br>
 
+                    <div style="margin-top:12px;padding:12px;border:1px solid rgba(212,160,23,.25);border-radius:10px;">
+                        <strong>Client</strong><br>
+                        ${escapeHTML((reservation.client?.first_name || "") + " " + (reservation.client?.last_name || ""))}<br>
+                        <a href="mailto:${escapeHTML(reservation.client?.email || "")}" style="color:#d6b45b;">
+                            ${escapeHTML(reservation.client?.email || "E-mail indisponible")}
+                        </a>
+                    </div>
+
                     ${reservation.status === "confirmed" && reservation.pickup_code ? `
                         <div style="margin-top:15px;padding:15px;border:1px solid #d6b45b;border-radius:10px;background:#151515;">
                             <strong style="color:#d6b45b;">Code de retrait</strong>
@@ -392,20 +545,41 @@ document.addEventListener("DOMContentLoaded", () => {
 
             <h4>Cartes demandées</h4>
 
-            ${items.map(item => `
-                <div class="calendar-detail-item">
-                    <div>
-                        <strong>${escapeHTML(item.card_name)}</strong>
-                        <p>Quantité : ${escapeHTML(item.quantity)}</p>
-                        <p>${Number(item.unit_price || 0).toFixed(2)} € / unité</p>
+            ${items.map(item => {
+                const productName = item.product?.name || item.card_name || "Carte";
+                const imageUrl = item.product?.image_url;
+                const quantity = Number(item.quantity || 0);
+                const unitPrice = Number(item.unit_price || 0);
+                const subtotal = quantity * unitPrice;
+
+                return `
+                    <div class="calendar-detail-item" style="display:flex;gap:15px;align-items:center;">
+                        ${imageUrl ? `
+                            <img src="${escapeHTML(imageUrl)}"
+                                alt="${escapeHTML(productName)}"
+                                style="width:90px;height:120px;object-fit:contain;border-radius:8px;background:#111;flex-shrink:0;"
+                                loading="lazy">
+
+                                                        ` : `
+                            <div style="width:90px;height:120px;display:flex;align-items:center;justify-content:center;background:#222;border-radius:8px;flex-shrink:0;">
+                                <span style="font-size:12px;color:#aaa;">Image indisponible</span>
+                            </div>
+                        `}
+
+                        <div>
+                            <strong>${escapeHTML(productName)}</strong>
+                            <p>Quantité : ${quantity}</p>
+                            <p>${unitPrice.toFixed(2)} € / unité</p>
+                            <p><strong>Sous-total : ${subtotal.toFixed(2)} €</strong></p>
+                        </div>
                     </div>
-                </div>
-            `).join("")}
+                `;
+            }).join("")}
 
             <p><strong>Total :</strong> ${Number(reservation.total || 0).toFixed(2)} €</p>
 
             ${reservation.status === "pending" ? `
-                <div class="reservation-admin-actions" style="display:flex;gap:10px;margin-top:15px;">
+                <div class="reservation-admin-actions" style="display:flex;gap:10px;margin-top:15px;flex-wrap:wrap;">
                     <button type="button" id="reservation-accept"
                         style="background:#238636;color:white;padding:10px 15px;border:0;border-radius:8px;cursor:pointer;">
                         Accepter
@@ -415,7 +589,32 @@ document.addEventListener("DOMContentLoaded", () => {
                         style="background:#b42323;color:white;padding:10px 15px;border:0;border-radius:8px;cursor:pointer;">
                         Refuser
                     </button>
+
+                    <button type="button" id="reservation-admin-cancel"
+                        style="background:#b42323;color:white;padding:10px 15px;border:0;border-radius:8px;cursor:pointer;">
+                        Annuler le rendez-vous
+                    </button>
                 </div>
+            ` : ""}
+
+            ${reservation.status === "confirmed" ? `
+                <div class="reservation-admin-actions" style="display:flex;gap:10px;margin-top:15px;flex-wrap:wrap;">
+                    <button type="button" id="reservation-complete"
+                        style="background:#238636;color:white;padding:10px 15px;border:0;border-radius:8px;cursor:pointer;">
+                        ✓ Client récupéré
+                    </button>
+
+                    <button type="button" id="reservation-admin-cancel"
+                        style="background:#b42323;color:white;padding:10px 15px;border:0;border-radius:8px;cursor:pointer;">
+                        Annuler le rendez-vous
+                    </button>
+                </div>
+            ` : ""}
+
+            ${reservation.status === "completed" ? `
+                <p style="margin-top:15px;color:#238636;font-weight:600;">
+                    ✓ Passage du client confirmé. La réservation est terminée.
+                </p>
             ` : ""}
         `;
 
@@ -437,6 +636,39 @@ document.addEventListener("DOMContentLoaded", () => {
                 manageReservation(reservation.id, "rejected");
             }
         });
+
+        document.getElementById("reservation-complete")?.addEventListener("click", () => {
+            if (confirm("Confirmer que le client est bien passé récupérer ses cartes ?")) {
+                adminManageReservation(reservation.id, "completed");
+            }
+        });
+
+        document.getElementById("reservation-admin-cancel")?.addEventListener("click", () => {
+            if (confirm("Annuler ce rendez-vous ? Le stock sera restitué et le client verra la réservation annulée.")) {
+                adminManageReservation(reservation.id, "cancelled");
+            }
+        });
+    }
+
+    async function adminManageReservation(id, action) {
+        const { error } = await supabaseClient.rpc("admin_manage_reservation", {
+            p_reservation_id: id,
+            p_action: action
+        });
+
+        if (error) {
+            console.error("Erreur action admin réservation :", error);
+            alert("Impossible de modifier la réservation : " + error.message);
+            return;
+        }
+
+        alert(action === "completed"
+            ? "Passage confirmé. Merci au client !"
+            : "Rendez-vous annulé et stock restitué.");
+
+        await loadAppointments();
+        const updated = reservations.find(r => r.id === id);
+        if (updated) showReservationDetails(updated);
     }
 
     async function manageReservation(id, action) {
@@ -467,6 +699,102 @@ document.addEventListener("DOMContentLoaded", () => {
             showReservationDetails(reservation);
         }
     }
+
+    // ==========================================
+    // ANNULER RENDEZ-VOUS
+    // ==========================================
+
+    async function cancelAppointment(id) {
+        const appointment = appointments.find(a => a.id === id);
+        if (!appointment) return;
+
+        if (!confirm(`Annuler le rendez-vous de ${appointment.client_name} ?\n\nLe rendez-vous restera visible dans le calendrier.`)) {
+            return;
+        }
+
+        const { error } = await supabaseClient
+            .from("appointments")
+            .update({
+                status: "cancelled",
+                updated_at: new Date().toISOString()
+            })
+            .eq("id", id);
+
+        if (error) {
+            console.error("Erreur annulation rendez-vous :", error);
+            alert("Impossible d'annuler le rendez-vous.");
+            return;
+        }
+
+        await loadAppointments();
+        showDayDetails(appointment.appointment_date);
+        alert("Rendez-vous annulé.");
+    }
+
+    // ==========================================
+    // MARQUER RENDEZ-VOUS COMME EFFECTUE
+    // ==========================================
+
+    async function completeAppointment(id) {
+        const appointment = appointments.find(a => a.id === id);
+        if (!appointment) return;
+
+        if (!confirm(`Confirmer que le rendez-vous de ${appointment.client_name} a bien été effectué ?
+
+Il restera visible dans le calendrier, mais ne comptera plus parmi les rendez-vous à venir.`)) {
+            return;
+        }
+
+        const { error } = await supabaseClient
+            .from("appointments")
+            .update({
+                status: "completed",
+                updated_at: new Date().toISOString()
+            })
+            .eq("id", id);
+
+        if (error) {
+            console.error("Erreur confirmation rendez-vous effectué :", error);
+            alert("Impossible de marquer ce rendez-vous comme effectué.");
+            return;
+        }
+
+        await loadAppointments();
+        showDayDetails(appointment.appointment_date);
+        alert("Rendez-vous marqué comme effectué !");
+    }
+
+    // ==========================================
+    // SUPPRESSION DEFINITIVE
+    // ==========================================
+
+    async function deleteAppointment(id) {
+        const appointment = appointments.find(a => a.id === id);
+        if (!appointment) return;
+
+        if (!confirm(`SUPPRESSION DÉFINITIVE\n\nSupprimer le rendez-vous de ${appointment.client_name} ?\n\nCette action est irréversible.`)) {
+            return;
+        }
+
+        const { error } = await supabaseClient
+            .from("appointments")
+            .delete()
+            .eq("id", id);
+
+        if (error) {
+            console.error("Erreur suppression rendez-vous :", error);
+            alert("Impossible de supprimer le rendez-vous. Vérifie les permissions Supabase.");
+            return;
+        }
+
+        await loadAppointments();
+        showDayDetails(appointment.appointment_date);
+        alert("Rendez-vous supprimé définitivement.");
+    }
+
+    // ==========================================
+    // MODAL
+    // ==========================================
 
     function openNewModal(dateString = formatDate(new Date())) {
         form.reset();
@@ -506,10 +834,14 @@ document.addEventListener("DOMContentLoaded", () => {
         modal.classList.remove("active");
     }
 
+    // ==========================================
+    // ENREGISTREMENT RENDEZ-VOUS
+    // ==========================================
+
     async function saveAppointment(event) {
         event.preventDefault();
 
-        if (message) message.textContent = "";
+                if (message) message.textContent = "";
 
         const appointmentData = {
             client_name: fields.name.value.trim(),
@@ -563,6 +895,10 @@ document.addEventListener("DOMContentLoaded", () => {
         await loadAppointments();
         showDayDetails(appointmentData.appointment_date);
     }
+
+    // ==========================================
+    // NAVIGATION CALENDRIER
+    // ==========================================
 
     document.getElementById("calendar-prev")?.addEventListener("click", () => {
         if (currentView === "month") {
@@ -620,7 +956,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // ==========================================
     // STATISTIQUES CLIQUABLES
-    // RENDEZ-VOUS + RESERVATIONS
     // ==========================================
 
     document.querySelectorAll(".stat-clickable[data-filter]").forEach(button => {
@@ -629,7 +964,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
             const filter = button.dataset.filter;
 
-            // Combine les rendez-vous classiques et les réservations
             let combined = [
                 ...appointments.map(a => ({
                     ...a,
@@ -644,7 +978,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 }))
             ];
 
-            // Filtrage
             if (filter === "confirmed") {
                 combined = combined.filter(item => item.status === "confirmed");
             }
@@ -653,14 +986,12 @@ document.addEventListener("DOMContentLoaded", () => {
                 combined = combined.filter(item => item.status === "pending");
             }
 
-            // Tous les éléments
             if (filter === "all") {
                 combined = combined.filter(item =>
-                    ["pending", "confirmed", "cancelled"].includes(item.status)
+                    ["pending", "confirmed", "completed"].includes(item.status)
                 );
             }
 
-            // Tri par date puis heure
             combined.sort((a, b) => {
 
                 const dateCompare = String(a.date || "").localeCompare(String(b.date || ""));
@@ -678,8 +1009,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 return String(timeA || "").localeCompare(String(timeB || ""));
             });
 
-
-            // Aucun résultat
             if (!combined.length) {
 
                 if (details) {
@@ -708,8 +1037,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 return;
             }
 
-
-            // On se positionne sur le premier élément
             const first = combined[0];
 
             currentDate = new Date(first.date + "T12:00:00");
@@ -723,16 +1050,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
             renderCalendar();
 
-
-            // Affichage du jour correspondant
             if (first.itemType === "reservation") {
                 showReservationDetails(first);
             } else {
                 showDayDetails(first.date);
             }
 
-
-            // Scroll vers le calendrier
             document.querySelector(".calendar-main-layout")?.scrollIntoView({
                 behavior: "smooth",
                 block: "start"
@@ -741,6 +1064,6 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
     });
- 
+
     loadAppointments();
 });
