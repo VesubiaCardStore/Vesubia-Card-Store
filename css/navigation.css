@@ -54,3 +54,26 @@ font-weight: 600;
 .main-nav a.active::after {
     width: 100%;
 }
+/* SUPPRESSION DE LA LIGNE LUMINEUSE DU HEADER */
+.site-header::after {
+    display: none !important;
+    content: none !important;
+    background: none !important;
+    box-shadow: none !important;
+}
+/* SUPPRESSION DU HALO LUMINEUX DU HEADER */
+.site-header {
+    box-shadow: none !important;
+    background: #0c0c0c !important;
+}
+
+.site-header::before {
+    background: none !important;
+    box-shadow: none !important;
+    filter: none !important;
+}
+
+.site-header::after {
+    /* On conserve la ligne du bas */
+    opacity: .85 !important;
+}

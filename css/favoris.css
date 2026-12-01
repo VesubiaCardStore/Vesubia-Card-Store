@@ -1,253 +1,286 @@
+
 /* ==========================================
-   VESUBIA - PAGE FAVORIS | DESIGN PREMIUM
+   VESUBIA — FAVORIS
+   VERRE FUMÉ / DESIGN HARMONISÉ
 ========================================== */
 
 .cart-page {
-    width: min(1200px, calc(100% - 40px));
-    margin: 0 auto;
-    padding: 50px 0 90px;
+    width: min(1200px, 90%);
+    margin: 0 auto !important;
+    padding: 28px 0 45px !important;
     color: #f5f2e9;
 }
 
-/* RETOUR */
-.cart-back {
-    display: inline-block;
-    color: #929292;
-    text-decoration: none;
-    font-size: 12px;
-    margin-bottom: 30px;
-    transition: color .25s ease;
+/* ==========================================
+   FIL D'ARIANE
+========================================== */
+
+.cart-page .cart-back {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: fit-content;
+    margin: 0 0 12px !important;
+    padding: 0 !important;
+
+    font-family: "Poppins", sans-serif;
+    font-size: 12px !important;
+    color: rgba(255,255,255,.55) !important;
+
+    text-decoration: none !important;
+    background: none !important;
+    border: none !important;
+
+    transition: color .2s ease;
 }
 
-.cart-back:hover {
-    color: #d6b45b;
-}
-
-/* INTRO */
-.cart-page .section-eyebrow {
-    color: #d6b45b;
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 3px;
-    margin-bottom: 14px;
-}
-
-.cart-page h1 {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(40px, 5vw, 64px);
-    font-weight: 500;
-    letter-spacing: -1px;
-    margin: 0 0 15px;
-}
-
-.cart-page > p:not(.section-eyebrow) {
-    color: #a5a5a5;
-    font-size: 14px;
-    margin-bottom: 35px;
-    line-height: 1.7;
+.cart-page .cart-back:hover {
+    color: #d6b45b !important;
 }
 
 /* ==========================================
-   GRILLE FAVORIS
+   TITRE
+========================================== */
+
+.cart-page > .section-eyebrow {
+    display: none !important;
+}
+
+.cart-page > h1 {
+    margin: 0 0 10px !important;
+    padding: 0 0 10px !important;
+
+    font-family: "Playfair Display", serif !important;
+    font-size: 30px !important;
+    font-weight: 500 !important;
+    letter-spacing: 1.5px !important;
+    text-transform: uppercase;
+
+    color: #f0eee9 !important;
+
+    border-bottom: 1px solid rgba(212,175,55,.18);
+}
+
+/* ==========================================
+   DESCRIPTION
+========================================== */
+
+.cart-page > p:not(.section-eyebrow) {
+    margin: 14px 0 18px !important;
+    padding: 0 !important;
+
+    font-family: "Poppins", sans-serif !important;
+    font-size: 13px !important;
+    line-height: 1.7;
+
+    color: rgba(255,255,255,.55) !important;
+    opacity: 1 !important;
+
+    background: none !important;
+    box-shadow: none !important;
+}
+
+/* ==========================================
+   GRILLE
 ========================================== */
 
 #favorite-products {
     display: grid !important;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 300px)) !important;
-    gap: 28px !important;
-    align-items: start !important;
-    margin-top: 30px;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)) !important;
+    gap: 22px !important;
+
+    align-items: stretch !important;
+    width: 100% !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
 }
 
-/* MESSAGE / INFORMATIONS NON-CARTE */
+/* Messages */
 #favorite-products > *:not(.product-card) {
     grid-column: 1 / -1 !important;
     width: 100% !important;
-    box-sizing: border-box !important;
-    min-height: 0 !important;
+    min-height: auto !important;
     height: auto !important;
-    padding: 17px 22px !important;
-    margin: 0 0 5px !important;
-    border-radius: 10px !important;
-    background: linear-gradient(110deg, rgba(130, 20, 20, .13), rgba(20,20,20,.5)) !important;
-    border: 1px solid rgba(180, 60, 60, .25) !important;
-    color: #c8c8c8 !important;
-    font-size: 13px !important;
-    line-height: 1.7 !important;
-    text-align: left !important;
-}
-
-/* MESSAGE VIDE */
-#favorite-products > p {
-    color: #aaa;
-    padding: 25px 0;
-    font-size: 14px;
+    box-sizing: border-box !important;
 }
 
 /* ==========================================
-   CARTES PRODUITS
+   CARTES — VERRE FUMÉ
 ========================================== */
 
 #favorite-products .product-card {
     display: flex !important;
     flex-direction: column !important;
-    height: auto !important;
-    min-height: 0 !important;
-    overflow: hidden !important;
-    background: #121214 !important;
-    border: 1px solid rgba(214,180,91,.22) !important;
-    border-radius: 13px !important;
-    transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease !important;
+
     position: relative !important;
+    height: 100% !important;
+    min-height: 0 !important;
+
+    overflow: hidden !important;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,.105),
+            rgba(255,255,255,.025) 38%,
+            rgba(255,255,255,.055) 75%,
+            rgba(255,255,255,.025)
+        ),
+        rgba(18,18,18,.52) !important;
+
+    backdrop-filter: blur(26px) saturate(145%) !important;
+    -webkit-backdrop-filter: blur(26px) saturate(145%) !important;
+
+    border: 1px solid rgba(255,255,255,.20) !important;
+    border-radius: 22px !important;
+
+    box-shadow:
+        inset 0 1px 1px rgba(255,255,255,.18),
+        inset 0 -1px 1px rgba(255,255,255,.04),
+        0 12px 35px rgba(0,0,0,.25) !important;
+
+    transition:
+        transform .3s ease,
+        border-color .3s ease,
+        box-shadow .3s ease !important;
 }
 
 #favorite-products .product-card:hover {
-    transform: translateY(-5px) !important;
-    border-color: rgba(214,180,91,.6) !important;
-    box-shadow: 0 12px 35px rgba(0,0,0,.25) !important;
+    transform: translateY(-4px) !important;
+
+    border-color: rgba(214,180,91,.45) !important;
+
+    box-shadow:
+        inset 0 1px 1px rgba(255,255,255,.20),
+        0 15px 40px rgba(0,0,0,.32) !important;
 }
 
-/* IMAGE */
+/* ==========================================
+   IMAGE
+========================================== */
+
 #favorite-products .product-card .product-image {
     position: relative !important;
+
     width: 100% !important;
     height: 280px !important;
     min-height: 280px !important;
     max-height: 280px !important;
+
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
+
     overflow: hidden !important;
-    background: radial-gradient(circle at center, #1b1b1e 0%, #101012 75%) !important;
-    padding: 15px !important;
     box-sizing: border-box !important;
+
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(40,40,43,.65),
+            rgba(13,13,14,.9) 75%
+        ) !important;
+
+    padding: 15px !important;
 }
 
 #favorite-products .product-card .product-image img {
     width: 100% !important;
     height: 100% !important;
+
     max-width: 100% !important;
     max-height: 100% !important;
+
     object-fit: contain !important;
     padding: 0 !important;
+
     transition: transform .35s ease !important;
 }
 
 #favorite-products .product-card:hover .product-image img {
-    transform: scale(1.04) !important;
-}
-
-/* INFORMATIONS */
-#favorite-products .product-info {
-    display: flex !important;
-    flex-direction: column !important;
-    flex: 1 !important;
-    min-height: 0 !important;
-    padding: 18px !important;
-    gap: 12px !important;
-    background: #151518 !important;
-    box-sizing: border-box !important;
-}
-
-/* TITRE */
-#favorite-products .product-info h2,
-#favorite-products .product-info h3 {
-    font-family: 'Playfair Display', serif !important;
-    font-size: 18px !important;
-    line-height: 1.5 !important;
-    margin: 0 !important;
-    color: #f5f2e9 !important;
-    font-weight: 500 !important;
-}
-
-/* DESCRIPTION */
-#favorite-products .product-info p {
-    display: none !important;
-}
-
-/* BAS DE CARTE */
-#favorite-products .product-bottom {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    flex-wrap: wrap !important;
-    gap: 12px !important;
-    margin-top: auto !important;
-    padding-top: 12px !important;
-}
-
-/* PRIX */
-#favorite-products .product-price {
-    font-size: 21px !important;
-    color: #d6b45b !important;
-    font-weight: 700 !important;
-    margin: 0 !important;
-}
-
-/* BOUTONS */
-#favorite-products .product-button {
-    padding: 10px 15px !important;
-    font-size: 12px !important;
+    transform: scale(1.035) !important;
 }
 
 /* ==========================================
-   COEUR FAVORIS
+   CŒUR
 ========================================== */
 
 #favorite-products .wishlist-button {
     position: absolute !important;
+
     top: 14px !important;
-    left: 14px !important;
-    z-index: 20 !important;
+    right: 14px !important;
+    left: auto !important;
+
+    z-index: 30 !important;
+
     width: 38px !important;
     height: 38px !important;
-    border-radius: 50% !important;
-    background: rgba(12,12,12,.85) !important;
-    backdrop-filter: blur(8px) !important;
-    border: 1px solid rgba(210,70,70,.35) !important;
+    min-width: 38px !important;
+    min-height: 38px !important;
+
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
+
     padding: 0 !important;
+    margin: 0 !important;
+
+    border-radius: 50% !important;
+
+    background: rgba(15,15,17,.88) !important;
+    border: 1px solid rgba(255,217,40,.55) !important;
+
+    box-shadow: none !important;
+
     cursor: pointer !important;
-    transition: .25s ease !important;
+
+    transition:
+        background .25s ease,
+        border-color .25s ease,
+        transform .25s ease !important;
 }
 
 #favorite-products .wishlist-button::after {
-    content: "♥" !important;
-    color: #e64a4a !important;
-    font-size: 18px !important;
-    line-height: 1 !important;
-    display: block !important;
+    display: none !important;
+    content: none !important;
 }
 
 #favorite-products .wishlist-button i {
-    display: none !important;
+    display: block !important;
+    visibility: visible !important;
+
+    font-size: 15px !important;
+    line-height: 1 !important;
+
+    color: #FFD928 !important;
 }
 
 #favorite-products .wishlist-button:hover {
-    background: #a82929 !important;
-    border-color: #a82929 !important;
-    transform: scale(1.08) !important;
-}
-
-#favorite-products .wishlist-button:hover::after {
-    color: white !important;
+    background: rgba(15,15,17,.95) !important;
+    border-color: #FFD928 !important;
+    transform: scale(1.05) !important;
 }
 
 /* ==========================================
-   SELECTION RESERVATION
+   SÉLECTION RÉSERVATION
 ========================================== */
 
 #favorite-products .reservation-selection {
     position: absolute !important;
+
     top: 14px !important;
-    right: 14px !important;
+    left: 14px !important;
+    right: auto !important;
+
     width: 30px !important;
     height: 30px !important;
+
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
+
     cursor: pointer !important;
     z-index: 20 !important;
 }
@@ -255,15 +288,21 @@
 #favorite-products .reservation-selection input {
     appearance: none !important;
     -webkit-appearance: none !important;
+
     width: 21px !important;
     height: 21px !important;
+
     margin: 0 !important;
+
     border: 1px solid rgba(214,180,91,.7) !important;
     border-radius: 6px !important;
+
     background: rgba(10,10,10,.8) !important;
+
     cursor: pointer !important;
-    transition: all .2s ease !important;
     position: relative !important;
+
+    transition: all .2s ease !important;
 }
 
 #favorite-products .reservation-selection input:hover {
@@ -278,93 +317,228 @@
 
 #favorite-products .reservation-selection input:checked::after {
     content: "✓" !important;
+
     position: absolute !important;
     inset: 0 !important;
+
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
+
     color: #111 !important;
     font-size: 13px !important;
     font-weight: 900 !important;
 }
 
-/* CARTE SELECTIONNEE */
 #favorite-products .product-card:has(.reservation-selection input:checked) {
-    border: 1px solid #d6b45b !important;
-    box-shadow: 0 0 18px rgba(214,180,91,.12) !important;
+    border-color: #d6b45b !important;
+
+    box-shadow:
+        0 0 18px rgba(214,180,91,.12),
+        inset 0 1px 1px rgba(255,255,255,.15) !important;
 }
 
 /* ==========================================
-   RECAPITULATIF
+   INFORMATIONS
+========================================== */
+
+#favorite-products .product-info {
+    display: flex !important;
+    flex-direction: column !important;
+
+    flex: 1 !important;
+    min-height: 0 !important;
+
+    padding: 18px !important;
+    gap: 12px !important;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,255,255,.09),
+            rgba(255,255,255,.025) 50%,
+            rgba(255,255,255,.045)
+        ),
+        rgba(15,15,15,.48) !important;
+
+    backdrop-filter: blur(20px) !important;
+    -webkit-backdrop-filter: blur(20px) !important;
+
+    border-top: 1px solid rgba(255,255,255,.14) !important;
+
+    box-sizing: border-box !important;
+}
+
+#favorite-products .product-info h2,
+#favorite-products .product-info h3 {
+    font-family: "Playfair Display", serif !important;
+
+    font-size: 18px !important;
+    line-height: 1.45 !important;
+
+    margin: 0 !important;
+
+    color: #f5f2e9 !important;
+    font-weight: 500 !important;
+}
+
+#favorite-products .product-info p {
+    display: none !important;
+}
+
+/* ==========================================
+   BAS DE CARTE
+========================================== */
+
+#favorite-products .product-bottom {
+    display: flex !important;
+
+    align-items: center !important;
+    justify-content: space-between !important;
+
+    flex-wrap: wrap !important;
+    gap: 12px !important;
+
+    margin-top: auto !important;
+    padding-top: 12px !important;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,255,255,.08),
+            rgba(255,255,255,.025)
+        ),
+        rgba(15,15,15,.35) !important;
+
+    backdrop-filter: blur(20px) !important;
+    -webkit-backdrop-filter: blur(20px) !important;
+
+    border-top: 1px solid rgba(255,255,255,.16) !important;
+}
+
+#favorite-products .product-price {
+    font-size: 20px !important;
+
+    color: #d6b45b !important;
+    font-weight: 700 !important;
+
+    margin: 0 !important;
+}
+
+#favorite-products .product-button {
+    padding: 10px 15px !important;
+    font-size: 12px !important;
+}
+
+/* ==========================================
+   MESSAGE RÉSERVATION
+========================================== */
+
+.cart-page > div:not(#favorite-products):not(.cart-summary) {
+    margin-top: 12px !important;
+}
+
+/* ==========================================
+   RÉCAPITULATIF
 ========================================== */
 
 .cart-summary {
-    margin-top: 50px;
-    padding: 30px;
-    background: linear-gradient(145deg, #171719, #111113);
-    border: 1px solid rgba(214,180,91,.25);
-    border-radius: 14px;
-    box-shadow: 0 10px 30px rgba(0,0,0,.15);
+    margin-top: 25px !important;
+    padding: 22px !important;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,.09),
+            rgba(255,255,255,.025) 45%,
+            rgba(255,255,255,.045)
+        ),
+        rgba(18,18,18,.52) !important;
+
+    backdrop-filter: blur(24px) saturate(140%) !important;
+    -webkit-backdrop-filter: blur(24px) saturate(140%) !important;
+
+    border: 1px solid rgba(255,255,255,.18) !important;
+    border-radius: 18px !important;
+
+    box-shadow:
+        inset 0 1px 1px rgba(255,255,255,.15),
+        0 10px 30px rgba(0,0,0,.2) !important;
 }
 
 .cart-summary h2 {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(22px, 3vw, 30px);
-    font-weight: 500;
-    margin: 0 0 25px;
-    color: #f5f2e9;
+    font-family: "Playfair Display", serif !important;
+    font-size: clamp(20px, 3vw, 26px) !important;
+    font-weight: 500 !important;
+
+    margin: 0 0 18px !important;
+    color: #f5f2e9 !important;
 }
 
 .cart-summary h2 span {
-    color: #d6b45b;
+    color: #d6b45b !important;
 }
 
-/* BOUTON RESERVATION */
+/* Bouton réservation */
+
 .cart-summary .product-button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 14px 24px;
-    background: linear-gradient(135deg, #d6b45b, #a9823b);
-    color: #111;
-    border-radius: 7px;
-    text-decoration: none;
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: .5px;
-    transition: .25s ease;
-    border: none;
+    display: inline-flex !important;
+
+    align-items: center !important;
+    justify-content: center !important;
+
+    padding: 14px 24px !important;
+
+    background: linear-gradient(135deg, #d6b45b, #a9823b) !important;
+    color: #111 !important;
+
+    border-radius: 7px !important;
+    text-decoration: none !important;
+
+    font-size: 12px !important;
+    font-weight: 800 !important;
+    letter-spacing: .5px !important;
+
+    transition: .25s ease !important;
+    border: none !important;
 }
 
 .cart-summary .product-button:hover {
-    transform: translateY(-2px);
-    filter: brightness(1.08);
-    box-shadow: 0 5px 20px rgba(214,180,91,.15);
+    transform: translateY(-2px) !important;
+    filter: brightness(1.08) !important;
+    box-shadow: 0 5px 20px rgba(214,180,91,.15) !important;
 }
 
 /* ==========================================
-   RESPONSIVE
+   MOBILE
 ========================================== */
 
 @media (max-width: 850px) {
     #favorite-products {
-        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)) !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 20px !important;
     }
 }
 
 @media (max-width: 580px) {
+
     .cart-page {
-        width: calc(100% - 30px);
-        padding: 35px 0 60px;
+        width: calc(100% - 30px) !important;
+        padding: 20px 0 40px !important;
     }
 
-    .cart-page h1 {
-        font-size: 38px;
+    .cart-page > h1 {
+        font-size: 25px !important;
+        letter-spacing: 1px !important;
     }
 
     #favorite-products {
-        grid-template-columns: 1fr !important;
+        grid-template-columns: minmax(0, 1fr) !important;
         gap: 20px !important;
+    }
+
+    #favorite-products .product-card {
+        width: 100% !important;
     }
 
     #favorite-products .product-card .product-image {
@@ -374,6 +548,113 @@
     }
 
     .cart-summary {
-        padding: 22px;
+        padding: 20px !important;
     }
+}
+/* ==========================================
+   FAVORIS — CORRECTION ESPACES + VERRE
+========================================== */
+
+/* Neutraliser les espacements imposés par d'autres styles */
+main.cart-page {
+    display: block !important;
+    min-height: auto !important;
+    height: auto !important;
+    padding-top: 20px !important;
+    padding-bottom: 35px !important;
+}
+
+/* Titre */
+.cart-page > h1 {
+    margin: 0 0 12px !important;
+    padding-bottom: 8px !important;
+}
+
+/* Description */
+.cart-page > p:not(.section-eyebrow) {
+    margin: 0 0 10px !important;
+    line-height: 1.5 !important;
+}
+
+/* Grille */
+#favorite-products {
+    margin-top: 12px !important;
+}
+
+/* VERRE FUMÉ PLUS PROFOND */
+#favorite-products .product-card {
+    background:
+        linear-gradient(
+            155deg,
+            rgba(255,255,255,.13) 0%,
+            rgba(255,255,255,.045) 25%,
+            rgba(255,255,255,.015) 55%,
+            rgba(255,255,255,.07) 100%
+        ),
+        rgba(16,16,18,.72) !important;
+
+    backdrop-filter: blur(35px) saturate(170%) !important;
+    -webkit-backdrop-filter: blur(35px) saturate(170%) !important;
+
+    border: 1px solid rgba(255,255,255,.22) !important;
+
+    box-shadow:
+        inset 0 1px 2px rgba(255,255,255,.17),
+        inset 0 0 25px rgba(255,255,255,.025),
+        0 15px 40px rgba(0,0,0,.32) !important;
+}
+
+/* Reflet plus subtil */
+#favorite-products .product-card:hover {
+    border-color: rgba(214,180,91,.42) !important;
+}
+/* ===== FIX ESPACEMENT PAGE FAVORIS ===== */
+
+main.cart-page > .section-eyebrow {
+    display: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+main.cart-page > h1 {
+    margin-top: 0 !important;
+    margin-bottom: 10px !important;
+    padding-top: 0 !important;
+    padding-bottom: 8px !important;
+    line-height: 1.2 !important;
+}
+
+main.cart-page > h1 + p {
+    margin-top: 0 !important;
+    margin-bottom: 10px !important;
+    padding: 0 !important;
+    line-height: 1.5 !important;
+}
+
+main.cart-page > #favorite-products {
+    margin-top: 10px !important;
+    padding-top: 0 !important;
+}
+
+/* Verre plus travaillé */
+main.cart-page #favorite-products .product-card {
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,255,255,.14),
+            rgba(255,255,255,.035) 35%,
+            rgba(255,255,255,.015) 65%,
+            rgba(255,255,255,.08)
+        ),
+        rgba(20,20,20,.65) !important;
+
+    backdrop-filter: blur(28px) saturate(160%) !important;
+    -webkit-backdrop-filter: blur(28px) saturate(160%) !important;
+
+    border: 1px solid rgba(255,255,255,.20) !important;
+
+    box-shadow:
+        inset 0 1px 2px rgba(255,255,255,.15),
+        inset 0 0 20px rgba(255,255,255,.025),
+        0 12px 30px rgba(0,0,0,.3) !important;
 }

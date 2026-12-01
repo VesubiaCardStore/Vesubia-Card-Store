@@ -1,4 +1,3 @@
-
 document.addEventListener("DOMContentLoaded", async () => {
 
     if (typeof supabaseClient === "undefined") {
@@ -8,76 +7,90 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     const PRODUCT_PAGE = "produit.html";
 
-let currentUser = null;
-let wishlistIds = new Set();
+    let currentUser = null;
+    let wishlistIds = new Set();
 
-async function loadWishlist() {
-    const { data: { user }, error: authError } =
-        await supabaseClient.auth.getUser();
+    async function loadWishlist() {
+        const { data: { user }, error: authError } =
+            await supabaseClient.auth.getUser();
 
-    if (authError) throw authError;
+        if (authError) throw authError;
 
-    currentUser = user;
+        currentUser = user;
 
-    if (!currentUser) return;
+        if (!currentUser) return;
 
-    const { data, error } = await supabaseClient
-        .from("wishlist")
-        .select("product_id")
-        .eq("user_id", currentUser.id);
+        const { data, error } = await supabaseClient
+            .from("wishlist")
+            .select("product_id")
+            .eq("user_id", currentUser.id);
 
-    if (error) throw error;
+        if (error) throw error;
 
-    wishlistIds = new Set((data || []).map(item => String(item.product_id)));
-}
-
-async function toggleWishlist(product, button) {
-    if (!currentUser) {
-        window.location.href = "connexion.html";
-        return;
+        wishlistIds = new Set((data || []).map(item => String(item.product_id)));
     }
 
-    const productId = String(product.id);
-    const isFavorite = wishlistIds.has(productId);
-
-    button.disabled = true;
-
-    try {
-        if (isFavorite) {
-            const { error } = await supabaseClient
-                .from("wishlist")
-                .delete()
-                .eq("user_id", currentUser.id)
-                .eq("product_id", productId);
-
-            if (error) throw error;
-
-            wishlistIds.delete(productId);
-        } else {
-            const { error } = await supabaseClient
-                .from("wishlist")
-                .insert({
-                    user_id: currentUser.id,
-                    product_id: productId
-                });
-
-            if (error) throw error;
-
-            wishlistIds.add(productId);
+    async function toggleWishlist(product, button) {
+        if (!currentUser) {
+            window.location.href = "connexion.html";
+            return;
         }
 
-        button.classList.toggle("is-favorite", wishlistIds.has(productId));
-        button.innerHTML = wishlistIds.has(productId)
+        const productId = String(product.id);
+        const isFavorite = wishlistIds.has(productId);
+
+        button.disabled = true;
+
+        try {
+            if (isFavorite) {
+                const { error } = await supabaseClient
+                    .from("wishlist")
+                    .delete()
+                    .eq("user_id", currentUser.id)
+                    .eq("product_id", productId);
+
+                if (error) throw error;
+
+                wishlistIds.delete(productId);
+
+            } else {
+                const { error } = await supabaseClient
+                    .from("wishlist")
+                    .insert({
+                        user_id: currentUser.id,
+                        product_id: productId
+                    });
+
+                if (error) throw error;
+
+                wishlistIds.add(productId);
+            }
+
+            updateWishlistButton(button, productId);
+
+        } catch (error) {
+            console.error("Erreur favoris :", error);
+            alert("Impossible de modifier votre liste d'envies.");
+        } finally {
+            button.disabled = false;
+        }
+    }
+
+    // MISE À JOUR DU COEUR
+    function updateWishlistButton(button, productId) {
+        const isFavorite = wishlistIds.has(String(productId));
+
+        button.classList.toggle("is-favorite", isFavorite);
+
+        button.innerHTML = isFavorite
             ? '<i class="fa-solid fa-heart"></i>'
             : '<i class="fa-regular fa-heart"></i>';
 
-    } catch (error) {
-        console.error("Erreur favoris :", error);
-        alert("Impossible de modifier votre liste d'envies.");
-    } finally {
-        button.disabled = false;
+        button.setAttribute(
+            "aria-label",
+            isFavorite ? "Retirer des favoris" : "Ajouter aux favoris"
+        );
     }
-}
 
     function formatPrice(price) {
         const value = Number(price);
@@ -137,32 +150,19 @@ async function toggleWishlist(product, button) {
 
         imageWrapper.appendChild(image);
 
+        // FAVORIS
+        const favoriteButton = document.createElement("button");
+        favoriteButton.type = "button";
+        favoriteButton.className = "wishlist-button";
 
+        updateWishlistButton(favoriteButton, product.id);
 
-const favoriteButton = document.createElement("button");
-favoriteButton.type = "button";
-favoriteButton.className = "wishlist-button";
+        favoriteButton.addEventListener("click", event => {
+            event.stopPropagation();
+            toggleWishlist(product, favoriteButton);
+        });
 
-const isFavorite = wishlistIds.has(String(product.id));
-
-favoriteButton.classList.toggle("is-favorite", isFavorite);
-favoriteButton.innerHTML = isFavorite
-    ? '<i class="fa-solid fa-heart"></i>'
-    : '<i class="fa-regular fa-heart"></i>';
-
-favoriteButton.setAttribute(
-    "aria-label",
-    isFavorite ? "Retirer des favoris" : "Ajouter aux favoris"
-);
-
-favoriteButton.addEventListener("click", event => {
-    event.stopPropagation();
-    toggleWishlist(product, favoriteButton);
-});
-
-imageWrapper.appendChild(favoriteButton);
-
-
+        imageWrapper.appendChild(favoriteButton);
 
         // BADGE À LA UNE
         if (featured && product.featured) {
@@ -405,35 +405,38 @@ imageWrapper.appendChild(favoriteButton);
             description.textContent = product.description ||
                 "Aucune description n’a été renseignée pour ce produit.";
 
-      // BOUTON FAVORIS SUR LA FICHE PRODUIT
-const favoriteButton = document.createElement("button");
-favoriteButton.type = "button";
-favoriteButton.className = "product-detail-buy product-detail-favorite";
+            // BOUTON FAVORIS SUR LA FICHE PRODUIT
+            const favoriteButton = document.createElement("button");
+            favoriteButton.type = "button";
+            favoriteButton.className =
+                "product-detail-buy product-detail-favorite";
 
-function updateFavoriteButton() {
-    const isFavorite = wishlistIds.has(String(product.id));
+            function updateFavoriteButton() {
+                const isFavorite = wishlistIds.has(String(product.id));
 
-    favoriteButton.classList.toggle("is-favorite", isFavorite);
+                favoriteButton.classList.toggle("is-favorite", isFavorite);
 
-    favoriteButton.innerHTML = isFavorite
-        ? '<i class="fa-solid fa-heart"></i> Retirer des favoris'
-        : '<i class="fa-regular fa-heart"></i> Ajouter aux favoris';
-}
+                favoriteButton.innerHTML = isFavorite
+                    ? '<i class="fa-solid fa-heart"></i> Retirer des favoris'
+                    : '<i class="fa-regular fa-heart"></i> Ajouter aux favoris';
+            }
 
-updateFavoriteButton();
+            updateFavoriteButton();
 
-favoriteButton.addEventListener("click", async () => {
-    await toggleWishlist(product, favoriteButton);
-    updateFavoriteButton();
-});
-content.append(
-    eyebrow,
-    title,
-    price,
-    stock,
-    description,
-    favoriteButton
-);
+            favoriteButton.addEventListener("click", async () => {
+                await toggleWishlist(product, favoriteButton);
+                updateFavoriteButton();
+            });
+
+            content.append(
+                eyebrow,
+                title,
+                price,
+                stock,
+                description,
+                favoriteButton
+            );
+
             container.append(image, content);
 
             await loadRelatedProducts(product);
@@ -505,15 +508,15 @@ content.append(
     // ==========================================
 
     try {
-    await loadWishlist();
-} catch (error) {
-    console.error("Erreur chargement favoris :", error);
-}
+        await loadWishlist();
+    } catch (error) {
+        console.error("Erreur chargement favoris :", error);
+    }
 
-await Promise.all([
-    loadFeaturedProducts(),
-    loadShopProducts(),
-    loadProductDetail()
-]);
+    await Promise.all([
+        loadFeaturedProducts(),
+        loadShopProducts(),
+        loadProductDetail()
+    ]);
 
 });

@@ -1,11 +1,9 @@
-
 /* =========================================
    BOUTIQUE MOBILE — VESUBIA
 ========================================= */
 
 @media (max-width: 600px) {
 
-    /* Catalogue */
     #shop-products {
         display: grid !important;
         grid-template-columns: minmax(0, 1fr) !important;
@@ -17,7 +15,6 @@
         box-sizing: border-box !important;
     }
 
-    /* Carte produit */
     #shop-products .product-card {
         display: flex !important;
         flex-direction: column !important;
@@ -28,25 +25,21 @@
         margin: 0 !important;
         overflow: hidden !important;
         box-sizing: border-box !important;
-
         background: #151518 !important;
         border: 1px solid rgba(255, 217, 40, .35) !important;
         border-radius: 13px !important;
         box-shadow: 0 8px 24px rgba(0, 0, 0, .35) !important;
     }
 
-    /* Image */
     #shop-products .product-image {
         display: flex !important;
         align-items: center !important;
         justify-content: center !important;
-
         width: 100% !important;
         height: 220px !important;
         min-height: 220px !important;
         padding: 18px !important;
         box-sizing: border-box !important;
-
         background: #101013 !important;
     }
 
@@ -58,13 +51,11 @@
         object-fit: contain !important;
     }
 
-    /* Informations */
     #shop-products .product-info {
         display: flex !important;
         flex-direction: column !important;
         flex: 1 !important;
         gap: 11px !important;
-
         width: 100% !important;
         padding: 18px !important;
         box-sizing: border-box !important;
@@ -85,7 +76,6 @@
         line-height: 1.6 !important;
     }
 
-    /* Prix */
     #shop-products .product-price {
         margin-top: 5px !important;
         color: #FFD928 !important;
@@ -93,18 +83,15 @@
         font-weight: 700 !important;
     }
 
-    /* Bouton */
     #shop-products .product-button {
         display: flex !important;
         align-items: center !important;
         justify-content: center !important;
-
         width: 100% !important;
         min-height: 46px !important;
         margin-top: 5px !important;
         padding: 12px !important;
         box-sizing: border-box !important;
-
         background: #E53935 !important;
         border: 1px solid #E53935 !important;
         border-radius: 7px !important;
@@ -118,18 +105,29 @@
         color: #101013 !important;
     }
 }
-/* VESUBIA — PRIX ACCUEIL À LA MÊME TAILLE QUE BOUTIQUE */
+
+
+/* =========================================
+   PRIX — ACCUEIL
+========================================= */
+
 #featured-products .product-price {
-    font-size: 15px !important;
+    font-size: 22px !important;
     line-height: 1 !important;
     font-weight: 700 !important;
-}/* ACCUEIL : PRIX IDENTIQUE À LA BOUTIQUE */
+}
+
 #featured-products .product-card .product-info .product-bottom .product-price {
     font-family: 'Cormorant Garamond', serif !important;
     font-size: 22px !important;
     font-weight: 700 !important;
     line-height: 1 !important;
-}/* VESUBIA — FIX BOUTON PRODUIT SUR MOBILE */
+}
+
+
+/* =========================================
+   BOUTONS PRODUITS — MOBILE
+========================================= */
 
 @media (max-width: 650px) {
 
@@ -167,106 +165,11 @@
         padding: 12px !important;
     }
 }
-/* ==================================================
-   1. RESPONSIVE TABLETTES
-================================================== */
-
-@media (max-width: 1100px) {
-
-    .site-header {
-        flex-wrap: wrap;
-        justify-content: center;
-
-        padding: 20px 3%;
-    }
-
-    .main-nav {
-        order: 3;
-        width: 100%;
-
-        flex-wrap: wrap;
-        gap: 22px;
-    }
-
-    .products-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
-}/* ==================================================
-   17. RESPONSIVE TELEPHONES
-================================================== */
-
-@media (max-width: 650px) {
-
-    .site-header {
-        padding: 15px 4%;
-        gap: 15px;
-    }
-
-    .brand {
-        gap: 10px;
-    }
-
-    .brand img {
-        width: 52px;
-        height: 52px;
-    }
-
-    .brand-name strong {
-        font-size: 19px;
-    }
-
-    .brand-name small {
-        font-size: 8px;
-        letter-spacing: 3px;
-    }
-
-    .main-nav {
-        justify-content: flex-start;
-
-        flex-wrap: nowrap;
-        overflow-x: auto;
-
-        width: 100%;
-        padding: 5px 0 10px;
-
-        gap: 20px;
-    }
-
-    .main-nav a {
-        font-size: 13px;
-    }
-
-    .header-actions {
-        gap: 12px;
-    }
-
-    .header-search,
-    .header-cart {
-        font-size: 11px;
-    }
-
-    .theme-toggle {
-        width: 36px;
-        height: 36px;
-        font-size: 17px;
-    }
-
-    section {
-        padding: 45px 5%;
-    }
-
-    .products-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 13px;
-    }
-
-}
 
 
-/* ==================================================
-   18. PETITS TELEPHONES
-================================================== */
+/* =========================================
+   PETITS TELEPHONES
+========================================= */
 
 @media (max-width: 380px) {
 
@@ -281,14 +184,15 @@
     .products-grid {
         grid-template-columns: 1fr;
     }
-
 }
 
-/* =================================
-   ADAPTATION MOBILE
-================================= */
+
+/* =========================================
+   ADAPTATION TABLETTES — PRODUITS
+========================================= */
 
 @media (max-width: 850px) {
+
     .featured-products {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 18px;
@@ -297,9 +201,16 @@
     .product-image {
         height: 230px;
     }
+
 }
 
+
+/* =========================================
+   ADAPTATION MOBILE — ACCUEIL
+========================================= */
+
 @media (max-width: 520px) {
+
     .featured-section {
         padding: 55px 16px;
     }
@@ -353,9 +264,12 @@
 }
 
 
-/* PACKS À LA UNE — RESPONSIVE */
+/* =========================================
+   PACKS À LA UNE
+========================================= */
 
 @media (max-width: 850px) {
+
     #featured-products {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 20px;
@@ -363,6 +277,7 @@
 }
 
 @media (max-width: 580px) {
+
     #featured-products {
         grid-template-columns: 1fr;
         max-width: 390px;
@@ -376,187 +291,12 @@
 
 
 /* =========================================
-   MOBILE — HEADER ET BOUTIQUE
+   HEADER — RESPONSIVE UNIFIÉ
 ========================================= */
 
-@media (max-width: 650px) {
+/* TABLETTES ET PETITS ORDINATEURS */
 
-    .site-header,
-    .rare-page .site-header {
-        display: flex !important;
-        flex-direction: column !important;
-        justify-content: center !important;
-        align-items: center !important;
-        width: 100% !important;
-        height: auto !important;
-        min-height: 0 !important;
-        padding: 12px 12px 10px !important;
-        gap: 8px !important;
-        box-sizing: border-box !important;
-    }
-
-    /* Logo */
-
-    .site-header > .brand,
-    .rare-page .site-header > .brand {
-        display: flex !important;
-        justify-content: center !important;
-        align-items: center !important;
-        width: 100% !important;
-        margin: 0 !important;
-    }
-
-    .site-header .brand img,
-    .rare-page .site-header .brand img {
-        width: 48px !important;
-        height: 48px !important;
-    }
-
-    .site-header .brand-name strong,
-    .rare-page .site-header .brand-name strong {
-        font-size: 21px !important;
-    }
-
-    /* Navigation */
-
-    .site-header > .main-nav,
-    .rare-page .site-header > .main-nav {
-        order: 2 !important;
-        display: flex !important;
-        justify-content: center !important;
-        align-items: center !important;
-        flex-wrap: nowrap !important;
-        width: 100% !important;
-        max-width: 100% !important;
-        min-width: 0 !important;
-        margin: 0 !important;
-        padding: 3px 0 7px !important;
-        gap: clamp(10px, 3vw, 18px) !important;
-        overflow-x: auto !important;
-        overflow-y: hidden !important;
-        scrollbar-width: none !important;
-        -webkit-overflow-scrolling: touch;
-    }
-
-    .site-header > .main-nav::-webkit-scrollbar,
-    .rare-page .site-header > .main-nav::-webkit-scrollbar {
-        display: none !important;
-    }
-
-    .site-header .main-nav a,
-    .rare-page .site-header .main-nav a {
-        flex: 0 0 auto !important;
-        padding: 7px 0 !important;
-        font-size: 13px !important;
-        line-height: 1.2 !important;
-        white-space: nowrap !important;
-    }
-
-    /* Actions masquées sur mobile */
-
-    .site-header > .header-actions,
-    .site-header > .header-icons {
-        display: none !important;
-    }
-
-    /* Cartes boutique */
-
-    #shop-products .product-card > .product-image img {
-        height: 155px !important;
-    }
-
-    #shop-products .product-card > .product-info {
-        padding: 12px !important;
-    }
-}
-
-/* Très petits écrans */
-
-@media (max-width: 380px) {
-
-    .site-header .main-nav,
-    .rare-page .site-header .main-nav {
-        gap: 9px !important;
-    }
-
-    .site-header .main-nav a,
-    .rare-page .site-header .main-nav a {
-        font-size: 12px !important;
-    }
-}
-
-/* =========================================
-   VESUBIA — UNIFORMISATION MENU MOBILE
-   Taille identique à la deuxième capture
-========================================= */
-
-@media (max-width: 650px) {
-
-    .site-header .main-nav a,
-    .rare-page .site-header .main-nav a {
-        font-size: 14px !important;
-        font-weight: 600 !important;
-        line-height: 1.3 !important;
-        white-space: nowrap !important;
-    }
-
-}
-
-@media (max-width: 380px) {
-
-    .site-header .main-nav a,
-    .rare-page .site-header .main-nav a {
-        font-size: 14px !important;
-    }
-
-}
-
-/* ==========================================
-   VESUBIA — MENU RESPONSIVE PROPRE
-========================================== */
-
-/* BOUTON HAMBURGER */
-
-.menu-toggle {
-    display: none;
-    width: 44px;
-    height: 44px;
-    padding: 10px;
-    background: transparent;
-    border: 1px solid var(--gold);
-    border-radius: 6px;
-    cursor: pointer;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 6px;
-    z-index: 10000;
-}
-
-.menu-toggle span {
-    display: block;
-    width: 21px;
-    height: 2px;
-    background: var(--gold-light);
-    border-radius: 2px;
-    transition: 0.3s ease;
-}
-
-.menu-toggle.active span:nth-child(1) {
-    transform: translateY(8px) rotate(45deg);
-}
-
-.menu-toggle.active span:nth-child(2) {
-    opacity: 0;
-}
-
-.menu-toggle.active span:nth-child(3) {
-    transform: translateY(-8px) rotate(-45deg);
-}
-
-/* TABLETTES : MENU CLASSIQUE COMPACT */
-
-@media (min-width: 651px) and (max-width: 1100px) {
+@media (min-width: 651px) and (max-width: 1400px) {
 
     .site-header {
         display: flex !important;
@@ -564,25 +304,21 @@
         align-items: center !important;
         justify-content: space-between !important;
         flex-wrap: nowrap !important;
-        gap: 10px !important;
-        padding: 12px 2% !important;
+        gap: 12px !important;
+        padding: 12px 3% !important;
         min-height: 90px !important;
-        height: auto !important;
         box-sizing: border-box !important;
     }
 
     .site-header > .brand {
-        display: flex !important;
         flex: 0 0 auto !important;
-        align-items: center !important;
-        gap: 6px !important;
-        width: auto !important;
         margin: 0 !important;
+        gap: 6px !important;
     }
 
-    .site-header .brand img {
-        width: 43px !important;
-        height: 43px !important;
+    .site-header > .brand img {
+        width: 42px !important;
+        height: 42px !important;
         object-fit: contain !important;
     }
 
@@ -600,36 +336,41 @@
     }
 
     .site-header > .main-nav {
-        display: flex !important;
         position: static !important;
         transform: none !important;
+        display: flex !important;
         flex: 1 1 auto !important;
         width: auto !important;
         max-width: none !important;
         min-width: 0 !important;
-        justify-content: flex-end !important;
+        justify-content: center !important;
         align-items: center !important;
         flex-wrap: wrap !important;
-        gap: 5px 12px !important;
-        padding: 0 !important;
+        gap: 5px 10px !important;
         margin: 0 !important;
+        padding: 0 !important;
         overflow: visible !important;
-        background: transparent !important;
-        box-shadow: none !important;
-        border: none !important;
     }
 
     .site-header > .main-nav a {
-        display: inline-flex !important;
-        width: auto !important;
-        flex: 0 0 auto !important;
-        padding: 5px 0 !important;
         font-size: 12px !important;
+        padding: 7px 8px !important;
         white-space: nowrap !important;
+        flex: 0 0 auto !important;
+    }
+
+    .site-header > .header-actions {
+        display: flex !important;
+        flex: 0 0 auto !important;
+        gap: 10px !important;
+        align-items: center !important;
     }
 }
 
-/* TÉLÉPHONES : MENU HAMBURGER */
+
+/* =========================================
+   HEADER — MOBILE
+========================================= */
 
 @media (max-width: 650px) {
 
@@ -647,6 +388,8 @@
         box-sizing: border-box !important;
         overflow: visible !important;
     }
+
+    /* LOGO */
 
     .site-header > .brand {
         display: flex !important;
@@ -671,203 +414,7 @@
         letter-spacing: 3px !important;
     }
 
-    .site-header > .menu-toggle {
-        display: flex !important;
-        position: absolute !important;
-        right: 12px !important;
-        top: 50% !important;
-        transform: translateY(-50%) !important;
-    }
-
-    .site-header > .main-nav {
-        display: none !important;
-        position: fixed !important;
-        top: 76px !important;
-        left: 0 !important;
-        right: 0 !important;
-        width: 100% !important;
-        max-width: none !important;
-        flex-direction: column !important;
-        align-items: stretch !important;
-        justify-content: flex-start !important;
-        gap: 0 !important;
-        margin: 0 !important;
-        padding: 12px 5% 20px !important;
-        box-sizing: border-box !important;
-        background: #101014 !important;
-        border-bottom: 2px solid var(--gold) !important;
-        box-shadow: 0 12px 25px rgba(0,0,0,0.45) !important;
-        z-index: 9999 !important;
-    }
-
-    .site-header > .main-nav.is-open {
-        display: flex !important;
-    }
-
-    .site-header > .main-nav a {
-        display: flex !important;
-        align-items: center !important;
-        width: 100% !important;
-        padding: 13px 8px !important;
-        font-size: 15px !important;
-        border-bottom: 1px solid rgba(182,154,97,0.15);
-    }
-
-    .site-header > .main-nav a::after {
-        display: none !important;
-    }
-}
-
-/* VESUBIA — FIX MENU CARTES RARES */
-
-@media (max-width: 650px) {
-
-    .rare-page .site-header > .main-nav:not(.is-open) {
-        display: none !important;
-    }
-
-    .rare-page .site-header > .main-nav.is-open {
-        display: flex !important;
-        position: fixed !important;
-        top: 76px !important;
-        left: 0 !important;
-        right: 0 !important;
-        width: 100% !important;
-        max-width: 100% !important;
-        height: auto !important;
-        flex-direction: column !important;
-        background: #101014 !important;
-        z-index: 9999 !important;
-        padding: 12px 5% 20px !important;
-        box-sizing: border-box !important;
-    }
-
-    .rare-page .site-header > .main-nav a {
-        display: flex !important;
-        width: 100% !important;
-        padding: 13px 8px !important;
-        box-sizing: border-box !important;
-    }
-}
-
-/* VESUBIA — ESPACEMENT LOGO / MENU TABLETTE */
-
-@media (min-width: 651px) and (max-width: 1100px) {
-
-    .site-header {
-        justify-content: space-between !important;
-        gap: 20px !important;
-        padding: 12px 3% !important;
-    }
-
-    .site-header > .brand {
-        flex-shrink: 0 !important;
-        margin-right: 10px !important;
-    }
-
-    .site-header .brand img {
-        width: 40px !important;
-        height: 40px !important;
-    }
-
-    .site-header .brand-name strong {
-        font-size: 16px !important;
-    }
-
-    .site-header .brand-name small {
-        font-size: 6px !important;
-        letter-spacing: 2px !important;
-    }
-
-    .site-header > .main-nav {
-        flex: 1 1 0 !important;
-        min-width: 0 !important;
-        justify-content: flex-end !important;
-        gap: 5px 10px !important;
-    }
-
-    .site-header > .main-nav a {
-        font-size: 11px !important;
-    }
-}
-
-/* VESUBIA — CORRECTION DEFINITIVE TABLETTES */
-
-@media (min-width: 651px) and (max-width: 1400px) {
-
-    .site-header {
-        display: flex !important;
-        flex-direction: row !important;
-        justify-content: space-between !important;
-        align-items: center !important;
-        gap: 15px !important;
-        padding: 12px 3% !important;
-        min-height: 90px !important;
-    }
-
-    .site-header > .brand {
-        position: relative !important;
-        left: auto !important;
-        transform: none !important;
-        flex: 0 0 auto !important;
-        margin: 0 !important;
-        gap: 6px !important;
-    }
-
-    .site-header > .brand img {
-        width: 42px !important;
-        height: 42px !important;
-    }
-
-    .site-header > .brand .brand-name strong {
-        font-size: 18px !important;
-    }
-
-    .site-header > .main-nav {
-        position: static !important;
-        left: auto !important;
-        right: auto !important;
-        top: auto !important;
-        transform: none !important;
-
-        display: flex !important;
-        flex: 1 1 auto !important;
-        width: auto !important;
-        max-width: none !important;
-        min-width: 0 !important;
-
-        justify-content: center !important;
-        align-items: center !important;
-        flex-wrap: wrap !important;
-        gap: 5px 12px !important;
-
-        margin: 0 !important;
-        padding: 0 !important;
-        overflow: visible !important;
-        background: transparent !important;
-        box-shadow: none !important;
-    }
-
-    .site-header > .main-nav a {
-        width: auto !important;
-        flex: 0 0 auto !important;
-        font-size: 15px !important;
-        padding: 7px 0 !important;
-        white-space: nowrap !important;
-    }
-
-    .site-header > .menu-toggle {
-        display: none !important;
-    }
-}
-
-/* ==========================================
-   VESUBIA — RESTAURATION MENU MOBILE
-========================================== */
-
-@media screen and (max-width: 650px) {
-
-    /* RESTAURATION DU HAMBURGER */
+    /* HAMBURGER */
 
     .site-header > .menu-toggle {
         display: flex !important;
@@ -878,13 +425,13 @@
         z-index: 10000 !important;
     }
 
-    /* MENU FERMÉ PAR DÉFAUT */
+    /* MENU FERMÉ */
 
     .site-header > .main-nav:not(.is-open) {
         display: none !important;
     }
 
-    /* MENU OUVERT AU CLIC */
+    /* MENU OUVERT */
 
     .site-header > .main-nav.is-open {
         display: flex !important;
@@ -895,41 +442,52 @@
         width: 100% !important;
         max-width: 100% !important;
         flex-direction: column !important;
+        align-items: stretch !important;
+        justify-content: flex-start !important;
+        gap: 0 !important;
+        margin: 0 !important;
+        padding: 12px 5% 20px !important;
+        box-sizing: border-box !important;
         background: #101014 !important;
+        border-bottom: 2px solid var(--gold) !important;
+        box-shadow: 0 12px 25px rgba(0, 0, 0, .45) !important;
         z-index: 9999 !important;
     }
-}/* =========================================
-   CONTACT — CENTRAGE REEL DU MENU DESKTOP
-========================================= */
 
-@media (min-width: 1401px) {
-    .sav-page .site-header > .main-nav {
-        position: absolute !important;
-        left: 50% !important;
-        top: 50% !important;
-        transform: translate(-50%, -50%) !important;
-        width: max-content !important;
-        max-width: none !important;
-        flex: none !important;
-        justify-content: center !important;
-        margin: 0 !important;
+    .site-header > .main-nav a {
+        display: flex !important;
+        align-items: center !important;
+        width: 100% !important;
+        padding: 13px 8px !important;
+        font-size: 15px !important;
+        font-weight: 600 !important;
+        line-height: 1.3 !important;
+        white-space: nowrap !important;
+        border-bottom: 1px solid rgba(182, 154, 97, .15) !important;
+        box-sizing: border-box !important;
+    }
+
+    .site-header > .main-nav a::after {
+        display: none !important;
+    }
+
+    /* ACTIONS MASQUÉES SUR MOBILE */
+
+    .site-header > .header-actions,
+    .site-header > .header-icons {
+        display: none !important;
     }
 }
 
-@media (min-width: 651px) and (max-width: 1400px) {
-    .sav-page .site-header {
-        position: relative !important;
+
+/* =========================================
+   TRES PETITS ECRANS
+========================================= */
+
+@media (max-width: 380px) {
+
+    .site-header .main-nav a {
+        font-size: 14px !important;
     }
 
-    .sav-page .site-header > .main-nav {
-        position: absolute !important;
-        left: 50% !important;
-        top: 50% !important;
-        transform: translate(-50%, -50%) !important;
-        width: max-content !important;
-        max-width: calc(100% - 380px) !important;
-        flex: none !important;
-        justify-content: center !important;
-        margin: 0 !important;
-    }
 }

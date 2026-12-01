@@ -1,16 +1,25 @@
+
 /* ==========================================
-   BOUTIQUE VESUBIA
+   BOUTIQUE VESUBIA — VERRE FUMÉ
 ========================================== */
 
 .shop-page {
     width: min(1200px, 92%);
     margin: 0 auto;
-    padding: 65px 0 90px;
+    padding: 20px 0 50px;
 }
 
-.shop-heading {
+/* ==========================================
+   EN-TÊTE BOUTIQUE
+========================================== */
+
+.shop-heading,
+.shop-heading-compact {
     text-align: center;
-    margin-bottom: 55px;
+    margin: 0 0 20px !important;
+    padding: 0 !important;
+    min-height: 0 !important;
+    height: auto !important;
 }
 
 .shop-heading .section-eyebrow {
@@ -21,7 +30,7 @@
 }
 
 .shop-heading h1 {
-    margin: 15px 0;
+    margin: 8px 0 0 !important;
     font-size: clamp(34px, 5vw, 52px);
 }
 
@@ -32,11 +41,50 @@
     opacity: 0.75;
 }
 
+/* ==========================================
+   DESCRIPTION
+   SUPPRESSION DU HALO RADIAL
+========================================== */
+
+.shop-selection-description {
+    text-align: center;
+    color: #c5c4c0;
+    font-size: 13px;
+    line-height: 1.8;
+    max-width: 700px;
+    margin: 20px auto 30px !important;
+    padding: 0 !important;
+    font-family: 'Poppins', sans-serif;
+    background: none !important;
+    box-shadow: none !important;
+}
+
+.shop-page .shop-heading.shop-heading-compact {
+    position: relative;
+}
+
+.shop-page .shop-heading.shop-heading-compact
+.shop-selection-description {
+    position: relative;
+    max-width: 620px;
+    margin: 20px auto 30px !important;
+    padding: 0 !important;
+    line-height: 1.7;
+    opacity: 1;
+    z-index: 1;
+    background: none !important;
+}
+
+/* ==========================================
+   BARRE DE RECHERCHE ET FILTRES
+========================================== */
+
 .shop-toolbar {
     display: flex;
     justify-content: space-between;
     gap: 15px;
-    margin-bottom: 25px;
+    margin-top: 0 !important;
+    margin-bottom: 18px !important;
 }
 
 .shop-search {
@@ -49,17 +97,62 @@
     box-sizing: border-box;
     padding: 14px 16px;
     color: inherit;
-    background: var(--surface-color, #0d192a);
-    border: 1px solid rgba(197, 164, 96, 0.35);
-    border-radius: 6px;
+
+    /* VERRE FUMÉ */
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,255,255,0.10),
+            rgba(255,255,255,0.025) 45%,
+            rgba(255,255,255,0.055)
+        ),
+        rgba(20,20,20,0.42);
+
+    backdrop-filter: blur(24px) saturate(140%);
+    -webkit-backdrop-filter: blur(24px) saturate(140%);
+
+    border: 1px solid rgba(255,255,255,0.24);
+
+    border-radius: 14px;
+
+    box-shadow:
+        inset 0 1px 1px rgba(255,255,255,0.20),
+        inset 0 -1px 1px rgba(255,255,255,0.035),
+        0 8px 25px rgba(0,0,0,0.18);
+
+    transition:
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        background 0.25s ease;
+}
+
+.shop-toolbar input::placeholder {
+    color: rgba(220,220,220,0.65);
+}
+
+.shop-toolbar input:focus,
+.shop-toolbar select:focus {
+    outline: none;
+
+    border-color: rgba(255,255,255,0.42);
+
+    box-shadow:
+        inset 0 1px 1px rgba(255,255,255,0.22),
+        0 0 0 1px rgba(255,255,255,0.06);
 }
 
 .shop-toolbar select {
     max-width: 240px;
+    cursor: pointer;
 }
 
+/* ==========================================
+   RÉSULTATS
+========================================== */
+
 .shop-results {
-    margin-bottom: 20px;
+    margin-top: 0 !important;
+    margin-bottom: 15px !important;
     opacity: 0.7;
     font-size: 13px;
 }
@@ -76,75 +169,67 @@
     opacity: 0.7;
 }
 
-@media (max-width: 650px) {
-    .shop-toolbar {
-        flex-direction: column;
-    }
+/* ==========================================
+   CARTES PRODUITS — VERRE FUMÉ
+========================================== */
 
-    .shop-toolbar select {
-        max-width: none;
-    }
+#shop-products .product-card {
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,0.105),
+            rgba(255,255,255,0.025) 38%,
+            rgba(255,255,255,0.055) 75%,
+            rgba(255,255,255,0.025)
+        ),
+        rgba(18,18,18,0.52) !important;
 
-    .shop-page {
-        padding-top: 40px;
-    }
+    backdrop-filter: blur(26px) saturate(145%);
+    -webkit-backdrop-filter: blur(26px) saturate(145%);
+
+    border: 1px solid rgba(255,255,255,0.24) !important;
+
+    box-shadow:
+        inset 0 1px 1px rgba(255,255,255,0.24),
+        inset 0 -1px 1px rgba(255,255,255,0.04),
+        0 12px 35px rgba(0,0,0,0.28) !important;
+
+    border-radius: 24px !important;
+
+    overflow: hidden;
+
+    transition:
+        border-color 0.3s ease,
+        box-shadow 0.3s ease,
+        transform 0.3s ease;
 }
 
 /* ==========================================
-   BOUTIQUE - ESPACEMENTS COMPACTS
+   ZONE BAS DE CARTE
 ========================================== */
 
-.shop-page {
-    padding-top: 20px !important;
-    padding-bottom: 50px;
+#shop-products .product-bottom {
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,255,255,0.09),
+            rgba(255,255,255,0.025) 50%,
+            rgba(255,255,255,0.045)
+        ),
+        rgba(15,15,15,0.48) !important;
+
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    border-top: 1px solid rgba(255,255,255,0.18);
+
+    box-shadow:
+        inset 0 1px 1px rgba(255,255,255,0.12);
 }
 
-.shop-heading,
-.shop-heading-compact {
-    margin: 0 0 20px !important;
-    padding: 0 !important;
-    min-height: 0 !important;
-    height: auto !important;
-}
-
-.shop-heading h1 {
-    margin: 8px 0 0 !important;
-}
-
-.shop-catalogue {
-    margin-top: 0 !important;
-    padding-top: 0 !important;
-}
-
-.shop-toolbar {
-    margin-top: 0 !important;
-    margin-bottom: 18px !important;
-}
-
-.shop-results {
-    margin-top: 0 !important;
-    margin-bottom: 15px !important;
-}
-
-/* CORRECTION BOUTON MOBILE BOUTIQUE */
-
-@media (max-width: 580px) {
-    #shop-products .product-bottom {
-        display: flex !important;
-        flex-direction: row !important;
-        justify-content: space-between !important;
-        align-items: center !important;
-    }
-
-    #shop-products .product-bottom .product-button {
-        width: auto !important;
-        flex: 0 0 auto !important;
-        padding: 8px 14px !important;
-        font-size: 12px !important;
-    }
-}
-
-/* VESUBIA — INDEX MOBILE : 1 PRODUIT PAR LIGNE */
+/* ==========================================
+   GRILLE MOBILE
+========================================== */
 
 @media screen and (max-width: 650px) {
 
@@ -162,50 +247,195 @@
 }
 
 /* ==========================================
-   VESUBIA — DESCRIPTION SÉLECTION BOUTIQUE
+   BOUTON MOBILE
 ========================================== */
 
-.shop-selection-description {
-    text-align: center;
-    color: #c5c0c0;
-    font-size: 13px;
-    line-height: 1.8;
-    max-width: 700px;
-    margin: 0 auto 30px;
-    font-family: 'Poppins', sans-serif;
+@media (max-width: 580px) {
+
+    #shop-products .product-bottom {
+        display: flex !important;
+        flex-direction: row !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+    }
+
+    #shop-products .product-bottom .product-button {
+        width: auto !important;
+        flex: 0 0 auto !important;
+        padding: 8px 14px !important;
+        font-size: 12px !important;
+    }
 }
 
-.shop-page .shop-heading.shop-heading-compact {
-    position: relative;
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 650px) {
+
+    .shop-toolbar {
+        flex-direction: column;
+    }
+
+    .shop-toolbar select {
+        max-width: none;
+    }
+
+    .shop-page {
+        padding-top: 20px;
+        padding-bottom: 50px;
+    }
 }
 
-.shop-page .shop-heading.shop-heading-compact .shop-selection-description {
-    position: relative;
-    max-width: 620px;
-    margin: 20px auto 30px !important;
-    padding: 20px 25px;
-    line-height: 1.7;
-    opacity: 1;
-    z-index: 1;
+/* BOUTIQUE — RÉDUCTION ESPACE INTRO / CATALOGUE */
+
+.shop-page {
+    padding-top: 30px !important;
 }
 
-.shop-page .shop-heading.shop-heading-compact .shop-selection-description {
-    background: radial-gradient(
-        ellipse at center,
-        rgba(175, 172, 131, 0.18) 0%,
-        rgba(243, 229, 165, 0.08) 45%,
-        transparent 75%
-    );
+.shop-heading.shop-heading-compact {
+    margin-bottom: 15px !important;
+    padding-bottom: 0 !important;
 }
 
-/* CORRECTION FINALE DE LA DESCRIPTION */
+.shop-catalogue {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+}
 
-.shop-selection-description {
-    text-align: center;
-    color: #c5c4c0;
-    font-size: 13px;
-    line-height: 1.8;
-    max-width: 700px;
-    margin: 0 auto 30px;
-    font-family: 'Poppins', sans-serif;
+
+/* ===== BOUTIQUE — BANDEAU SOBRE ===== */
+
+.shop-heading.shop-heading-compact {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 18px 0 22px;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(212,175,55,0.18);
+    text-align: left;
+}
+
+.shop-heading.shop-heading-compact h1 {
+    width: min(1200px, 90%);
+    margin: 0 auto;
+    color: #f0eee9;
+    font-family: "Playfair Display", serif;
+    font-size: 30px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* Fil d'Ariane */
+
+.shop-breadcrumb {
+    width: min(1200px, 90%);
+    margin: 0 auto;
+    padding: 22px 0 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.45);
+}
+
+.shop-breadcrumb a {
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.shop-breadcrumb a:hover {
+    color: #d4af37;
+}
+
+.shop-breadcrumb span:nth-child(2) {
+    color: #d4af37;
+}
+
+.shop-breadcrumb span:last-child {
+    color: rgba(255,255,255,0.5);
+}
+
+/* Catalogue */
+
+.shop-catalogue {
+    padding-top: 30px;
+}
+
+@media (max-width: 768px) {
+    .shop-heading.shop-heading-compact h1 {
+        font-size: 25px;
+        letter-spacing: 1.5px;
+    }
+}
+/* ===== ALIGNEMENT UNIFORME BOUTIQUE ===== */
+
+.shop-page {
+    width: min(1200px, 92%);
+    margin: 0 auto;
+}
+
+/* Catalogue : ne plus le rétrécir à l'intérieur de shop-page */
+
+.shop-catalogue {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 15px 0 60px !important;
+    box-sizing: border-box;
+}
+
+/* Recherche et filtre */
+
+.shop-toolbar {
+    width: 100% !important;
+    display: flex;
+    justify-content: flex-start !important;
+    align-items: center;
+    gap: 16px;
+    margin: 0 0 25px !important;
+    box-sizing: border-box;
+}
+
+.shop-search {
+    flex: 1;
+    min-width: 0;
+    max-width: none !important;
+}
+
+.shop-toolbar input {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.shop-toolbar select {
+    width: 240px !important;
+    max-width: 240px !important;
+    flex-shrink: 0;
+}
+
+/* Alignement titre et fil d'Ariane */
+
+.shop-breadcrumb,
+.shop-heading.shop-heading-compact h1 {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Mobile */
+
+@media (max-width: 650px) {
+
+    .shop-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .shop-toolbar select {
+        width: 100% !important;
+        max-width: none !important;
+    }
 }

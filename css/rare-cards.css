@@ -2,7 +2,6 @@
 /* ==================================================
    VESUBIA CARD STORE
    PAGE CARTES RARES — CSS DÉDIÉ
-   Les styles communs restent dans style.css
 ================================================== */
 
 .rare-page {
@@ -20,109 +19,173 @@
 }
 
 /* ==================================================
-   HERO
-================================================== */
-
-.rare-page .rare-hero {
-    text-align: center;
-    min-height: auto;
-    padding: 55px 20px 60px;
-    background:
-        radial-gradient(
-            ellipse at center,
-            rgba(214,180,91,.13),
-            transparent 65%
-        ),
-        var(--rare-background);
-    border-bottom: 1px solid rgba(214,180,91,.2);
-}
-
-.rare-page .rare-eyebrow {
-    color: var(--rare-gold);
-    font-size: 10px;
-    letter-spacing: 3.5px;
-    font-weight: 800;
-}
-
-.rare-page .rare-hero h1 {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(34px, 4.5vw, 52px);
-    line-height: 1.15;
-    margin: 18px 0;
-    font-weight: 600;
-    color: var(--rare-text);
-}
-
-.rare-page .rare-hero h1 span {
-    color: var(--rare-gold);
-}
-
-.rare-page .rare-hero p {
-    color: var(--rare-muted);
-    max-width: 600px;
-    margin: 12px auto 0;
-    font-size: 16px;
-    line-height: 1.8;
-}
-
-/* ==================================================
-   CONTENU
+   CONTENU ET ALIGNEMENT
 ================================================== */
 
 .rare-page .rare-container {
-    width: min(1200px, 90%);
+    width: min(1200px, 92%);
+    max-width: 1200px;
     margin: 0 auto;
-    padding: 65px 0 90px;
+    padding: 20px 0 60px;
+    box-sizing: border-box;
 }
 
-.rare-page .rare-intro {
+/* FIL D'ARIANE */
+
+.rare-page .rare-breadcrumb {
     display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    gap: 20px;
-    margin-bottom: 30px;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 16px;
+    padding: 0;
+    font: 12px 'Poppins', sans-serif;
+    color: rgba(255,255,255,.45);
+}
+
+.rare-page .rare-breadcrumb a {
+    color: rgba(255,255,255,.7);
+    text-decoration: none;
+    transition: color .25s ease;
+}
+
+.rare-page .rare-breadcrumb a:hover {
+    color: #d4af37;
+}
+
+.rare-page .rare-breadcrumb span:nth-child(2) {
+    color: #d4af37;
+}
+
+/* TITRE ET TRAIT */
+
+.rare-page .rare-intro {
+    display: block;
+    width: 100%;
+    margin: 0 0 20px;
+    padding: 0 0 10px;
+    text-align: left;
+    border-bottom: 1px solid rgba(212,175,55,.18);
 }
 
 .rare-page .rare-intro h2 {
+    margin: 0;
+    width: 100%;
+    text-align: left;
     font-family: 'Playfair Display', serif;
     font-size: 30px;
-    margin: 8px 0;
-    color: var(--rare-text);
-}
-
-.rare-page .rare-intro p {
-    color: var(--rare-muted);
-    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #f0eee9;
 }
 
 /* ==================================================
-   FILTRES
+   BARRE RECHERCHE + FILTRES
 ================================================== */
 
-.rare-page .rare-filters {
+.rare-page .rare-toolbar {
     display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 35px;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    margin: 0 0 25px;
+    padding: 6px 12px;
+    min-height: 46px;
+    box-sizing: border-box;
+
+    background: rgba(255,255,255,.035);
+    border: 1px solid rgba(212,175,55,.24);
+    border-radius: 12px;
 }
 
-.rare-page .rare-filter {
-    border: 1px solid rgba(214,180,91,.35);
+/* RECHERCHE */
+
+.rare-page .rare-toolbar .rare-search-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex: 1 1 auto;
+    width: auto;
+    max-width: none;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
     background: transparent;
-    color: var(--rare-text);
-    padding: 10px 18px;
-    border-radius: 30px;
-    font: inherit;
-    font-size: 12px;
+    border: 0;
+    box-shadow: none;
+}
+
+.rare-page .rare-toolbar .rare-search-container i {
+    position: static;
+    transform: none;
+    margin: 0 10px 0 0;
+    color: rgba(255,255,255,.45);
+    font-size: 14px;
+    pointer-events: none;
+}
+
+.rare-page .rare-toolbar #rare-card-search {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    padding: 10px 0;
+
+    background: transparent;
+    border: 0;
+    outline: none;
+    box-shadow: none;
+
+    color: #f5f2e9;
+    font: 13px 'Poppins', sans-serif;
+}
+
+.rare-page .rare-toolbar #rare-card-search::placeholder {
+    color: rgba(255,255,255,.45);
+}
+
+.rare-page .rare-toolbar #rare-card-search:focus {
+    outline: none;
+    border: none;
+    box-shadow: none;
+}
+
+/* FILTRES */
+
+.rare-page .rare-toolbar .rare-filters {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 5px;
+    margin: 0;
+    padding: 0;
+}
+
+.rare-page .rare-toolbar .rare-filter {
+    padding: 8px 12px;
+    border-radius: 8px;
+
+    background: transparent;
+    border: 1px solid transparent;
+
+    color: rgba(255,255,255,.65);
+    font: 12px 'Poppins', sans-serif;
+    white-space: nowrap;
+
     cursor: pointer;
     transition: .25s ease;
 }
 
-.rare-page .rare-filter:hover,
-.rare-page .rare-filter.active {
-    background: var(--rare-gold);
-    color: #09090b;
-    border-color: var(--rare-gold);
+.rare-page .rare-toolbar .rare-filter:hover {
+    color: #d4af37;
+    background: rgba(212,175,55,.06);
+}
+
+.rare-page .rare-toolbar .rare-filter.active {
+    color: #d4af37;
+    background: rgba(212,175,55,.09);
+    border-color: rgba(212,175,55,.28);
 }
 
 /* ==================================================
@@ -137,25 +200,63 @@
 }
 
 /* ==================================================
-   CARTES
+   CARTES — EFFET VERRE
 ================================================== */
 
 .rare-page .rare-card {
     min-width: 0;
     overflow: hidden;
-    background: var(--rare-panel);
-    border: 1px solid rgba(214,180,91,.2);
+    position: relative;
+
+    background: linear-gradient(
+        145deg,
+        rgba(255,255,255,.055),
+        rgba(255,255,255,.018)
+    );
+
+    border: 1px solid rgba(255,255,255,.12);
     border-radius: 12px;
+
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.07),
+        0 12px 30px rgba(0,0,0,.24);
+
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+
     transition: .3s ease;
 }
 
-.rare-page .rare-card:hover {
-    transform: translateY(-5px);
-    border-color: var(--rare-gold);
-    box-shadow: 0 15px 35px rgba(0,0,0,.35);
+.rare-page .rare-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+
+    background: linear-gradient(
+        135deg,
+        rgba(255,255,255,.055),
+        transparent 34%,
+        transparent 72%,
+        rgba(255,255,255,.018)
+    );
+
+    z-index: 2;
 }
 
-/* VISUEL */
+.rare-page .rare-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(214,180,91,.42);
+
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.09),
+        0 18px 38px rgba(0,0,0,.34);
+}
+
+/* ==================================================
+   VISUEL CARTE
+================================================== */
 
 .rare-page .rare-card-visual {
     position: relative;
@@ -164,17 +265,25 @@
     display: flex;
     align-items: center;
     justify-content: center;
+
     background:
-        radial-gradient(
-            ellipse,
-            rgba(214,180,91,.13),
-            transparent 70%
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,.035),
+            rgba(255,255,255,.008)
         ),
         #0d0d10;
+
+    border-bottom: 1px solid rgba(255,255,255,.07);
+
+    isolation: isolate;
+    overflow: hidden;
 }
 
 .rare-page .rare-card-visual img {
     display: block;
+    position: relative;
+    z-index: 1;
     max-width: 100%;
     max-height: 100%;
     object-fit: contain;
@@ -186,11 +295,13 @@
     height: 245px;
     border: 1px dashed rgba(214,180,91,.4);
     border-radius: 9px;
+
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     gap: 12px;
+
     color: var(--rare-gold);
     text-align: center;
     font-size: 12px;
@@ -200,19 +311,85 @@
     font-size: 35px;
 }
 
+/* BADGE DE GRADATION */
+
 .rare-page .rare-grade {
     position: absolute;
     top: 15px;
     right: 15px;
+
     background: var(--rare-gold);
     color: #09090b;
+
     padding: 7px 12px;
     border-radius: 5px;
+
     font-size: 11px;
     font-weight: 700;
+    z-index: 5;
 }
 
-/* INFORMATIONS */
+/* ==================================================
+   HALOS LUMINEUX
+================================================== */
+
+.rare-page .rare-card-visual::before {
+    content: "";
+    position: absolute;
+    inset: 5%;
+    border-radius: 50%;
+    filter: blur(35px);
+    opacity: 0;
+    z-index: -1;
+    pointer-events: none;
+    transition: opacity .4s ease;
+}
+
+/* BRONZE */
+
+.rare-page .rare-card.tier-bronze .rare-card-visual::before {
+    background: radial-gradient(
+        circle,
+        rgba(184,105,45,.85) 0%,
+        rgba(139,69,25,.45) 40%,
+        rgba(100,45,15,.15) 65%,
+        transparent 80%
+    );
+    opacity: 1;
+}
+
+.rare-page .rare-card.tier-bronze:hover {
+    border-color: #CD8545;
+    box-shadow: 0 0 25px rgba(184,105,45,.2);
+}
+
+/* OR */
+
+.rare-page .rare-card.tier-gold .rare-card-visual::before {
+    background: radial-gradient(
+        circle,
+        rgba(255,205,55,.75),
+        rgba(255,180,20,.2) 55%,
+        transparent 75%
+    );
+    opacity: 1;
+}
+
+/* DIAMANT */
+
+.rare-page .rare-card.tier-diamond .rare-card-visual::before {
+    background: radial-gradient(
+        circle,
+        rgba(100,210,255,.8),
+        rgba(90,150,255,.2) 55%,
+        transparent 75%
+    );
+    opacity: 1;
+}
+
+/* ==================================================
+   INFORMATIONS
+================================================== */
 
 .rare-page .rare-card-info {
     padding: 22px;
@@ -238,6 +415,7 @@
     gap: 12px;
     margin: 18px 0;
     padding: 15px 0;
+
     border-top: 1px solid rgba(255,255,255,.08);
     border-bottom: 1px solid rgba(255,255,255,.08);
 }
@@ -266,15 +444,19 @@
     margin-bottom: 16px;
 }
 
-/* BOUTON */
+/* ==================================================
+   BOUTON
+================================================== */
 
 .rare-page .rare-button {
     display: block;
     text-align: center;
     padding: 12px;
+
     border: 1px solid var(--rare-gold);
     color: var(--rare-gold);
     border-radius: 5px;
+
     text-decoration: none;
     font-size: 12px;
     transition: .25s ease;
@@ -286,6 +468,39 @@
 }
 
 /* ==================================================
+   FAVORIS
+================================================== */
+
+.rare-page .rare-card-info .rare-favorite-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin: 18px auto 0;
+    width: fit-content;
+    padding: 12px 22px;
+
+    background: transparent;
+    color: #FFD928;
+
+    border: 1px solid rgba(255,217,40,.45);
+    border-radius: 8px;
+
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+
+    transition: all .25s ease;
+    cursor: pointer;
+}
+
+.rare-page .rare-card-info .rare-favorite-button:hover {
+    background: rgba(255,217,40,.08);
+    border-color: #FFD928;
+    transform: translateY(-2px);
+}
+
+/* ==================================================
    COLLECTION VIDE
 ================================================== */
 
@@ -293,9 +508,22 @@
     grid-column: 1 / -1;
     text-align: center;
     padding: 65px 20px;
-    border: 1px dashed rgba(214,180,91,.3);
+
+    border: 1px solid rgba(255,255,255,.12);
     border-radius: 12px;
+
     color: var(--rare-muted);
+
+    background: linear-gradient(
+        145deg,
+        rgba(255,255,255,.04),
+        rgba(255,255,255,.012)
+    );
+
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.05);
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
 }
 
 .rare-page .rare-empty span {
@@ -316,198 +544,8 @@
 }
 
 /* ==================================================
-   RESPONSIVE TABLETTES
+   HEADER — CENTRAGE
 ================================================== */
-
-@media (max-width: 850px) {
-    .rare-page .rare-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-
-/* ==================================================
-   RESPONSIVE TÉLÉPHONES
-================================================== */
-
-@media (max-width: 560px) {
-    .rare-page .rare-hero {
-        padding: 65px 20px;
-    }
-
-    .rare-page .rare-hero p {
-        font-size: 14px;
-    }
-
-    .rare-page .rare-container {
-        width: 92%;
-        padding: 45px 0;
-    }
-
-    .rare-page .rare-grid {
-        grid-template-columns: 1fr;
-        gap: 20px;
-    }
-
-    .rare-page .rare-intro {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-
-    .rare-page .rare-card-visual {
-        height: 300px;
-    }
-
-    .rare-page .rare-card-info {
-        padding: 18px;
-    }
-
-    .rare-page .rare-filters {
-        gap: 8px;
-    }
-
-    .rare-page .rare-filter {
-        padding: 9px 14px;
-        font-size: 11px;
-    }
-}
-
-/* =====================================
-   HALOS LUMINEUX — CARTES PRESTIGE
-===================================== */
-
-.rare-page .rare-card-visual {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-}
-
-/* Halo commun */
-.rare-page .rare-card-visual::before {
-    content: "";
-    position: absolute;
-    inset: 5%;
-    border-radius: 50%;
-    filter: blur(35px);
-    opacity: 0;
-    z-index: -1;
-    pointer-events: none;
-    transition: opacity .4s ease;
-}
-
-
-/* BRONZE — HALO CUIVRÉ */
-.rare-page .rare-card.tier-bronze {
-    border-color: rgba(184, 105, 45, .65);
-}
-
-.rare-page .rare-card.tier-bronze .rare-card-visual::before {
-    background: radial-gradient(
-        circle,
-        rgba(184, 105, 45, .85) 0%,
-        rgba(139, 69, 25, .45) 40%,
-        rgba(100, 45, 15, .15) 65%,
-        transparent 80%
-    );
-    opacity: 1;
-}
-
-.rare-page .rare-card.tier-bronze:hover {
-    border-color: #CD8545;
-    box-shadow: 0 0 25px rgba(184, 105, 45, .2);
-}
-
-
-/* GOLD */
-.rare-page .rare-card.tier-gold .rare-card-visual::before {
-    background: radial-gradient(
-        circle,
-        rgba(255, 205, 55, .75),
-        rgba(255, 180, 20, .2) 55%,
-        transparent 75%
-    );
-    opacity: 1;
-}
-
-/* DIAMANT */
-.rare-page .rare-card.tier-diamond .rare-card-visual::before {
-    background: radial-gradient(
-        circle,
-        rgba(100, 210, 255, .8),
-        rgba(90, 150, 255, .2) 55%,
-        transparent 75%
-    );
-    opacity: 1;
-}
-
-/* Image au-dessus du halo */
-.rare-page .rare-card-visual img {
-    position: relative;
-    z-index: 1;
-}
-/* Garder le badge au-dessus de la photo */
-.rare-page .rare-card-visual .rare-grade {
-    position: absolute;
-    top: 15px;
-    right: 15px;
-    z-index: 5;
-}/* Description page Cartes rares */
-.rare-hero p {
-    font-size: 15px !important;
-    line-height: 1.7 !important;
-    max-width: 650px !important;
-    margin: 15px auto 0 !important;
-}
-/* RECHERCHE CARTES RARES */
-.rare-search-container {
-    position: relative;
-    width: 100%;
-    max-width: 1056px;
-    margin: 25px auto 35px;
-    box-sizing: border-box;
-}
-
-.rare-search-container i {
-    position: absolute;
-    left: 17px;
-    top: 50%;
-    transform: translateY(-50%);
-    color: #aaa;
-    font-size: 14px;
-    pointer-events: none;
-}
-
-#rare-card-search {
-    width: 100%;
-    box-sizing: border-box;
-    padding: 14px 16px 14px 42px;
-    background: #151518;
-    border: 1px solid rgba(214, 180, 91, 0.35);
-    border-radius: 8px;
-    color: #f5f2e9;
-    font-family: 'Poppins', sans-serif;
-    font-size: 13px;
-    outline: none;
-    transition: border-color .25s ease;
-}
-
-#rare-card-search:focus {
-    border-color: #d6b45b;
-}
-
-#rare-card-search::placeholder {
-    color: #aaaab0;
-    opacity: 1;
-}
-/* Réduction du texte descriptif de la bannière */
-.rare-page .rare-hero p {
-    font-size: 14px !important;
-    line-height: 1.6 !important;
-    max-width: 650px !important;
-    margin: 12px auto 0 !important;
-}
-
-
-/* HEADER CARTES RARES — CENTRAGE REEL */
 
 @media (min-width: 651px) {
 
@@ -526,17 +564,14 @@
     .rare-page .site-header #main-nav {
         grid-column: 2 !important;
         justify-self: center !important;
-
         position: static !important;
         transform: none !important;
         left: auto !important;
         top: auto !important;
-
         display: flex !important;
         flex: none !important;
         width: max-content !important;
         max-width: none !important;
-
         margin: 0 !important;
         padding: 0 !important;
         gap: 25px !important;
@@ -544,32 +579,131 @@
     }
 }
 
-/* BOUTON FAVORIS — CARTES RARES */
+/* ==================================================
+   TABLETTES
+================================================== */
 
-.rare-card-info .rare-favorite-button {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 18px auto 0;
-    width: fit-content;
+@media (max-width: 850px) {
 
-    padding: 12px 22px;
-    background: transparent;
-    color: #FFD928;
-
-    border: 1px solid rgba(255, 217, 40, 0.45);
-    border-radius: 8px;
-
-    font-family: 'Poppins', sans-serif;
-    font-size: 13px;
-    font-weight: 500;
-
-    transition: all .25s ease;
-    cursor: pointer;
+    .rare-page .rare-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }
 
-.rare-card-info .rare-favorite-button:hover {
-    background: rgba(255, 217, 40, 0.08);
-    border-color: #FFD928;
-    transform: translateY(-2px);
+/* ==================================================
+   MOBILE
+================================================== */
+
+@media (max-width: 768px) {
+
+    .rare-page .rare-container {
+        width: 90%;
+    }
+
+    .rare-page .rare-intro h2 {
+        font-size: 25px;
+    }
+
+    .rare-page .rare-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 12px;
+    }
+
+    .rare-page .rare-toolbar .rare-filters {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 560px) {
+
+    .rare-page .rare-container {
+        width: 92%;
+    }
+
+    .rare-page .rare-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .rare-page .rare-card-visual {
+        height: 300px;
+    }
+
+    .rare-page .rare-card-info {
+        padding: 18px;
+    }
+
+    .rare-page .rare-toolbar .rare-filter {
+        padding: 9px 14px;
+        font-size: 11px;
+    }
+}
+
+/* ==================================================
+   REPLI SANS BACKDROP FILTER
+================================================== */
+
+@supports not (backdrop-filter: blur(1px)) {
+
+    .rare-page .rare-card,
+    .rare-page .rare-filter,
+    .rare-page .rare-empty {
+        background-color: #151518;
+    }
+}
+/* =========================================
+   AJUSTEMENT COLLECTION — VERSION COMPACTE
+========================================= */
+
+/* Titre : taille identique à Boutique */
+.rare-page .rare-intro h2 {
+    font-size: 30px !important;
+    font-weight: 500 !important;
+    letter-spacing: 2px !important;
+    line-height: 1.2 !important;
+}
+
+/* Barre : retour à un verre fumé propre */
+.rare-page .rare-toolbar {
+    padding: 8px 14px !important;
+    min-height: 58px !important;
+    gap: 12px !important;
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,255,255,0.07),
+            rgba(255,255,255,0.015) 50%,
+            rgba(255,255,255,0.035)
+        ),
+        rgba(20,20,20,0.42) !important;
+    border: 1px solid rgba(255,255,255,0.18) !important;
+    border-radius: 14px !important;
+    box-shadow:
+        inset 0 1px 1px rgba(255,255,255,0.12),
+        0 8px 25px rgba(0,0,0,0.18) !important;
+    backdrop-filter: blur(24px) saturate(140%) !important;
+    -webkit-backdrop-filter: blur(24px) saturate(140%) !important;
+}
+
+/* Champ de recherche : retirer le rectangle intérieur */
+.rare-page .rare-toolbar .rare-search-container {
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+.rare-page .rare-toolbar #rare-card-search {
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    padding: 10px 0 !important;
+    font-size: 13px !important;
+}
+
+/* Filtres moins imposants */
+.rare-page .rare-toolbar .rare-filter {
+    padding: 7px 11px !important;
+    font-size: 12px !important;
 }

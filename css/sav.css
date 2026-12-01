@@ -1,46 +1,68 @@
-
 /* =========================================
-   VESUBIA CARD STORE - SERVICE CLIENT
+   VESUBIA CARD STORE — SERVICE CLIENT
+   COMPACT / GLASS / DARK
 ========================================= */
 
 .sav-page {
-    background: #09090b;
+    background: #09090b !important;
     color: #f5f2e9;
     font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+}
+
+/* RESET DES ESPACEMENTS GLOBAUX SUR LA PAGE */
+
+.sav-page section {
+    padding: 0 !important;
+    margin: 0 !important;
+    min-height: auto !important;
+    height: auto !important;
+}
+
+.sav-page h1,
+.sav-page h2,
+.sav-page h3,
+.sav-page p {
+    max-width: none;
 }
 
 /* CONTAINER */
 
 .sav-page .sav-container {
-    width: min(1120px, calc(100% - 40px));
-    margin: 0 auto;
-    padding: 35px 0 55px;
+    width: min(1120px, calc(100% - 40px)) !important;
+    margin: 0 auto !important;
+    padding: 35px 0 45px !important;
     box-sizing: border-box;
 }
 
-/* INTRODUCTION */
+/* =========================================
+   INTRODUCTION
+========================================= */
 
 .sav-page .sav-hero {
+    width: 100%;
     max-width: 760px;
-    margin: 0 auto 35px;
+    margin: 0 auto 28px !important;
+    padding: 0 !important;
     text-align: center;
 }
 
 .sav-page .sav-eyebrow {
     display: inline-block;
     color: #ffd928;
-    font-size: 11px;
+    font-size: 10px;
     font-weight: 600;
     letter-spacing: 2.5px;
-    margin-bottom: 16px;
+    margin: 0 0 12px !important;
 }
 
 .sav-page .sav-hero h1 {
     font-family: 'Playfair Display', serif;
-    font-size: clamp(38px, 5vw, 58px);
-    font-weight: 600;
+    font-size: clamp(32px, 5vw, 52px) !important;
+    font-weight: 500;
     line-height: 1.15;
-    margin: 0 0 20px;
+    margin: 0 0 12px !important;
+    padding: 0 !important;
 }
 
 .sav-page .sav-hero h1 span {
@@ -50,153 +72,276 @@
 .sav-page .sav-hero p,
 .sav-page .sav-section-heading p {
     color: #aaaab2;
-    font-size: 14px;
-    line-height: 1.8;
-    margin: 0;
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 0 !important;
 }
 
-/* RÉSEAUX SOCIAUX */
+/* =========================================
+   RÉSEAUX SOCIAUX
+========================================= */
 
 .sav-page .sav-socials {
     display: flex;
     align-items: center;
     justify-content: space-between;
     flex-wrap: wrap;
-    gap: 25px;
-    padding: 28px 34px;
-    margin-bottom: 45px;
-    background: #141417;
-    border: 1px solid rgba(255, 217, 40, 0.22);
-    border-radius: 14px;
+    gap: 18px;
+
+    padding: 22px 26px !important;
+    margin: 0 0 30px !important;
+
+    background: linear-gradient(
+        145deg,
+        rgba(255,255,255,.045),
+        rgba(255,255,255,.015)
+    );
+
+    border: 1px solid rgba(255,255,255,.10);
+    border-radius: 12px;
+
     box-sizing: border-box;
+
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.035);
+
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+.sav-page .sav-social-text {
+    margin: 0 !important;
+    padding: 0 !important;
 }
 
 .sav-page .sav-social-text h2 {
     font-family: 'Playfair Display', serif;
-    font-size: 27px;
-    margin: 0 0 5px;
+    font-size: 24px !important;
+    font-weight: 500;
+    margin: 0 0 5px !important;
+    padding: 0 !important;
 }
 
 .sav-page .sav-social-text p {
     color: #aaaab2;
-    font-size: 13px;
-    margin: 0;
+    font-size: 12px;
+    line-height: 1.5;
+    margin: 0 !important;
 }
+
+/* RÉSEAUX */
 
 .sav-page .social-links {
     display: flex;
     align-items: center;
-    gap: 18px;
-    margin: 0;
+    gap: 12px;
+
+    margin: 0 !important;
+    padding: 0 !important;
 }
 
 .sav-page .social-links a {
     display: flex;
     justify-content: center;
     align-items: center;
-    width: 48px;
-    height: 48px;
+
+    width: 42px;
+    height: 42px;
+
     border-radius: 50%;
-    background: #202024;
+
+    background: rgba(255,255,255,.035);
+    border: 1px solid rgba(255,255,255,.09);
+
     color: #ffd928;
-    font-size: 23px;
+    font-size: 19px;
+
     text-decoration: none;
-    transition: 0.25s ease;
+    transition: .2s ease;
 }
 
 .sav-page .social-links a:hover {
     background: #ffd928;
     color: #111;
-    transform: translateY(-3px);
+    transform: translateY(-2px);
+    border-color: #ffd928;
 }
 
 .sav-page .sav-contact-placeholder {
     width: 100%;
-    padding-top: 15px;
-    margin: 0;
-    border-top: 1px solid #29292e;
+    padding: 12px 0 0 !important;
+    margin: 0 !important;
+
+    border-top: 1px solid rgba(255,255,255,.08);
+
     color: #888890;
-    font-size: 12px;
+    font-size: 11px;
+    line-height: 1.5;
 }
 
 .sav-page .sav-contact-placeholder i {
     color: #ffd928;
-    margin-right: 8px;
+    margin-right: 7px;
 }
 
-/* SECTIONS */
+/* =========================================
+   ZONE SUPPORT
+========================================= */
 
 .sav-page .sav-support-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    align-items: start;
-    gap: 45px;
+    display: flex !important;
+    justify-content: center;
+    align-items: flex-start;
+
     width: 100%;
+    max-width: 100%;
+
+    margin: 0 !important;
+    padding: 0 !important;
+    gap: 0 !important;
 }
 
+.sav-page .sav-support-grid > section,
+.sav-page .sav-support-grid > div {
+    width: 100%;
+    max-width: 650px;
+
+    margin: 0 auto !important;
+    padding: 0 !important;
+
+    min-width: 0;
+    min-height: auto !important;
+
+    height: auto !important;
+    box-sizing: border-box;
+}
+
+/* TITRE DE SECTION */
+
 .sav-page .sav-section-heading {
-    margin-bottom: 24px;
+    margin: 0 0 18px !important;
+    padding: 0 !important;
+    text-align: center;
 }
 
 .sav-page .sav-section-heading h2 {
     font-family: 'Playfair Display', serif;
-    font-size: 32px;
-    font-weight: 600;
+    font-size: 29px !important;
+    font-weight: 500;
     line-height: 1.2;
-    margin: 0 0 10px;
+
+    margin: 0 0 8px !important;
+    padding: 0 !important;
 }
 
-/* FORMULAIRE */
+/* =========================================
+   FORMULAIRE
+========================================= */
 
 .sav-page .sav-form {
-    display: flex;
+    display: flex !important;
     flex-direction: column;
-    gap: 17px;
-    padding: 25px;
-    background: #141417;
-    border: 1px solid #29292e;
-    border-radius: 14px;
+    gap: 14px !important;
+
     width: 100%;
-    max-width: none;
+    max-width: none !important;
     min-width: 0;
+
+    margin: 0 !important;
+    padding: 21px !important;
+
+    background: linear-gradient(
+        145deg,
+        rgba(255,255,255,.045),
+        rgba(255,255,255,.015)
+    );
+
+    border: 1px solid rgba(255,255,255,.10);
+    border-radius: 12px;
+
     box-sizing: border-box;
+
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.035);
+
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+
+    position: relative;
+    overflow: hidden;
 }
 
+.sav-page .sav-form::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,255,255,.15),
+        transparent
+    );
+
+    pointer-events: none;
+}
+
+/* CHAMPS */
+
 .sav-page .sav-form-field {
-    display: flex;
+    display: flex !important;
     flex-direction: column;
-    gap: 8px;
+    gap: 7px !important;
+
     width: 100%;
     min-width: 0;
+
+    margin: 0 !important;
+    padding: 0 !important;
 }
 
 .sav-page .sav-form label {
     color: #e8e5dc;
     font-size: 12px;
     font-weight: 500;
+
+    margin: 0 !important;
+    padding: 0 !important;
 }
 
 .sav-page .sav-form input,
 .sav-page .sav-form select,
 .sav-page .sav-form textarea {
+    display: block;
+
     width: 100%;
-    max-width: none;
+    max-width: none !important;
+
     box-sizing: border-box;
-    padding: 13px 14px;
-    background: #202024;
-    border: 1px solid #35353b;
-    border-radius: 8px;
+
+    padding: 11px 13px !important;
+    margin: 0 !important;
+
+    background: rgba(255,255,255,.025);
+    border: 1px solid rgba(255,255,255,.10);
+    border-radius: 7px;
+
     color: #f5f2e9;
+
     font-family: 'Poppins', sans-serif;
     font-size: 12px;
+
     outline: none;
-    transition: border-color 0.2s ease;
+
+    transition: border-color .2s ease, background .2s ease;
 }
 
 .sav-page .sav-form input:focus,
 .sav-page .sav-form select:focus,
 .sav-page .sav-form textarea:focus {
-    border-color: #ffd928;
+    border-color: rgba(255,217,40,.5);
+    background: rgba(255,255,255,.045);
 }
 
 .sav-page .sav-form input::placeholder,
@@ -206,215 +351,226 @@
 
 .sav-page .sav-form textarea {
     resize: vertical;
-    min-height: 125px;
+    min-height: 110px !important;
 }
 
 .sav-page .sav-form select {
     cursor: pointer;
 }
 
+/* BOUTON */
+
 .sav-page .sav-form button {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 12px;
+    gap: 9px;
+
     width: 100%;
-    padding: 14px 20px;
-    margin-top: 3px;
+
+    padding: 12px 18px !important;
+    margin: 2px 0 0 !important;
+
     background: #ffd928;
     border: none;
-    border-radius: 8px;
+    border-radius: 7px;
+
     color: #111;
+
     font-family: 'Poppins', sans-serif;
     font-size: 12px;
     font-weight: 600;
+
     cursor: pointer;
-    transition: 0.2s ease;
+    transition: .2s ease;
 }
 
 .sav-page .sav-form button:hover {
     background: #f0c900;
-    transform: translateY(-2px);
+    transform: none !important;
 }
 
 .sav-page #sav-form-status {
-    margin: 0;
+    margin: 0 !important;
+    padding: 0 !important;
+
     font-size: 12px;
     color: #aaaab2;
 }
 
-/* PIED DE PAGE */
+/* =========================================
+   CONTACT DIRECT
+========================================= */
 
-.sav-page footer {
-    margin-top: 20px;
-}
-
-/* CORRECTION LARGEUR */
-
-.sav-page .sav-container {
-    max-width: 1120px;
-}
-
-.sav-page .sav-support-grid > * {
-    width: 100%;
-    max-width: none;
-    min-width: 0;
-    box-sizing: border-box;
-}
-
-/* RESPONSIVE */
-
-@media (max-width: 800px) {
-    .sav-page .sav-container {
-        width: calc(100% - 30px);
-        padding: 45px 0 65px;
-    }
-
-    .sav-page .sav-hero {
-        margin-bottom: 45px;
-    }
-
-    .sav-page .sav-socials {
-        margin-bottom: 50px;
-        padding: 24px;
-    }
-
-    .sav-page .sav-support-grid {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 35px;
-    }
-}
-
-@media (max-width: 480px) {
-    .sav-page .sav-socials {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-
-    .sav-page .sav-section-heading h2 {
-        font-size: 27px;
-    }
-
-    .sav-page .sav-form {
-        padding: 18px;
-    }
-}
-
-/* CENTRAGE DU QCM CONTACT */
-
-.contact-qcm,
-.qcm-container,
-#contact-qcm {
-    width: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.contact-qcm > *,
-.qcm-container > *,
-#contact-qcm > * {
-    margin-left: auto;
-    margin-right: auto;
-}
-
-/* CENTRAGE DU QCM APRÈS SUPPRESSION DU FORMULAIRE */
-
-.sav-page .sav-support-grid {
-    display: flex;
-    justify-content: center;
-    width: 100%;
-}
-
-.sav-page .sav-support-grid > section,
-.sav-page .sav-support-grid > div {
-    width: 100%;
-    max-width: 600px;
-    margin: 0 auto;
-}
-
-.sav-page .sav-support-grid .sav-section-heading {
-    text-align: center;
-}
-.sav-contact-info {
+.sav-page .sav-contact-info {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 25px;
+    gap: 10px;
+
+    margin: 20px 0 0 !important;
+    padding: 0 !important;
 }
 
-.sav-contact-link {
+.sav-page .sav-contact-link {
     display: flex;
     align-items: center;
-    gap: 12px;
-    padding: 14px 16px;
-    background: rgba(255, 255, 255, 0.025);
-    border: 1px solid rgba(212, 175, 55, 0.14);
-    border-radius: 12px;
+    gap: 11px;
+
+    padding: 13px 15px !important;
+    margin: 0 !important;
+
+    background: linear-gradient(
+        145deg,
+        rgba(255,255,255,.04),
+        rgba(255,255,255,.012)
+    );
+
+    border: 1px solid rgba(255,255,255,.10);
+    border-radius: 10px;
+
     text-decoration: none !important;
     color: #f1f1f1;
-    transition: all 0.25s ease;
+
+    transition: .2s ease;
+
     flex: 1 1 220px;
     min-width: 0;
+
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.025);
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
 }
 
-.sav-contact-link:hover {
-    background: rgba(212, 175, 55, 0.07);
-    border-color: rgba(212, 175, 55, 0.45);
-    transform: translateY(-2px);
+.sav-page .sav-contact-link:hover {
+    background: rgba(255,255,255,.055);
+    border-color: rgba(212,175,55,.3);
+    transform: none !important;
 }
 
-.sav-contact-icon {
-    width: 38px;
-    height: 38px;
-    min-width: 38px;
+.sav-page .sav-contact-icon {
+    width: 35px;
+    height: 35px;
+    min-width: 35px;
+
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: 10px;
-    background: rgba(212, 175, 55, 0.09);
+
+    border-radius: 9px;
+    background: rgba(212,175,55,.08);
     color: #d4af37;
-    font-size: 15px;
+
+    font-size: 14px;
 }
 
-.sav-contact-text {
+.sav-page .sav-contact-text {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 3px;
+
     min-width: 0;
+    margin: 0 !important;
+    padding: 0 !important;
 }
 
-.sav-contact-text strong {
+.sav-page .sav-contact-text strong {
     color: #f5f5f5;
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 600;
 }
 
-.sav-contact-text small {
+.sav-page .sav-contact-text small {
     color: #999;
-    font-size: 12px;
+    font-size: 11px;
     overflow-wrap: anywhere;
 }
 
-.sav-contact-arrow {
+.sav-page .sav-contact-arrow {
     margin-left: auto;
     color: #777;
-    font-size: 12px;
-    transition: color 0.25s ease;
+    font-size: 11px;
+    transition: color .2s ease;
 }
 
-.sav-contact-link:hover .sav-contact-arrow {
+.sav-page .sav-contact-link:hover .sav-contact-arrow {
     color: #d4af37;
 }
 
+/* =========================================
+   FOOTER
+========================================= */
+
+.sav-page footer {
+    margin-top: 0 !important;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 800px) {
+
+    .sav-page .sav-container {
+        width: calc(100% - 30px) !important;
+        padding: 28px 0 40px !important;
+    }
+
+    .sav-page .sav-hero {
+        margin-bottom: 23px !important;
+    }
+
+    .sav-page .sav-socials {
+        margin-bottom: 25px !important;
+        padding: 19px !important;
+    }
+
+    .sav-page .sav-support-grid {
+        display: flex !important;
+    }
+}
+
 @media (max-width: 600px) {
-    .sav-contact-info {
+
+    .sav-page .sav-container {
+        width: calc(100% - 24px) !important;
+    }
+
+    .sav-page .sav-contact-info {
         flex-direction: column;
     }
 
-    .sav-contact-link {
+    .sav-page .sav-contact-link {
         flex: 1 1 auto;
         width: 100%;
-        box-sizing: border-box;
+    }
+
+    .sav-page .sav-form {
+        padding: 16px !important;
+    }
+
+    .sav-page .sav-socials {
+        gap: 15px;
+    }
+
+    .sav-page .sav-social-text h2 {
+        font-size: 22px !important;
+    }
+
+    .sav-page .sav-hero h1 {
+        font-size: 34px !important;
+    }
+}
+
+/* =========================================
+   FALLBACK BLUR
+========================================= */
+
+@supports not (backdrop-filter: blur(1px)) {
+
+    .sav-page .sav-socials,
+    .sav-page .sav-form,
+    .sav-page .sav-contact-link {
+        background: #141417;
     }
 }

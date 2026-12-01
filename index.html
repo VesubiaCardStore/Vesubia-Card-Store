@@ -11,29 +11,22 @@
 
     <link rel="icon" type="image/png" href="images/logo/logop.png">
 
-    <link rel="stylesheet" href="css/style.css">
+   <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/buttons.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/responsive.css">
+<link rel="stylesheet" href="css/palette.css">
+<link rel="stylesheet" href="css/effects.css">
+<link rel="stylesheet" href="css/home.css">
+<link rel="stylesheet" href="cookies.css">
 
-    <link rel="stylesheet" href="css/buttons.css">
+<!-- HEADER EN DERNIER -->
+<link rel="stylesheet" href="css/header.css">
 
-    <!-- CSS BASE -->
-    <link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
-    <!-- CSS HEADER -->
-    <link rel="stylesheet" href="css/header.css">
-
-    <!-- CSS RESPONSIVE -->
-    <link rel="stylesheet" href="css/responsive.css">
-
-    <!-- ICONES -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-
-    <!-- IDENTITE VISUELLE -->
-    <link rel="stylesheet" href="css/palette.css">
-
-    <link rel="stylesheet" href="css/effects.css">
-
-    <link rel="stylesheet" href="css/home.css">
-
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="cookies.css">
     <!-- SUPABASE -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="admin/supabase.js"></script>
@@ -63,8 +56,10 @@
 </head>
 <body>
 
+
 <header class="site-header">
 
+    <!-- LOGO -->
     <a href="index.html" class="brand">
         <img src="images/logo/logom.png" alt="Logo Vesubia Card Store">
 
@@ -74,6 +69,7 @@
         </span>
     </a>
 
+    <!-- MENU MOBILE -->
     <button class="menu-toggle"
             id="menu-toggle"
             type="button"
@@ -85,28 +81,48 @@
         <span></span>
     </button>
 
+    <!-- NAVIGATION -->
     <nav class="main-nav" id="main-nav">
 
-        <a href="index.html" class="active">Accueil</a>
-        <a href="boutique.html">Boutique</a>
-        <a href="cartes-rares.html">Cartes rares</a>
-        <a href="histoire.html">Notre histoire</a>
-        <a href="contact.html">Contact</a>
-
-        <a href="connexion.html">
-    <i class="fa-regular fa-user"></i> Mon compte
-</a>
-        <a href="avis.html" class="header-avis-btn">
-            <span>★</span> Avis
+        <a href="index.html" class="active">
+            <i class="fa-solid fa-house"></i> Accueil
         </a>
 
-        <a href="favoris.html" aria-label="Favoris">
-            <i class="fa-regular fa-heart"></i>
+        <a href="boutique.html">
+            <i class="fa-solid fa-cart-shopping"></i> Boutique
+        </a>
+
+        <a href="cartes-rares.html">
+            <i class="fa-regular fa-gem"></i> Cartes rares
+        </a>
+
+        <a href="histoire.html">
+            <i class="fa-solid fa-book-open"></i> Notre histoire
+        </a>
+
+        <a href="contact.html">
+            <i class="fa-regular fa-envelope"></i> Contact
         </a>
 
     </nav>
 
+    <!-- ACTIONS À DROITE -->
+    <div class="header-actions">
+
+        <a href="connexion.html" class="header-account">
+            <i class="fa-regular fa-user"></i>
+            <span>Mon compte</span>
+        </a>
+
+        <a href="favoris.html" class="header-favorite" aria-label="Favoris">
+            <i class="fa-regular fa-heart"></i>
+        </a>
+
+    
+    </div>
+
 </header>
+
 <main>
 
     <section class="featured-section">
@@ -136,6 +152,10 @@
 </main>
 
 <footer class="site-footer">
+    <div class="footer-legal">
+    <a href="cgu.html">Conditions d'utilisation</a>
+</div>
+
     <p>© 2026 <strong>VESUBIA CARD STORE</strong> — Tous droits réservés.</p>
 </footer>
 
@@ -206,6 +226,21 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
 });
+</script>
+<div id="cookie-container"></div>
+
+<script>
+fetch("cookies.html")
+    .then(response => response.text())
+    .then(html => {
+        document.getElementById("cookie-container").innerHTML = html;
+
+        const script = document.createElement("script");
+        script.src = "cookies.js";
+        script.onload = () => {};
+        document.body.appendChild(script);
+    })
+    .catch(error => console.error("Erreur cookies :", error));
 </script>
 </body>
 </html>

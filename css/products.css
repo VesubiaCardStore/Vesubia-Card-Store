@@ -782,3 +782,337 @@
         font-size: 26px !important;
     }
 }
+/* ==========================================
+   VESUBIA — VERRE FUMÉ RÉALISTE
+========================================== */
+
+/* CARTE EXTÉRIEURE */
+
+#shop-products .product-card {
+    position: relative !important;
+    overflow: hidden !important;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,0.12) 0%,
+            rgba(255,255,255,0.035) 22%,
+            rgba(255,255,255,0.015) 55%,
+            rgba(255,255,255,0.075) 100%
+        ),
+        rgba(20,20,20,0.38) !important;
+
+    backdrop-filter: blur(28px) saturate(145%) !important;
+    -webkit-backdrop-filter: blur(28px) saturate(145%) !important;
+
+    border: 1px solid rgba(255,255,255,0.24) !important;
+    border-radius: 20px !important;
+
+    box-shadow:
+        inset 0 1px 1px rgba(255,255,255,0.28),
+        inset 0 -1px 1px rgba(255,255,255,0.05),
+        0 12px 35px rgba(0,0,0,0.32) !important;
+}
+
+
+/* CADRE IMAGE */
+
+#shop-products .product-card > .product-image {
+    position: relative !important;
+    overflow: hidden !important;
+
+    background:
+        linear-gradient(
+            160deg,
+            rgba(255,255,255,0.075),
+            transparent 40%,
+            rgba(255,255,255,0.025)
+        ),
+        rgba(12,12,12,0.28) !important;
+
+    border: none !important;
+    box-shadow: none !important;
+}
+
+
+/* REFLETS SUR LE CADRE IMAGE */
+
+#shop-products .product-card > .product-image::before {
+    content: "" !important;
+    display: block !important;
+
+    position: absolute !important;
+    inset: 0 !important;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,255,255,0.10) 0%,
+            transparent 25%,
+            transparent 75%,
+            rgba(255,255,255,0.035) 100%
+        ) !important;
+
+    pointer-events: none !important;
+    z-index: 1 !important;
+}
+
+
+/* IMAGE */
+
+#shop-products .product-card > .product-image img {
+    position: relative !important;
+    z-index: 2 !important;
+}
+
+
+/* PANNEAU INFORMATIONS */
+
+#shop-products .product-card > .product-info {
+    position: relative !important;
+    overflow: hidden !important;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,255,255,0.13) 0%,
+            rgba(255,255,255,0.035) 35%,
+            rgba(255,255,255,0.02) 70%,
+            rgba(255,255,255,0.075) 100%
+        ),
+        rgba(17,17,17,0.42) !important;
+
+    backdrop-filter: blur(24px) saturate(140%) !important;
+    -webkit-backdrop-filter: blur(24px) saturate(140%) !important;
+
+    border-top: 1px solid rgba(255,255,255,0.20) !important;
+
+    box-shadow:
+        inset 0 1px 1px rgba(255,255,255,0.18) !important;
+}
+
+
+/* REFLET DU PANNEAU */
+
+#shop-products .product-card > .product-info::before {
+    content: "" !important;
+    display: block !important;
+
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+
+    height: 1px !important;
+
+    background: rgba(255,255,255,0.35) !important;
+
+    pointer-events: none !important;
+}
+
+
+/* FAVORIS */
+
+#shop-products .wishlist-button {
+    background: rgba(25,25,25,0.42) !important;
+
+    backdrop-filter: blur(20px) saturate(140%) !important;
+    -webkit-backdrop-filter: blur(20px) saturate(140%) !important;
+
+    border: 1px solid rgba(255,255,255,0.42) !important;
+
+    color: #D0B477 !important;
+
+    box-shadow:
+        inset 0 1px 1px rgba(255,255,255,0.22),
+        0 4px 12px rgba(0,0,0,0.18) !important;
+}
+
+
+/* FAVORIS ACTIFS */
+
+#shop-products .wishlist-button.is-favorite {
+    background: rgba(208,180,119,0.90) !important;
+    color: #111 !important;
+    border-color: rgba(255,255,255,0.45) !important;
+}
+
+
+/* RECHERCHE */
+
+.shop-toolbar input,
+.shop-toolbar select {
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,255,255,0.12) 0%,
+            rgba(255,255,255,0.025) 45%,
+            rgba(255,255,255,0.065) 100%
+        ),
+        rgba(18,18,18,0.38) !important;
+
+    backdrop-filter: blur(26px) saturate(145%) !important;
+    -webkit-backdrop-filter: blur(26px) saturate(145%) !important;
+
+    border: 1px solid rgba(255,255,255,0.25) !important;
+    border-radius: 15px !important;
+
+    box-shadow:
+        inset 0 1px 1px rgba(255,255,255,0.24),
+        inset 0 -1px 1px rgba(255,255,255,0.04),
+        0 8px 24px rgba(0,0,0,0.22) !important;
+}
+
+
+/* FOCUS */
+
+.shop-toolbar input:focus,
+.shop-toolbar select:focus {
+    border-color: rgba(255,255,255,0.42) !important;
+
+    box-shadow:
+        inset 0 1px 1px rgba(255,255,255,0.24),
+        0 0 0 1px rgba(255,255,255,0.06) !important;
+
+    outline: none !important;
+}/* VESUBIA — SUPPRESSION DU RECTANGLE INTERNE PRIX */
+
+#shop-products .product-bottom {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+/* VESUBIA — FOND RECTANGULAIRE DU PRIX */
+
+#shop-products .product-bottom {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+/* SUPPRESSION DU FOND INTERNE DU PRIX/BOUTON */
+
+#shop-products .product-info {
+    background: transparent !important;
+}
+/* ==========================================
+   VESUBIA — NETTOYAGE DU BLOC PRIX
+========================================== */
+
+/* Le bloc prix/bouton ne doit pas former une plaque */
+
+#shop-products .product-card .product-info .product-bottom {
+    background: transparent !important;
+    background-image: none !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    padding-bottom: 0 !important;
+
+    border-radius: 0 !important;
+}
+
+/* Retirer le trait sous le titre */
+
+#shop-products .product-card .product-info h2,
+#shop-products .product-card .product-info h3 {
+    border: none !important;
+    border-bottom: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+}
+
+/* Retirer les éventuels traits ajoutés par pseudo-éléments */
+
+#shop-products .product-card .product-info h2::after,
+#shop-products .product-card .product-info h3::after,
+#shop-products .product-card .product-bottom::before,
+#shop-products .product-card .product-bottom::after {
+    content: none !important;
+    display: none !important;
+}/* ==========================================
+   FAVORIS VESUBIA — COEUR UNIFIÉ
+========================================== */
+
+.wishlist-button {
+    position: absolute !important;
+    top: 12px !important;
+    right: 12px !important;
+    left: auto !important;
+
+    width: 42px !important;
+    height: 42px !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    padding: 0 !important;
+    border-radius: 50% !important;
+
+    background: rgba(15,15,17,.92) !important;
+    border: 1px solid rgba(212,175,55,.65) !important;
+
+    color: #FFD928 !important;
+    cursor: pointer !important;
+
+    transition: transform .25s ease, box-shadow .25s ease !important;
+}
+
+/* Utilisation de la véritable icône */
+.wishlist-button i {
+    display: inline-block !important;
+    font-size: 15px !important;
+    color: #FFD928 !important;
+    line-height: 1 !important;
+}
+
+.wishlist-button::before,
+.wishlist-button::after {
+    content: none !important;
+    display: none !important;
+}
+
+.wishlist-button:hover {
+    transform: scale(1.08) !important;
+    box-shadow: 0 0 10px rgba(212,175,55,.15) !important;
+}
+
+.wishlist-button:active {
+    transform: scale(.94) !important;
+}/* FAVORI ACTIF — NE PAS CHANGER LE CERCLE */
+
+.wishlist-button.is-favorite,
+.wishlist-button.active {
+    background: rgba(15,15,17,.92) !important;
+    border-color: rgba(212,175,55,.65) !important;
+    box-shadow: none !important;
+}
+
+/* Garder la taille du coeur identique */
+.wishlist-button i {
+    font-size: 15px !important;
+    transform: none !important;
+}
+
+/* Le coeur actif reste jaune, sans effet grossissant */
+.wishlist-button.is-favorite i,
+.wishlist-button.active i {
+    color: #FFD928 !important;
+    transform: none !important;
+}
+
+/* Pas de changement de fond au clic ou quand actif */
+.wishlist-button:active,
+.wishlist-button.is-favorite:hover,
+.wishlist-button.active:hover {
+    background: rgba(15,15,17,.92) !important;
+}

@@ -1,4 +1,3 @@
-
 document.addEventListener("DOMContentLoaded", async () => {
     const container = document.getElementById("favorite-products");
     const totalElement = document.getElementById("favorites-total");
@@ -68,7 +67,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
             if (wishlistError) throw wishlistError;
 
-            // RÉCUPÉRATION DES RÉSERVATIONS CONFIRMÉES
+            // RÉCUPÉRATION DES RÉSERVATIONS
             const { data: reservations, error: reservationError } =
                 await supabaseClient
                     .from("reservations")
@@ -81,6 +80,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                     `)
                     .eq("user_id", user.id)
                     .in("status", ["pending", "confirmed"]);
+
             if (reservationError) throw reservationError;
 
             // CARTES DÉJÀ RÉSERVÉES
@@ -104,7 +104,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
             container.replaceChildren();
 
-            // MESSAGE DE RÉSERVATION
+            // MESSAGE DE RÉSERVATION DISCRET
             if (reservedProductIds.size > 0) {
                 const reservationMessage = document.createElement("div");
 
@@ -117,14 +117,15 @@ document.addEventListener("DOMContentLoaded", async () => {
                 reservationMessage.style.cssText = `
                     width: 100%;
                     box-sizing: border-box;
-                    padding: 16px 20px;
-                    margin-bottom: 20px;
-                    border-radius: 12px;
-                    background: rgba(180, 30, 30, 0.12);
-                    border: 1px solid rgba(180, 30, 30, 0.35);
-                    color: inherit;
-                    text-align: center;
-                    font-weight: 500;
+                    padding: 8px 0;
+                    margin-bottom: 12px;
+                    background: transparent;
+                    border: none;
+                    box-shadow: none;
+                    color: rgba(255,255,255,0.55);
+                    text-align: left;
+                    font-size: 13px;
+                    font-weight: 400;
                 `;
 
                 container.appendChild(reservationMessage);
@@ -263,362 +264,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         }
     }
 
-    // CRÉATION DE LA FENÊTRE DE RÉSERVATION
-    function createReservationModal() {
-        const existing = document.getElementById("reservation-slot-modal");
-        if (existing) existing.remove();
-
-        const modal = document.createElement("div");
-        modal.id = "reservation-slot-modal";
-
-        modal.style.cssText = `
-            position: fixed;
-            inset: 0;
-            z-index: 99999;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-            background: rgba(0,0,0,0.82);
-            backdrop-filter: blur(6px);
-        `;
-
-        modal.innerHTML = `
-            <div id="reservation-slot-box" style="
-                width: 100%;
-                max-width: 520px;
-                max-height: 90vh;
-                overflow-y: auto;
-                background: #151515;
-                color: white;
-                border: 1px solid rgba(210,40,40,0.55);
-                border-radius: 18px;
-                padding: 28px;
-                box-sizing: border-box;
-                box-shadow: 0 0 35px rgba(180,30,30,0.15);
-            ">
-
-                <button type="button" id="reservation-slot-close" style="
-                    float: right;
-                    border: none;
-                    background: transparent;
-                    color: white;
-                    font-size: 24px;
-                    cursor: pointer;
-                " aria-label="Fermer">&times;</button>
-
-                <p style="
-                    color: #c93636;
-                    letter-spacing: 3px;
-                    font-size: 11px;
-                    margin-top: 0;
-                ">VESUBIA CARD STORE</p>
-
-                <h2 style="margin-top: 0;">
-                    Choisir votre créneau
-                </h2>
-
-                <p style="
-                    color: #aaa;
-                    line-height: 1.6;
-                ">
-                    Sélectionnez la date et l'heure souhaitées
-                    pour votre réservation.
-                </p>
-
-                <label for="reservation-date-input" style="
-                    display:block;
-                    margin-top:25px;
-                    margin-bottom:8px;
-                    font-weight:600;
-                ">Date</label>
-
-                <input type="date" id="reservation-date-input" style="
-                    width:100%;
-                    padding:14px;
-                    box-sizing:border-box;
-                    border-radius:8px;
-                    border:1px solid #444;
-                    background:#222;
-                    color:white;
-                    color-scheme:dark;
-                ">
-
-                <label for="reservation-time-input" style="
-                    display:block;
-                    margin-top:20px;
-                    margin-bottom:8px;
-                    font-weight:600;
-                ">Heure</label>
-
-                <select id="reservation-time-input" style="
-                    width:100%;
-                    padding:14px;
-                    box-sizing:border-box;
-                    border-radius:8px;
-                    border:1px solid #444;
-                    background:#222;
-                    color:white;
-                ">
-                    <option value="">Choisissez une heure</option>
-                </select>
-
-                <p id="reservation-slot-error" style="
-                    color:#e45b5b;
-                    font-size:13px;
-                    margin-top:12px;
-                "></p>
-
-                <div style="
-                    margin-top:25px;
-                    padding:15px;
-                    background:rgba(255,255,255,0.04);
-                    border-radius:10px;
-                ">
-                    <h3 style="margin-top:0;">Votre sélection</h3>
-                    <div id="reservation-slot-recap"></div>
-                </div>
-
-                <button type="button" id="reservation-slot-confirm" style="
-                    width:100%;
-                    margin-top:25px;
-                    padding:15px;
-                    border:0;
-                    border-radius:10px;
-                    background:#b62929;
-                    color:white;
-                    font-weight:700;
-                    cursor:pointer;
-                ">
-                    Confirmer ma demande
-                </button>
-
-                <button type="button" id="reservation-slot-cancel" style="
-                    width:100%;
-                    margin-top:10px;
-                    padding:12px;
-                    border:1px solid #444;
-                    border-radius:10px;
-                    background:transparent;
-                    color:#aaa;
-                    cursor:pointer;
-                ">
-                    Annuler
-                </button>
-
-            </div>
-        `;
-
-        document.body.appendChild(modal);
-
-        const dateInput = modal.querySelector("#reservation-date-input");
-        const timeInput = modal.querySelector("#reservation-time-input");
-        const errorElement = modal.querySelector("#reservation-slot-error");
-        const recapElement = modal.querySelector("#reservation-slot-recap");
-
-        // DATE MINIMUM : AUJOURD'HUI
-        const today = new Date();
-        const localToday = new Date(
-            today.getTime() - today.getTimezoneOffset() * 60000
-        ).toISOString().split("T")[0];
-
-        dateInput.min = localToday;
-
-        // RÉCAPITULATIF
-        const products = Array.from(selectedProducts.values());
-
-        const recap = products.map(product => `
-            <div style="
-                display:flex;
-                justify-content:space-between;
-                gap:10px;
-                margin:8px 0;
-                font-size:14px;
-            ">
-                <span>${escapeHTML(product.name || "Carte")}</span>
-                <span>${formatPrice(product.price)}</span>
-            </div>
-        `).join("");
-
-        const total = products.reduce(
-            (sum, product) => sum + (Number(product.price) || 0),
-            0
-        );
-
-        recapElement.innerHTML = `
-            ${recap}
-            <hr style="border-color:#333;margin:15px 0;">
-            <div style="
-                display:flex;
-                justify-content:space-between;
-                font-weight:bold;
-            ">
-                <span>Total</span>
-                <span>${formatPrice(total)}</span>
-            </div>
-        `;
-
-        // CRÉATION DES CRÉNEAUX
-        function populateTimeSlots() {
-            timeInput.innerHTML = `
-                <option value="">Choisissez une heure</option>
-            `;
-
-            if (!dateInput.value) return;
-
-            const date = new Date(dateInput.value + "T12:00:00");
-            const day = date.getDay();
-
-            // DIMANCHE = 0, LUNDI = 1
-            if (day === 0 || day === 1) {
-                errorElement.textContent =
-                    "La boutique est fermée le dimanche et le lundi.";
-
-                return;
-            }
-
-            errorElement.textContent = "";
-
-            // CRÉNEAUX HORAIRES : 9H À 17H
-            for (let hour = 9; hour <= 17; hour++) {
-                const value = `${String(hour).padStart(2, "0")}:00`;
-
-                const option = document.createElement("option");
-                option.value = value;
-                option.textContent = value;
-
-                timeInput.appendChild(option);
-            }
-        }
-
-        dateInput.addEventListener("change", populateTimeSlots);
-
-        // FERMETURE
-        function closeModal() {
-            modal.remove();
-        }
-
-        modal.querySelector("#reservation-slot-close")
-            .addEventListener("click", closeModal);
-
-        modal.querySelector("#reservation-slot-cancel")
-            .addEventListener("click", closeModal);
-
-        modal.addEventListener("click", event => {
-            if (event.target === modal) {
-                closeModal();
-            }
-        });
-
-        // CONFIRMATION
-        modal.querySelector("#reservation-slot-confirm")
-            .addEventListener("click", async () => {
-
-                const reservationDate = dateInput.value;
-                const reservationTime = timeInput.value;
-
-                errorElement.textContent = "";
-
-                if (!reservationDate) {
-                    errorElement.textContent =
-                        "Veuillez sélectionner une date.";
-                    return;
-                }
-
-                if (!reservationTime) {
-                    errorElement.textContent =
-                        "Veuillez sélectionner un créneau horaire.";
-                    return;
-                }
-
-                const selectedDate = new Date(
-                    reservationDate + "T12:00:00"
-                );
-
-                const selectedDay = selectedDate.getDay();
-
-                if (selectedDay === 0 || selectedDay === 1) {
-                    errorElement.textContent =
-                        "La boutique est fermée le dimanche et le lundi.";
-                    return;
-                }
-
-                if (reservationDate < localToday) {
-                    errorElement.textContent =
-                        "Vous ne pouvez pas choisir une date passée.";
-                    return;
-                }
-
-                closeModal();
-
-                await submitReservation(
-                    reservationDate,
-                    reservationTime
-                );
-            });
-
-        return modal;
-    }
-
-    // PROTECTION DES TEXTES
-    function escapeHTML(value) {
-        return String(value)
-            .replace(/&/g, "&amp;")
-            .replace(/</g, "&lt;")
-            .replace(/>/g, "&gt;")
-            .replace(/"/g, "&quot;")
-            .replace(/'/g, "&#039;");
-    }
-
-    // ENVOI DE LA RÉSERVATION
-    async function submitReservation(reservationDate, reservationTime) {
-        if (!currentUser || isReserving) return;
-
-        isReserving = true;
-        updateReservationButton();
-
-        try {
-            const productIds = Array.from(selectedProducts.keys());
-
-            const { data, error } = await supabaseClient.rpc(
-                "create_reservation",
-                {
-                    p_product_ids: productIds,
-                    p_reservation_date: reservationDate,
-                    p_reservation_time: reservationTime
-                }
-            );
-
-            if (error) throw error;
-
-            selectedProducts.clear();
-
-            alert(
-                "Votre demande de réservation a bien été enregistrée !\n\n" +
-                "Date : " + reservationDate + "\n" +
-                "Heure : " + reservationTime + "\n\n" +
-                "Elle est en attente de validation par la boutique."
-            );
-
-            console.log("Réservation créée :", data);
-
-            await loadFavorites();
-
-        } catch (error) {
-            console.error("Erreur réservation :", error);
-
-            alert(
-                "Impossible de créer votre réservation.\n\n" +
-                (error.message || "Une erreur est survenue.")
-            );
-
-        } finally {
-            isReserving = false;
-            updateReservationButton();
-        }
-    }
-
-       // BOUTON RESERVATION
+    // BOUTON RÉSERVATION
     reservationButton.addEventListener("click", async () => {
         if (!currentUser) {
             alert("Connectez-vous pour effectuer une réservation.");
@@ -774,7 +420,9 @@ document.addEventListener("DOMContentLoaded", async () => {
             }
 
             // INTERDICTION DIMANCHE ET LUNDI
-            const selectedDay = new Date(reservationDate + "T12:00:00").getDay();
+            const selectedDay = new Date(
+                reservationDate + "T12:00:00"
+            ).getDay();
 
             if (selectedDay === 0 || selectedDay === 1) {
                 alert("La boutique est fermée le dimanche et le lundi.");

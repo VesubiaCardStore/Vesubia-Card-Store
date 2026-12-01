@@ -15,18 +15,20 @@
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/rare-cards.css">
 <link rel="stylesheet" href="css/base.css">
-<link rel="stylesheet" href="css/header.css">
 <link rel="stylesheet" href="css/navigation.css">
 <link rel="stylesheet" href="css/buttons.css">
 <link rel="stylesheet" href="css/footer.css">
 <link rel="stylesheet" href="css/responsive.css">
 <link rel="stylesheet" href="css/palette.css">
 <link rel="stylesheet" href="css/effects.css">
+
+<!-- HEADER EN DERNIER -->
+<link rel="stylesheet" href="css/header.css">
     <!-- POLICES -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-
+        <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 
 <body class="rare-page">
@@ -35,6 +37,7 @@
     
 <header class="site-header">
 
+    <!-- LOGO -->
     <a href="index.html" class="brand">
         <img src="images/logo/logom.png" alt="Logo Vesubia Card Store">
 
@@ -44,6 +47,7 @@
         </span>
     </a>
 
+    <!-- MENU MOBILE -->
     <button class="menu-toggle"
             id="menu-toggle"
             type="button"
@@ -55,88 +59,104 @@
         <span></span>
     </button>
 
+    <!-- NAVIGATION -->
     <nav class="main-nav" id="main-nav">
 
-        <a href="index.html">Accueil</a>
-        <a href="boutique.html">Boutique</a>
-        <a href="cartes-rares.html">Cartes rares</a>
-        <a href="histoire.html">Notre histoire</a>
-        <a href="contact.html">Contact</a>
-
-        <a href="connexion.html">
-    <i class="fa-regular fa-user"></i> Mon compte
-</a>
-        <a href="avis.html" class="header-avis-btn">
-            <span>★</span> Avis
+        <a href="index.html" class="active">
+            <i class="fa-solid fa-house"></i> Accueil
         </a>
 
-    <a href="favoris.html" aria-label="Favoris">
-            <i class="fa-regular fa-heart"></i>
+        <a href="boutique.html">
+            <i class="fa-solid fa-cart-shopping"></i> Boutique
+        </a>
+
+        <a href="cartes-rares.html">
+            <i class="fa-regular fa-gem"></i> Cartes rares
+        </a>
+
+        <a href="histoire.html">
+            <i class="fa-solid fa-book-open"></i> Notre histoire
+        </a>
+
+        <a href="contact.html">
+            <i class="fa-regular fa-envelope"></i> Contact
         </a>
 
     </nav>
+
+    <!-- ACTIONS À DROITE -->
+    <div class="header-actions">
+
+        <a href="connexion.html" class="header-account">
+            <i class="fa-regular fa-user"></i>
+            <span>Mon compte</span>
+        </a>
+
+        <a href="favoris.html" class="header-favorite" aria-label="Favoris">
+            <i class="fa-regular fa-heart"></i>
+        </a>
+
+    
+    </div>
 
 </header>
 
     <main>
 
-        <section class="rare-hero">
-            <span class="rare-eyebrow">
-                VESUBIA CARD STORE · COLLECTION
-            </span>
 
-            <h1>Cartes <span>rares</span></h1>
-
-            <p>
-                Découvrez notre sélection de cartes Pokémon d'exception.
-                Cartes gradées, pièces de collection et illustrations rares
         
-            </p>
-        </section>
+<section class="rare-container">
 
-        <section class="rare-container">
-
-            <div class="rare-intro">
-                <div>
-                    <span class="rare-eyebrow">NOTRE SÉLECTION</span>
-                    <h2>La collection</h2>
-                    <p>Découvrez les pièces disponibles dans notre catalogue.</p>
-                </div>
-            </div>
-
-            <div class="rare-filters">
-                <button class="rare-filter active" data-filter="all">Toutes les cartes</button>
-                <button class="rare-filter" data-filter="psa">PSA</button>
-                <button class="rare-filter" data-filter="pca">PCA</button>
-                <button class="rare-filter" data-filter="cgc">CGC</button>
-                <button class="rare-filter" data-filter="raw">Non gradées</button>
-            </div>
-
-            <div class="rare-search-container">
-    <i class="fa-solid fa-magnifying-glass"></i>
-    <input
-        type="search"
-        id="rare-card-search"
-        placeholder="Rechercher une carte..."
-        autocomplete="off"
-    >
+    <div class="rare-intro">
+        <div class="rare-breadcrumb">
+    <a href="index.html">Accueil</a>
+    <span>›</span>
+    <span>Cartes rares</span>
 </div>
+        <h2>La collection</h2>
+    </div>
 
-            <div class="rare-grid" id="rare-cards-grid">
+    <div class="rare-toolbar">
 
-                <div class="rare-empty" id="rare-empty">
-                    <span>✧</span>
-                    <h3>La collection arrive bientôt</h3>
-                    <p>Nos cartes rares seront bientôt disponibles ici.</p>
-                </div>
+        <div class="rare-search-container">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input
+                type="search"
+                id="rare-card-search"
+                placeholder="Rechercher une carte..."
+                autocomplete="off"
+            >
+        </div>
 
-            </div>
+        <div class="rare-filters">
+            <button class="rare-filter active" data-filter="all">Toutes</button>
+            <button class="rare-filter" data-filter="psa">PSA</button>
+            <button class="rare-filter" data-filter="pca">PCA</button>
+            <button class="rare-filter" data-filter="cgc">CGC</button>
+            <button class="rare-filter" data-filter="raw">Non gradées</button>
+        </div>
 
-        </section>
+    </div>
+
+    <div class="rare-grid" id="rare-cards-grid">
+
+        <div class="rare-empty" id="rare-empty">
+            <span>✧</span>
+            <h3>La collection arrive bientôt</h3>
+            <p>Nos cartes rares seront bientôt disponibles ici.</p>
+        </div>
+
+    </div>
+
+</section>
+
 
     </main>
 
     <footer class="site-footer">
+        <div class="footer-legal">
+    <a href="cgu.html">Conditions d'utilisation</a>
+</div>
     <p>© 2026 <strong>VESUBIA CARD STORE</strong> — Tous droits réservés.</p>
 </footer>
 

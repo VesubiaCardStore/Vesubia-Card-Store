@@ -114,22 +114,16 @@
 }
 
 /* ==========================================
-   VESUBIA - FOND LUMINEUX BLEU
+   VESUBIA — FOND NOIR PREMIUM
 ========================================== */
 
 body {
-    background-color: #080E1C;
-
+    background-color: #090909 !important;
     background-image:
         radial-gradient(
-            ellipse at 20% 0%,
-            rgba(24, 55, 83, 0.35),
-            transparent 55%
-        ),
-        linear-gradient(
-            135deg,
-            #0B1729,
-            #080E1C 70%
-        );
+            ellipse at 50% 0%,
+            rgba(212, 175, 55, 0.045),
+            transparent 60%
+        ) !important;
 }
 

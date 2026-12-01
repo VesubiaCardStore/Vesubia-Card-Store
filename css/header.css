@@ -1,463 +1,781 @@
 /* ==================================================
-   1. HEADER PRINCIPAL
+   VESUBIA CARD STORE — HEADER
 ================================================== */
 
 .site-header {
     position: relative;
     z-index: 100;
-
     width: 100%;
-    min-height: 112px;
-
-    padding: 18px 4%;
+    min-height: 100px;
+    box-sizing: border-box;
 
     display: flex;
     align-items: center;
     justify-content: space-between;
 
-    gap: 25px;
+    padding: 14px 3.5%;
 
-    background:
-        linear-gradient(
-            110deg,
-            #102D39 0%,
-            #101B30 52%,
-            #143845 100%
-        );
+    background: linear-gradient(110deg, #101010, #080808 52%, #111111);
+    border-top: 1px solid rgba(255,255,255,.07);
+    border-bottom: none;
 
-    border-top: 4px solid var(--gold);
-    border-bottom: 5px solid var(--gold);
-
-    box-shadow:
-        0 5px 20px rgba(0,0,0,0.35),
-        0 2px 5px rgba(182,154,97,0.15);
+    box-shadow: 0 4px 18px rgba(0,0,0,.25);
 }
 
-
-/* FINITION DORÉE */
+/* ==================================================
+   LIGNE LUMINEUSE
+================================================== */
 
 .site-header::after {
-    content: "";
+    content: "" !important;
+    display: block !important;
 
-    position: absolute;
-    bottom: -5px;
-    left: 0;
+    position: absolute !important;
+    left: 0 !important;
+    bottom: 0 !important;
 
-    width: 100%;
-    height: 1px;
+    width: 100% !important;
+    height: 2px !important;
 
-    background: var(--gold-light);
+    background: linear-gradient(
+        90deg,
+        #9b7418 0%,
+        #ffd928 35%,
+        #e53935 75%,
+        #7c1119 100%
+    ) !important;
+
+    opacity: .85;
+    pointer-events: none;
 }
 
 
 /* ==================================================
-   2. LOGO ET IDENTITE
+   LOGO
 ================================================== */
 
-.brand {
+.site-header > .brand {
     display: flex;
     align-items: center;
     gap: 15px;
 
+    flex: 0 0 auto;
+    margin: 0;
+
     text-decoration: none;
     color: var(--ivory);
 
-    flex-shrink: 0;
+    position: relative;
+    z-index: 2;
 }
 
-.brand img {
+.site-header .brand img {
     width: 70px;
     height: 70px;
-
     object-fit: contain;
 
-    filter: drop-shadow(0 3px 5px rgba(0,0,0,0.35));
-
-    transition: transform 0.3s ease;
+    filter: drop-shadow(0 3px 5px rgba(0,0,0,.35));
+    transition: transform .3s ease;
 }
 
-.brand:hover img {
+.site-header .brand:hover img {
     transform: scale(1.04);
 }
 
-.brand-name {
+.site-header .brand-name {
     display: flex;
     flex-direction: column;
-
     letter-spacing: 2px;
 }
 
-.brand-name strong {
-    font-family: 'Cormorant Garamond', serif;
-
+.site-header .brand-name strong {
+    font-family: "Cormorant Garamond", serif;
     font-size: 29px;
     font-weight: 600;
-
     color: var(--ivory);
 }
 
-.brand-name small {
+.site-header .brand-name small {
     margin-top: 3px;
-
     color: var(--gold-light);
-
     font-size: 10px;
     font-weight: 500;
-
     letter-spacing: 5px;
 }
 
-/* ==================================================
-   3. ACTIONS DU HEADER
-================================================== */
-
-.header-actions {
-    display: flex;
-    align-items: center;
-
-    gap: 17px;
-
-    flex-shrink: 0;
-}
-
-.header-search,
-.header-cart {
-    color: var(--ivory);
-
-    text-decoration: none;
-
-    font-size: 12px;
-    font-weight: 500;
-
-    transition: var(--transition);
-}
-
-.header-search:hover,
-.header-cart:hover {
-    color: var(--gold-light);
-}
-
 
 /* ==================================================
-   4. BOUTON MODE SOMBRE / CLAIR
+   NAVIGATION — CAPSULE MATTE
 ================================================== */
-
-.theme-toggle {
-    width: 44px;
-    height: 44px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    background: transparent;
-
-    border: 1.5px solid var(--gold);
-    border-radius: 50%;
-
-    color: var(--gold-light);
-
-    font-size: 21px;
-
-    cursor: pointer;
-
-    transition: var(--transition);
-}
-
-.theme-toggle:hover {
-    background: var(--gold);
-    color: var(--blue-night);
-
-    transform: rotate(15deg);
-}
-
-
-/* Icônes recherche et panier */
-.header-search i,
-.header-cart i {
-    font-size: 22px !important;
-}
-
-.header-search,
-.header-cart {
-    padding: 8px !important;
-}
-
-
-/* Harmoniser le header de la page Cartes rares */
-.rare-page .site-header {
-    height: 112px !important;
-    min-height: 112px !important;
-    padding: 0 4% !important;
-    display: flex;
-    align-items: center;
-    box-sizing: border-box;
-}
-
-.rare-page .site-header .brand img {
-    width: 68px !important;
-    height: 68px !important;
-}
-
-.rare-page .site-header .brand-name strong {
-    font-size: 28px !important;
-}
-
-.rare-page .site-header .main-nav a {
-    font-size: 16px !important;
-}
-
-.rare-page .site-header .header-icons {
-    font-size: 22px !important;
-}
-
-/* =========================================
-   HEADER — NAVIGATION CENTRÉE
-========================================= */
-
-.site-header {
-    display: grid !important;
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) !important;
-    align-items: center !important;
-    column-gap: 20px !important;
-}
-
-.site-header > .brand {
-    grid-column: 1;
-    justify-self: start;
-    min-width: 0;
-}
 
 .site-header > .main-nav {
-    grid-column: 2;
-    justify-self: center;
-    width: auto !important;
+    position: absolute !important;
+    left: 50% !important;
+    top: 50% !important;
+    transform: translate(-50%, -50%) !important;
+
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: nowrap;
+
+    flex: none !important;
+    width: max-content !important;
+    max-width: calc(100% - 440px) !important;
     min-width: 0;
+
+    gap: 5px;
+    margin: 0 !important;
+    padding: 6px 8px !important;
+
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    box-shadow: none !important;
+
+    z-index: 1;
+}
+
+
+/* ==================================================
+   LIENS NAVIGATION
+================================================== */
+
+/* ==================================================
+   MENU — SANS CONTOUR, STYLE RESTAURÉ
+================================================== */
+
+.site-header > .main-nav {
+    position: absolute !important;
+    left: 50% !important;
+    top: 50% !important;
+    transform: translate(-50%, -50%) !important;
+
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
     flex-wrap: nowrap !important;
-    gap: clamp(14px, 1.7vw, 26px) !important;
-    margin: 0 auto !important;
+
+    flex: none !important;
+    width: max-content !important;
+    max-width: calc(100% - 440px) !important;
+
+    gap: 5px !important;
+    margin: 0 !important;
+    padding: 6px 8px !important;
+
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+
+    z-index: 1 !important;
 }
 
-.site-header > .header-actions,
-.site-header > .header-icons {
-    grid-column: 3;
-    justify-self: end;
-}
 
-/* HEADER — CARTES RARES */
+/* LIENS */
 
-.rare-page .site-header {
-    height: auto !important;
-    min-height: 112px !important;
-    padding: 14px 4% !important;
-    display: grid !important;
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) !important;
+.site-header > .main-nav > a {
+    display: inline-flex !important;
     align-items: center !important;
-}
-
-.rare-page .site-header > .main-nav {
-    grid-column: 2 !important;
     justify-content: center !important;
-    width: auto !important;
-}
+    gap: 8px !important;
 
-/* =========================================
-   VESUBIA — POLICE UNIFIÉE DU MENU
-========================================= */
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
 
-.site-header .main-nav a,
-.rare-page .site-header .main-nav a {
-    font-family: 'Playfair Display', serif !important;
-    font-size: 16px !important;
+    padding: 12px 15px !important;
+    border-radius: 30px !important;
+
+    font-family: "Inter", sans-serif !important;
+    font-size: 14px !important;
     font-weight: 600 !important;
     letter-spacing: 0 !important;
-    -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
+    line-height: 1.4 !important;
+    text-transform: none !important;
+
+    color: #e8e8e8 !important;
+    text-decoration: none !important;
+
+    background: transparent !important;
+    border: none !important;
+
+    transition: background .25s ease, color .25s ease !important;
 }
 
-@media (max-width: 650px) {
-    .site-header .main-nav a,
-    .rare-page .site-header .main-nav a {
-        font-size: 14px !important;
-    }
+
+/* ICONES */
+
+.site-header > .main-nav > a i {
+    font-size: 15px !important;
 }
 
 
-/* =========================================
-   VESUBIA — CORRECTION HEADER DESKTOP
-   Séparation logo / navigation
-========================================= */
+/* HOVER */
 
-@media (min-width: 651px) {
+.site-header > .main-nav > a:hover {
+    background: rgba(255,255,255,.055) !important;
+    color: #fff !important;
+}
+
+
+/* LIEN ACTIF */
+
+/* LIEN ACTIF — STYLE DISCRET ET LUXUEUX */
+
+.site-header > .main-nav > a.active {
+    background: rgba(255, 255, 255, .07) !important;
+    color: #fff !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.05) !important;
+}
+
+/* ==================================================
+   ACTIONS — MON COMPTE + FAVORIS
+================================================== */
+
+.site-header > .header-actions {
+    display: flex !important;
+    align-items: center;
+    justify-content: flex-end;
+
+    flex: 0 0 auto;
+    gap: 15px;
+
+    margin: 0 0 0 auto !important;
+
+    position: relative;
+    z-index: 2;
+}
+
+
+/* ==================================================
+   MON COMPTE — SEUL EFFET VERRE
+================================================== */
+
+.site-header .header-account {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    padding: 12px 20px !important;
+
+    background: rgba(255,255,255,.025) !important;
+
+    border: 1px solid rgba(255,255,255,.28) !important;
+    border-radius: 35px;
+
+    color: #fff !important;
+    text-decoration: none !important;
+
+    font-family: "Inter", sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    white-space: nowrap;
+
+    /* EFFET VERRE UNIQUEMENT ICI */
+    backdrop-filter: blur(8px) !important;
+    -webkit-backdrop-filter: blur(8px) !important;
+
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.04);
+
+    transition: background .25s ease, border .25s ease;
+}
+
+.site-header .header-account:hover {
+    background: rgba(255,255,255,.07) !important;
+    border-color: rgba(255,255,255,.5) !important;
+}
+
+
+/* ==================================================
+   FAVORIS
+================================================== */
+
+.site-header .header-favorite {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+
+    width: 40px !important;
+    height: 40px !important;
+
+    flex-shrink: 0;
+
+    color: #fff !important;
+    font-size: 21px !important;
+    text-decoration: none !important;
+
+    transition: color .25s ease, transform .25s ease;
+}
+
+.site-header .header-favorite:hover {
+    color: #d71929 !important;
+    transform: scale(1.1);
+}
+
+
+/* ==================================================
+   HAMBURGER
+================================================== */
+
+.site-header > .menu-toggle {
+    display: none;
+}
+
+
+/* ==================================================
+   DESKTOP — 1000PX ET +
+================================================== */
+
+@media (min-width: 1000px) {
 
     .site-header {
         display: flex !important;
         flex-direction: row !important;
         align-items: center !important;
         justify-content: space-between !important;
-        gap: 25px !important;
-    }
 
-    .site-header > .brand {
-        flex: 0 0 auto !important;
-        margin-right: 20px !important;
-        position: relative !important;
-        z-index: 2 !important;
-    }
-
-    .site-header > .main-nav {
-        flex: 1 1 auto !important;
-        min-width: 0 !important;
-        display: flex !important;
-        justify-content: center !important;
-        align-items: center !important;
         flex-wrap: nowrap !important;
-        gap: clamp(14px, 1.6vw, 25px) !important;
-        margin: 0 !important;
-        position: relative !important;
-        z-index: 3 !important;
+
+        padding: 14px 3.5% !important;
+        gap: 0 !important;
     }
 
-    .site-header .main-nav a {
-        flex: 0 0 auto !important;
-        white-space: nowrap !important;
-        font-size: 16px !important;
-    }
-
-}
-
-/* =========================================
-   VESUBIA — ALIGNEMENT FINAL DU HEADER
-========================================= */
-
-@media (min-width: 651px) {
-
-    .site-header {
-        position: relative !important;
-        display: flex !important;
-        align-items: center !important;
-        justify-content: flex-start !important;
-        min-height: 112px !important;
-        padding: 15px 4% !important;
-    }
-
-    /* Logo à gauche */
     .site-header > .brand {
         position: relative !important;
-        z-index: 5 !important;
+        left: auto !important;
+        transform: none !important;
+
+        order: 1 !important;
+        flex: 0 0 auto !important;
+
         margin: 0 !important;
-        flex-shrink: 0 !important;
     }
 
-    /* Menu parfaitement centré dans le header */
     .site-header > .main-nav {
         position: absolute !important;
         left: 50% !important;
         top: 50% !important;
         transform: translate(-50%, -50%) !important;
 
+        order: 2 !important;
+
+        width: max-content !important;
+        max-width: calc(100% - 440px) !important;
+
+        flex: none !important;
+        margin: 0 !important;
+    }
+
+    .site-header > .header-actions {
+        position: relative !important;
+
+        order: 3 !important;
+        flex: 0 0 auto !important;
+
+        margin-left: auto !important;
+    }
+
+    .site-header > .menu-toggle {
+        display: none !important;
+    }
+}
+
+
+/* ==================================================
+   TABLETTES — 651PX À 999PX
+================================================== */
+
+@media (min-width: 651px) and (max-width: 999px) {
+
+    .site-header {
         display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+
+        flex-wrap: wrap !important;
+
+        gap: 15px !important;
+        padding: 15px 3% !important;
+    }
+
+    .site-header > .brand {
+        flex: 0 0 auto !important;
+    }
+
+    .site-header > .main-nav {
+        position: relative !important;
+        left: auto !important;
+        top: auto !important;
+        transform: none !important;
+
+        order: 3 !important;
+
+        width: 100% !important;
+        max-width: 100% !important;
+
+        flex: 1 1 100% !important;
+
+        flex-wrap: wrap !important;
         justify-content: center !important;
+
+        margin: 0 !important;
+    }
+
+    .site-header > .header-actions {
+        margin-left: auto !important;
+    }
+
+    .site-header > .menu-toggle {
+        display: none !important;
+    }
+}
+
+
+/* ==================================================
+   MOBILE — HEADER
+================================================== */
+
+@media (max-width: 650px) {
+
+    .site-header {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        flex-wrap: nowrap !important;
+
+        width: 100% !important;
+        min-height: 85px !important;
+        padding: 10px 12px !important;
+        gap: 8px !important;
+
+        box-sizing: border-box !important;
+    }
+
+    /* LOGO */
+
+    .site-header > .brand {
+        display: flex !important;
         align-items: center !important;
 
-        width: max-content !important;
-        max-width: calc(100% - 400px) !important;
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
 
-        gap: 26px !important;
+        gap: 8px !important;
+        margin: 0 !important;
+
+        order: 1 !important;
+    }
+
+    .site-header .brand img {
+        width: 48px !important;
+        height: 48px !important;
+        flex-shrink: 0 !important;
+    }
+
+    .site-header .brand-name strong {
+        font-size: 21px !important;
+    }
+
+    .site-header .brand-name small {
+        font-size: 8px !important;
+        letter-spacing: 3px !important;
+    }
+
+    /* HAMBURGER */
+
+    .site-header > .menu-toggle {
+        display: flex !important;
+        position: relative !important;
+
+        flex: 0 0 40px !important;
+        width: 40px !important;
+        height: 40px !important;
+
+        order: 2 !important;
+
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+
+        gap: 5px !important;
+        padding: 8px !important;
+        margin: 0 !important;
+
+        box-sizing: border-box !important;
+
+        border: 1px solid rgba(255,255,255,.2) !important;
+        border-radius: 10px !important;
+        background: rgba(255,255,255,.04) !important;
+
+        cursor: pointer !important;
+        z-index: 5 !important;
+    }
+
+    .site-header > .menu-toggle span {
+        display: block !important;
+        width: 100% !important;
+        height: 2px !important;
+        border-radius: 2px !important;
+        background: #fff !important;
+    }
+
+    /* ACTIONS */
+
+    .site-header > .header-actions {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: flex-end !important;
+
+        flex: 0 0 auto !important;
+        order: 3 !important;
+
+        gap: 5px !important;
         margin: 0 !important;
         padding: 0 !important;
-        flex-wrap: nowrap !important;
     }
 
-    .site-header > .main-nav a {
-        font-family: 'Playfair Display', serif !important;
-        font-size: 16px !important;
-        font-weight: 600 !important;
-        white-space: nowrap !important;
-    }
-}
+    /* MON COMPTE */
 
-.header-avis-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 0;
-    background: transparent;
-    border: none;
-    border-radius: 0;
-    color: #d8ad55;
-    font-family: inherit;
-    font-size: 14px;
-    font-weight: 600;
-    text-decoration: none;
-    white-space: nowrap;
-    transition: color 0.25s ease;
-}
-
-.header-avis-btn span {
-    font-size: 18px;
-    color: #d8ad55;
-    line-height: 1;
-}
-
-.header-avis-btn:hover {
-    color: #fff;
-}
-
-.header-avis-btn:hover span {
-    color: #fff;
-}
-
-/* MENU DESKTOP — EVITER LA COUPURE DES DERNIERS LIENS */
-
-@media (min-width: 651px) {
-    .site-header > .main-nav {
-        max-width: none !important;
-        width: max-content !important;
-        gap: 16px !important;
-    }
-
-    .site-header > .main-nav a:last-child {
+    .site-header .header-account {
         display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+
+        padding: 9px 10px !important;
+        font-size: 11px !important;
+        gap: 6px !important;
+
+        flex-shrink: 0 !important;
+    }
+
+    /* FAVORIS */
+
+    .site-header .header-favorite {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+
+        flex: 0 0 34px !important;
+        width: 34px !important;
+        height: 34px !important;
+
+        margin: 0 !important;
+        padding: 0 !important;
+
+        font-size: 19px !important;
+        position: relative !important;
+    }
+
+    /* MENU DÉROULANT */
+
+    .site-header > .main-nav {
+        display: none !important;
+
+        position: absolute !important;
+        left: 12px !important;
+        right: 12px !important;
+        top: 100% !important;
+
+        transform: none !important;
+        width: auto !important;
+        max-width: none !important;
+
+        z-index: 9999 !important;
+    }
+
+    .site-header > .main-nav.open,
+    .site-header > .main-nav.is-open {
+        display: flex !important;
+
+        flex-direction: column !important;
+        align-items: stretch !important;
+        justify-content: flex-start !important;
+
+        position: absolute !important;
+        left: 12px !important;
+        right: 12px !important;
+        top: 100% !important;
+
+        width: auto !important;
+        max-width: none !important;
+
+        padding: 12px !important;
+        margin: 0 !important;
+        gap: 0 !important;
+
+        transform: none !important;
+
+        background: #111 !important;
+        border: 1px solid rgba(255,255,255,.12) !important;
+        border-radius: 14px !important;
+
+        box-shadow: 0 12px 25px rgba(0,0,0,.45) !important;
+        z-index: 9999 !important;
+    }
+
+    .site-header > .main-nav.open > a,
+    .site-header > .main-nav.is-open > a {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+
+        width: 100% !important;
+        padding: 13px 10px !important;
+
+        box-sizing: border-box !important;
     }
 }
-/* CORRECTION ICÔNE FAVORIS */
 
-.site-header nav a[aria-label="Favoris"] i {
-    font-family: "Font Awesome 6 Free" !important;
-    font-weight: 400 !important;
-    display: inline-block !important;
-    font-style: normal !important;
-    font-size: 20px !important;
-    color: var(--gold-light) !important;
-    visibility: visible !important;
-    opacity: 1 !important;
+/* ==================================================
+   PETITS TÉLÉPHONES
+================================================== */
+
+@media (max-width: 380px) {
+
+    .site-header {
+        padding: 8px 8px !important;
+        gap: 5px !important;
+    }
+
+    .site-header .brand img {
+        width: 42px !important;
+        height: 42px !important;
+    }
+
+    .site-header .brand-name strong {
+        font-size: 18px !important;
+    }
+
+    .site-header .brand-name small {
+        font-size: 7px !important;
+        letter-spacing: 2px !important;
+    }
+
+    .site-header > .menu-toggle {
+        flex-basis: 36px !important;
+        width: 36px !important;
+        height: 36px !important;
+    }
+
+    .site-header .header-account {
+        padding: 8px 9px !important;
+    }
+
+    .site-header .header-favorite {
+        flex-basis: 30px !important;
+        width: 30px !important;
+    }
 }
 
-/* FAVORIS — FINITION ÉLÉGANTE */
 
-.site-header nav a[aria-label="Favoris"] {
-    display: inline-flex !important;
-    align-items: center;
-    justify-content: center;
-    text-decoration: none;
-    padding: 8px 2px !important;
+/* ==================================================
+   TRES PETITS TELEPHONES
+================================================== */
+
+@media (max-width: 380px) {
+
+    .site-header {
+        padding: 10px 3% !important;
+    }
+
+    .site-header .brand img {
+        width: 45px !important;
+        height: 45px !important;
+    }
+
+    .site-header .brand-name strong {
+        font-size: 19px !important;
+    }
+
+    .site-header .brand-name small {
+        font-size: 7px !important;
+        letter-spacing: 2px !important;
+    }
+
+    .site-header .header-account {
+        padding: 9px 10px !important;
+    }
+}/* SUPPRESSION DES TRAITS SOUS LES LIENS DU MENU */
+
+.site-header > .main-nav > a,
+.site-header > .main-nav > a:hover,
+.site-header > .main-nav > a.active {
+    border-bottom: none !important;
+    text-decoration: none !important;
 }
 
-.site-header nav a[aria-label="Favoris"] i {
-    font-size: 18px !important;
-    color: #d8ad55 !important;
-    transition: transform 0.3s ease, color 0.3s ease !important;
-}
-
-.site-header nav a[aria-label="Favoris"]:hover i {
-    color: #f0d28a !important;
-    transform: scale(1.15);
-}
-
-.site-header nav a[aria-label="Favoris"]::after {
+.site-header > .main-nav > a::before,
+.site-header > .main-nav > a::after {
     display: none !important;
+    content: none !important;
+}.site-header {
+    background: #0c0c0c !important;
+    box-shadow: none !important;
+    filter: none !important;
+}
+
+.site-header,
+.site-header * {
+    text-shadow: none !important;
+}/* ==========================================
+   MOBILE — HAMBURGER TOUT À DROITE
+========================================== */
+
+@media (max-width: 650px) {
+
+    .site-header {
+        display: flex !important;
+        justify-content: space-between !important;
+    }
+
+    /* LOGO À GAUCHE */
+    .site-header > .brand {
+        order: 1 !important;
+        flex: 1 1 auto !important;
+    }
+
+    /* ACTIONS : COMPTE + CŒUR */
+    .site-header > .header-actions {
+        order: 2 !important;
+        flex: 0 0 auto !important;
+    }
+
+    /* HAMBURGER TOUT À DROITE */
+    .site-header > .menu-toggle {
+        order: 3 !important;
+        flex: 0 0 40px !important;
+        margin-left: 5px !important;
+    }
+@media (max-width: 650px) {
+
+    .site-header {
+        align-items: center !important;
+        min-height: 85px !important;
+    }
+
+    .site-header > .brand,
+    .site-header > .header-actions,
+    .site-header > .menu-toggle {
+        align-self: center !important;
+        margin-top: 0 !important;
+        margin-bottom: 0 !important;
+    }
+
+    .site-header > .menu-toggle {
+        position: relative !important;
+        top: 0 !important;
+    }
+}@media (max-width: 650px) {
+    .site-header > .menu-toggle {
+        transform: translateY(0px) !important;
+    }
 }

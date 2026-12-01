@@ -6,3 +6,28 @@
 /* GOOGLE FONTS */
 
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+/* TYPOGRAPHIE VESUBIA */
+
+h1, h2, h3, h4, h5, h6,
+.section-title,
+.page-title {
+    font-family: "Libre Baskerville", serif !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.015em;
+}
+
+.site-header .main-nav a {
+    font-family: "Libre Baskerville", serif !important;
+    font-size: 13px !important;
+    font-weight: 400 !important;
+    letter-spacing: 0.015em !important;
+}
+
+body,
+button,
+input,
+textarea,
+select {
+    font-family: "Inter", sans-serif;
+}
