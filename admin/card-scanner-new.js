@@ -586,8 +586,11 @@
                 "display:block;width:100%;height:100%;object-fit:fill;";
 
             overlay.style.cssText =
-                "position:absolute;inset:0;width:100%;height:100%;" +
-                "display:block;touch-action:none;cursor:crosshair;";
+    "position:absolute;inset:0;width:100%;height:100%;" +
+    "display:block;touch-action:none;cursor:crosshair;" +
+    "pointer-events:auto;z-index:10;";
+
+overlay.style.pointerEvents = "auto";
 
             cameraBox.appendChild(editor);
             editor.appendChild(photoCanvas);
