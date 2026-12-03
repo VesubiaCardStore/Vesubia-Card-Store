@@ -1,10 +1,14 @@
 // ==========================================
 // VESUBIA CARD STORE — ADMINISTRATION
-// Remove.bg supprimé — détourage maison à venir
+// Version nettoyée et corrigée
 // ==========================================
 
 (() => {
     "use strict";
+
+    // ==========================================
+    // ÉLÉMENTS HTML
+    // ==========================================
 
     const loginSection = document.getElementById("login-section");
     const productSection = document.getElementById("product-section");
@@ -18,6 +22,10 @@
     const originalPreview = document.getElementById("original-preview");
     const imagePreview = document.getElementById("image-preview");
     const scanCardButton = document.getElementById("scan-card-button");
+
+    // ==========================================
+    // ÉTAT
+    // ==========================================
 
     let currentUser = null;
     let processedImageFile = null;
@@ -36,6 +44,16 @@
         element.style.color = isError ? "#ff7777" : "";
     }
 
+    function createPreviewImage(url, alt) {
+        const img = document.createElement("img");
+        img.src = url;
+        img.alt = alt;
+        img.style.maxWidth = "100%";
+        img.style.height = "auto";
+        img.style.display = "block";
+        return img;
+    }
+
     function clearImagePreview() {
         if (originalPreviewUrl) {
             URL.revokeObjectURL(originalPreviewUrl);
@@ -47,17 +65,17 @@
             previewUrl = null;
         }
 
-        if (originalPreview) originalPreview.replaceChildren();
-        if (imagePreview) imagePreview.replaceChildren();
+        originalPreview?.replaceChildren();
+        imagePreview?.replaceChildren();
 
         processedImageFile = null;
     }
 
-    function showLogin(message = "") {
+    function showLogin(message = "", isError = false) {
         if (loginSection) loginSection.hidden = false;
         if (productSection) productSection.hidden = true;
         if (logoutButton) logoutButton.hidden = true;
-        setMessage(loginMessage, message);
+        setMessage(loginMessage, message, isError);
     }
 
     function showProductForm(user) {
@@ -65,11 +83,8 @@
         if (loginSection) loginSection.hidden = true;
         if (productSection) productSection.hidden = false;
         if (logoutButton) logoutButton.hidden = false;
+        setMessage(loginMessage, "");
     }
-
-    // ==========================================
-    // VÉRIFICATION DES DÉPENDANCES
-    // ==========================================
 
     function checkDependencies() {
         if (
@@ -81,18 +96,17 @@
                 "Erreur : connexion Supabase indisponible.",
                 true
             );
+            console.error("Supabase ou supabaseClient est introuvable.");
             return false;
         }
 
         if (!loginForm || !productForm || !imageInput || !publishButton) {
             console.error("Éléments HTML de l'administration introuvables.");
-
             setMessage(
                 loginMessage,
-                "Erreur de chargement de l'administration.",
+                "Erreur de chargement de l'administration. Vérifie les identifiants HTML.",
                 true
             );
-
             return false;
         }
 
@@ -100,10 +114,12 @@
     }
 
     // ==========================================
-    // VÉRIFICATION ADMIN
+    // VÉRIFICATION DES DROITS ADMINISTRATEUR
     // ==========================================
 
     async function checkAdmin(user) {
+        if (!user?.id) return false;
+
         const { data, error } = await supabaseClient
             .from("admin_users")
             .select("user_id")
@@ -112,7 +128,7 @@
 
         if (error) {
             console.error("Erreur de vérification administrateur :", error);
-            return false;
+            throw error;
         }
 
         return Boolean(data);
@@ -128,10 +144,9 @@
         if (!checkDependencies()) return;
 
         try {
-            const { data, error } =
-                await supabaseClient.auth.getSession();
-
+            const { data, error } = await supabaseClient.auth.getSession();
             if (error) throw error;
+
             if (!data.session) return;
 
             const user = data.session.user;
@@ -139,15 +154,21 @@
 
             if (!isAdmin) {
                 await supabaseClient.auth.signOut();
-                showLogin("Ce compte n'a pas les droits administrateur.");
+                showLogin(
+                    "Ce compte n'a pas les droits administrateur.",
+                    true
+                );
                 return;
             }
 
             showProductForm(user);
-
         } catch (error) {
             console.error("Initialisation admin :", error);
-            showLogin("Impossible de vérifier la connexion.");
+            showLogin(
+                "Impossible de vérifier la connexion : " +
+                (error.message || "erreur inconnue"),
+                true
+            );
         }
     }
 
@@ -158,8 +179,33 @@
     loginForm?.addEventListener("submit", async (event) => {
         event.preventDefault();
 
-        const email = document.getElementById("login-email")?.value.trim();
-        const password = document.getElementById("login-password")?.value;
+        if (typeof supabaseClient === "undefined") {
+            showLogin("Connexion Supabase indisponible.", true);
+            return;
+        }
+
+        const emailInput = document.getElementById("login-email");
+        const passwordInput = document.getElementById("login-password");
+
+        const email = emailInput?.value.trim();
+        const password = passwordInput?.value;
+
+        if (!email || !password) {
+            setMessage(
+                loginMessage,
+                "Entre ton adresse e-mail et ton mot de passe.",
+                true
+            );
+            return;
+        }
+
+        const submitButton = loginForm.querySelector(
+            'button[type="submit"], input[type="submit"]'
+        );
+
+        if (submitButton) {
+            submitButton.disabled = true;
+        }
 
         setMessage(loginMessage, "Connexion en cours...");
 
@@ -172,11 +218,19 @@
 
             if (error) throw error;
 
+            if (!data?.user) {
+                throw new Error("Supabase n'a pas renvoyé de compte utilisateur.");
+            }
+
             const isAdmin = await checkAdmin(data.user);
 
             if (!isAdmin) {
                 await supabaseClient.auth.signOut();
-                showLogin("Ce compte n'a pas les droits administrateur.");
+                currentUser = null;
+                showLogin(
+                    "Connexion réussie, mais ce compte n'a pas les droits administrateur.",
+                    true
+                );
                 return;
             }
 
@@ -185,11 +239,25 @@
         } catch (error) {
             console.error("Erreur de connexion :", error);
 
-            setMessage(
-                loginMessage,
-                "E-mail ou mot de passe incorrect.",
-                true
-            );
+            const message = (error.message || "").toLowerCase();
+
+            if (
+                message.includes("invalid login credentials") ||
+                message.includes("invalid_credentials")
+            ) {
+                showLogin("E-mail ou mot de passe incorrect.", true);
+            } else {
+                showLogin(
+                    "Erreur de connexion : " +
+                    (error.message || "vérifie la console du navigateur."),
+                    true
+                );
+            }
+
+        } finally {
+            if (submitButton) {
+                submitButton.disabled = false;
+            }
         }
     });
 
@@ -198,20 +266,35 @@
     // ==========================================
 
     logoutButton?.addEventListener("click", async () => {
-        await supabaseClient.auth.signOut();
+        try {
+            const { error } = await supabaseClient.auth.signOut();
+            if (error) throw error;
 
-        currentUser = null;
-        productForm.reset();
-        clearImagePreview();
+            currentUser = null;
+            productForm?.reset();
 
-        showLogin("Tu es déconnecté.");
+            if (imageInput) imageInput.value = "";
+
+            clearImagePreview();
+            showLogin("Tu es déconnecté.");
+
+        } catch (error) {
+            console.error("Erreur de déconnexion :", error);
+
+            setMessage(
+                formMessage,
+                "Impossible de te déconnecter : " +
+                (error.message || "erreur inconnue"),
+                true
+            );
+        }
     });
 
     // ==========================================
-    // CHARGEMENT DE LA PHOTO — SANS REMOVE.BG
+    // IMPORTATION ET APERÇU DE LA PHOTO
     // ==========================================
 
-    imageInput?.addEventListener("change", () => {
+    imageInput?.addEventListener("change", async () => {
         clearImagePreview();
         setMessage(formMessage, "");
 
@@ -246,31 +329,112 @@
             return;
         }
 
-        originalPreviewUrl = URL.createObjectURL(file);
-        processedImageFile = file;
+        setMessage(formMessage, "Préparation de la photo...");
 
-        // Affichage de la photo originale
-        if (originalPreview) {
-            const originalImg = document.createElement("img");
-            originalImg.src = originalPreviewUrl;
-            originalImg.alt = "Photo originale";
-            originalPreview.replaceChildren(originalImg);
+        try {
+            // Conservation de la photo originale
+            processedImageFile = file;
+
+            // Création d'un aperçu léger
+            const bitmap = await createImageBitmap(file);
+
+            try {
+                const maxPreviewSize = 1200;
+
+                const scale = Math.min(
+                    1,
+                    maxPreviewSize / Math.max(bitmap.width, bitmap.height)
+                );
+
+                const canvas = document.createElement("canvas");
+
+                canvas.width = Math.max(
+                    1,
+                    Math.round(bitmap.width * scale)
+                );
+
+                canvas.height = Math.max(
+                    1,
+                    Math.round(bitmap.height * scale)
+                );
+
+                const context = canvas.getContext("2d");
+
+                if (!context) {
+                    throw new Error("Impossible de préparer l'aperçu.");
+                }
+
+                context.drawImage(
+                    bitmap,
+                    0,
+                    0,
+                    canvas.width,
+                    canvas.height
+                );
+
+                const previewBlob = await new Promise((resolve, reject) => {
+                    canvas.toBlob((blob) => {
+                        if (blob) {
+                            resolve(blob);
+                        } else {
+                            reject(
+                                new Error("Création de l'aperçu impossible.")
+                            );
+                        }
+                    }, "image/jpeg", 0.85);
+                });
+
+                // Libération des ressources graphiques
+                canvas.width = 0;
+                canvas.height = 0;
+
+                const previewFile = new File(
+                    [previewBlob],
+                    "vesubia-preview.jpg",
+                    { type: "image/jpeg" }
+                );
+
+                originalPreviewUrl = URL.createObjectURL(previewFile);
+
+                if (originalPreview) {
+                    originalPreview.replaceChildren(
+                        createPreviewImage(
+                            originalPreviewUrl,
+                            "Aperçu original de la carte"
+                        )
+                    );
+                }
+
+                if (imagePreview) {
+                    imagePreview.replaceChildren(
+                        createPreviewImage(
+                            originalPreviewUrl,
+                            "Aperçu de la photo à publier"
+                        )
+                    );
+                }
+
+                setMessage(
+                    formMessage,
+                    "Photo chargée ! Tu peux scanner ou publier."
+                );
+
+            } finally {
+                bitmap.close();
+            }
+
+        } catch (error) {
+            console.error("Erreur importation Vesubia :", error);
+
+            processedImageFile = null;
+
+            setMessage(
+                formMessage,
+                "Impossible de préparer cette image : " +
+                (error.message || "erreur inconnue"),
+                true
+            );
         }
-
-        // Affichage de la photo de travail
-        previewUrl = URL.createObjectURL(file);
-
-        if (imagePreview) {
-            const previewImg = document.createElement("img");
-            previewImg.src = previewUrl;
-            previewImg.alt = "Photo du produit";
-            imagePreview.replaceChildren(previewImg);
-        }
-
-        setMessage(
-            formMessage,
-            "Photo chargée. Tu peux scanner ou publier."
-        );
     });
 
     // ==========================================
@@ -280,17 +444,21 @@
     scanCardButton?.addEventListener("click", async () => {
         if (isProcessingImage || isPublishing) return;
 
-        const originalFile = imageInput.files?.[0];
+        const originalFile = imageInput?.files?.[0];
 
         if (!originalFile) {
-            setMessage(formMessage, "Choisis d'abord une photo.", true);
+            setMessage(
+                formMessage,
+                "Choisis d'abord une photo.",
+                true
+            );
             return;
         }
 
         if (typeof window.scanPokemonCard !== "function") {
             setMessage(
                 formMessage,
-                "Le scanner n'est pas chargé.",
+                "Le scanner n'est pas chargé. Actualise la page et réessaie.",
                 true
             );
             return;
@@ -299,7 +467,10 @@
         isProcessingImage = true;
         scanCardButton.disabled = true;
         scanCardButton.textContent = "Redressement en cours...";
-        publishButton.disabled = true;
+
+        if (publishButton) {
+            publishButton.disabled = true;
+        }
 
         try {
             const scannedFile = await window.scanPokemonCard(
@@ -314,16 +485,18 @@
 
             if (previewUrl) {
                 URL.revokeObjectURL(previewUrl);
+                previewUrl = null;
             }
 
             previewUrl = URL.createObjectURL(scannedFile);
 
-            const scannedImg = document.createElement("img");
-            scannedImg.src = previewUrl;
-            scannedImg.alt = "Carte redressée avec marge";
-
             if (imagePreview) {
-                imagePreview.replaceChildren(scannedImg);
+                imagePreview.replaceChildren(
+                    createPreviewImage(
+                        previewUrl,
+                        "Carte redressée avec marge"
+                    )
+                );
             }
 
             setMessage(
@@ -339,8 +512,8 @@
             setMessage(
                 formMessage,
                 "Le scan a échoué : " +
-                error.message +
-                " La photo originale est conservée.",
+                (error.message || "erreur inconnue") +
+                ". La photo originale est conservée.",
                 true
             );
 
@@ -348,7 +521,10 @@
             isProcessingImage = false;
             scanCardButton.disabled = false;
             scanCardButton.textContent = "✨ Scanner et améliorer";
-            publishButton.disabled = false;
+
+            if (publishButton) {
+                publishButton.disabled = false;
+            }
         }
     });
 
@@ -362,20 +538,30 @@
         if (isPublishing || isProcessingImage) return;
 
         if (!currentUser) {
-            showLogin("Connecte-toi pour publier un produit.");
+            showLogin(
+                "Connecte-toi pour publier un produit.",
+                true
+            );
             return;
         }
 
         if (!productForm.reportValidity()) return;
 
         if (!processedImageFile) {
-            setMessage(formMessage, "Ajoute d'abord une photo.", true);
+            setMessage(
+                formMessage,
+                "Ajoute d'abord une photo.",
+                true
+            );
             return;
         }
 
         isPublishing = true;
-        publishButton.disabled = true;
-        publishButton.textContent = "Publication en cours...";
+
+        if (publishButton) {
+            publishButton.disabled = true;
+            publishButton.textContent = "Publication en cours...";
+        }
 
         let uploadedImagePath = null;
 
@@ -396,7 +582,7 @@
                 currentUser.id + "/" +
                 crypto.randomUUID() + "." + extension;
 
-            // Envoi de la photo dans Supabase Storage
+            // Envoi de l'image dans Supabase Storage
             const { error: uploadError } = await supabaseClient.storage
                 .from("product-images")
                 .upload(uploadedImagePath, imageFile, {
@@ -427,22 +613,30 @@
                 featured: document.getElementById("product-featured").checked
             };
 
-            // Enregistrement dans la base
+            // Enregistrement du produit
             const { error: insertError } = await supabaseClient
                 .from("products")
                 .insert(product);
 
             if (insertError) throw insertError;
 
-            setMessage(formMessage, "Produit publié avec succès !");
+            setMessage(
+                formMessage,
+                "Produit publié avec succès !"
+            );
 
             productForm.reset();
+
+            if (imageInput) {
+                imageInput.value = "";
+            }
+
             clearImagePreview();
 
         } catch (error) {
             console.error("Erreur de publication :", error);
 
-            // Nettoyage de l'image si la publication échoue
+            // Suppression de l'image si la publication échoue
             if (uploadedImagePath) {
                 const { error: removeError } = await supabaseClient.storage
                     .from("product-images")
@@ -455,19 +649,23 @@
 
             setMessage(
                 formMessage,
-                "Erreur de publication : " + error.message,
+                "Erreur de publication : " +
+                (error.message || "erreur inconnue"),
                 true
             );
 
         } finally {
             isPublishing = false;
-            publishButton.disabled = false;
-            publishButton.textContent = "Publier le produit";
+
+            if (publishButton) {
+                publishButton.disabled = false;
+                publishButton.textContent = "Publier le produit";
+            }
         }
     });
 
     // ==========================================
-    // DÉMARRAGE DE L'ADMINISTRATION
+    // DÉMARRAGE
     // ==========================================
 
     initializeAdmin();

@@ -14,11 +14,10 @@
 
     <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
     <script src="card-recognition.js" defer></script>
+    <script src="card-scanner-new.js" defer></script>
 
-    <script async src="https://docs.opencv.org/4.x/opencv.js"></script>
-    <script src="card-scanner.js" defer></script>
 
-    <script src="admin.js" defer></script>
+<script src="admin.js" defer></script>
 </head>
 
 <body class="admin-page">
@@ -110,6 +109,42 @@
                     <div class="scanner-upload">
 
                         <div class="scanner-upload-icon">✧</div>
+
+                        <!-- NOUVEAU VESUBIA DIGITAL SCAN -->
+<div id="vesubia-auto-scanner">
+
+    <button type="button" id="auto-scan-open">
+        📷 Ouvrir le scanner automatique
+    </button>
+
+    <div id="auto-scan-panel" hidden>
+
+        <div class="auto-scan-camera">
+            <video id="auto-scan-video" autoplay playsinline muted></video>
+            <canvas id="auto-scan-overlay"></canvas>
+
+            <div id="auto-scan-status">
+                Placez votre carte dans le cadre
+            </div>
+        </div>
+
+        <div class="auto-scan-actions">
+            <button type="button" id="auto-scan-close">
+                Fermer
+            </button>
+        </div>
+
+    </div>
+
+    <div id="auto-scan-result" hidden>
+        <h3>Carte numérisée</h3>
+        <img id="auto-scan-preview" alt="Carte numérisée">
+        <button type="button" id="auto-scan-retry">
+            Recommencer
+        </button>
+    </div>
+
+</div>
 
 
                         <!-- SCANNER DE CARTES EXISTANT -->
