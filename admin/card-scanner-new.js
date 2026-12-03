@@ -43,9 +43,7 @@
     }
 
     function clearOverlay() {
-        overlayContext.clearRect(
-            0, 0, overlay.width, overlay.height
-        );
+        overlayContext.clearRect(0, 0, overlay.width, overlay.height);
     }
 
     function resetDetection() {
@@ -101,7 +99,6 @@
 
         cvPromise = new Promise((resolve, reject) => {
             const script = document.createElement("script");
-
             let settled = false;
 
             const timeout = setTimeout(() => {
@@ -300,10 +297,11 @@
                             ) {
                                 const points = [];
 
+                                // CORRECTION DE LA LECTURE DES COORDONNÉES
                                 for (let j = 0; j < 4; j++) {
                                     points.push({
-                                        x: approx.intAt(j, 0),
-                                        y: approx.intAt(j, 1)
+                                        x: approx.data32S[j * 2],
+                                        y: approx.data32S[j * 2 + 1]
                                     });
                                 }
 
@@ -866,11 +864,12 @@
 
             worker.onerror = error => {
                 busy = false;
+                stopDetectionOnly();
 
                 console.error("Worker Vesubia :", error);
 
                 setStatus(
-                    "Erreur du moteur de détection. Rechargez la page."
+                    "Le moteur de détection a rencontré une erreur. Vérifiez la connexion puis rechargez la page."
                 );
             };
 
