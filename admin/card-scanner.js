@@ -10,7 +10,7 @@
 
     const CARD_WIDTH_MM = 63;
     const CARD_HEIGHT_MM = 88;
-    const CROP_MARGIN_MM = 2;
+    const CROP_MARGIN_MM = 5;
 
     function waitForOpenCV() {
         return new Promise((resolve, reject) => {
