@@ -1,11 +1,8 @@
-
 (() => {
     "use strict";
 
-    // VESUBIA CARD STORE — PHOTO PUIS RECADRAGE MANUEL
-    // 1. Centrer la carte dans le guide et prendre la photo.
-    // 2. Déplacer les quatre coins sur la photo figée.
-    // 3. Redresser et envoyer le résultat au formulaire produit.
+    // VESUBIA DIGITAL SCAN — détection automatique + coins ajustables
+    // Le fond est rendu transparent par un masque de carte arrondi.
 
     const openButton = document.getElementById("auto-scan-open");
     const closeButton = document.getElementById("auto-scan-close");
@@ -40,10 +37,9 @@
     let validateButton = null;
     let retakeButton = null;
     let mode = "closed";
+    let detectionFinished = false;
 
-    function setStatus(message) {
-        status.textContent = message;
-    }
+    function setStatus(message) { status.textContent = message; }
 
     function addButton(id, label, handler) {
         const button = document.createElement("button");
@@ -59,49 +55,38 @@
 
     function ensureButtons() {
         const actions = panel.querySelector(".auto-scan-actions") || panel;
-
         if (!takeButton) {
             takeButton = addButton("auto-scan-take", "Prendre la photo", takePhoto);
             actions.appendChild(takeButton);
         }
         if (!validateButton) {
-            validateButton = addButton(
-                "auto-scan-validate",
-                "Valider le cadrage",
-                validatePhoto
-            );
+            validateButton = addButton("auto-scan-validate", "Redresser et détourer", validatePhoto);
             actions.appendChild(validateButton);
         }
         if (!retakeButton) {
-            retakeButton = addButton(
-                "auto-scan-retake",
-                "Reprendre la photo",
-                retakePhoto
-            );
+            retakeButton = addButton("auto-scan-retake", "Reprendre la photo", retakePhoto);
             actions.appendChild(retakeButton);
         }
         updateButtons();
     }
 
     function updateButtons() {
-        if (takeButton) takeButton.hidden = mode !== "camera";
+        if (takeButton) {
+            takeButton.hidden = mode !== "camera";
+            takeButton.disabled = !workerReady || busy;
+            takeButton.style.opacity = takeButton.disabled ? "0.5" : "1";
+        }
         if (validateButton) {
             validateButton.hidden = mode !== "editor";
-            validateButton.disabled = busy || !workerReady;
+            validateButton.disabled = busy || !workerReady || !detectionFinished;
             validateButton.style.opacity = validateButton.disabled ? "0.5" : "1";
         }
         if (retakeButton) retakeButton.hidden = mode !== "editor";
     }
 
     function stopWorker() {
-        if (worker) {
-            worker.terminate();
-            worker = null;
-        }
-        if (workerUrl) {
-            URL.revokeObjectURL(workerUrl);
-            workerUrl = null;
-        }
+        if (worker) { worker.terminate(); worker = null; }
+        if (workerUrl) { URL.revokeObjectURL(workerUrl); workerUrl = null; }
         workerReady = false;
         busy = false;
     }
@@ -115,14 +100,11 @@
         video.srcObject = null;
     }
 
+    function clearOverlay() { ctx.clearRect(0, 0, overlay.width, overlay.height); }
+
     function removeEditor() {
-        if (editor) {
-            editor.remove();
-            editor = null;
-        }
-        if (overlay.parentElement !== cameraBox) {
-            cameraBox.appendChild(overlay);
-        }
+        if (editor) { editor.remove(); editor = null; }
+        if (overlay.parentElement !== cameraBox) cameraBox.appendChild(overlay);
         photoCanvas = null;
         overlay.style.display = "none";
         overlay.style.pointerEvents = "none";
@@ -130,39 +112,22 @@
     }
 
     function closeScanner() {
-        stopCamera();
-        stopWorker();
-        removeEditor();
+        stopCamera(); stopWorker(); removeEditor();
         panel.hidden = true;
         mode = "closed";
         clearOverlay();
         updateButtons();
     }
 
-    function clearOverlay() {
-        ctx.clearRect(0, 0, overlay.width, overlay.height);
-    }
-
-    // Guide de centrage visible AVANT la prise de photo.
     function drawGuide() {
-        const w = overlay.width;
-        const h = overlay.height;
+        const w = overlay.width, h = overlay.height;
         clearOverlay();
-
-        const cardRatio = 0.72;
+        const ratio = 0.72;
         let guideH = h * 0.78;
-        let guideW = guideH * cardRatio;
-
-        if (guideW > w * 0.82) {
-            guideW = w * 0.82;
-            guideH = guideW / cardRatio;
-        }
-
-        const x = (w - guideW) / 2;
-        const y = (h - guideH) / 2;
-        const line = Math.max(4, w / 350);
-        const corner = Math.min(guideW, guideH) * 0.09;
-
+        let guideW = guideH * ratio;
+        if (guideW > w * 0.82) { guideW = w * 0.82; guideH = guideW / ratio; }
+        const x = (w - guideW) / 2, y = (h - guideH) / 2;
+        const line = Math.max(4, w / 350), corner = Math.min(guideW, guideH) * 0.09;
         ctx.save();
         ctx.fillStyle = "rgba(0,0,0,0.28)";
         ctx.fillRect(0, 0, w, h);
@@ -170,661 +135,560 @@
         ctx.strokeStyle = "#35e58b";
         ctx.lineWidth = line;
         ctx.strokeRect(x, y, guideW, guideH);
-
         ctx.lineWidth = line * 2;
-        const marks = [
-            [x, y, 1, 1],
-            [x + guideW, y, -1, 1],
-            [x + guideW, y + guideH, -1, -1],
-            [x, y + guideH, 1, -1]
-        ];
-
-        marks.forEach(([px, py, dx, dy]) => {
+        [[x,y,1,1],[x+guideW,y,-1,1],[x+guideW,y+guideH,-1,-1],[x,y+guideH,1,-1]].forEach(([px,py,dx,dy]) => {
             ctx.beginPath();
-            ctx.moveTo(px + dx * corner, py);
-            ctx.lineTo(px, py);
-            ctx.lineTo(px, py + dy * corner);
+            ctx.moveTo(px+dx*corner,py);
+            ctx.lineTo(px,py);
+            ctx.lineTo(px,py+dy*corner);
             ctx.stroke();
         });
-
         ctx.restore();
     }
 
-    function setInitialCorners() {
-        const w = overlay.width;
-        const h = overlay.height;
-        const cardRatio = 0.72;
-        let boxH = h * 0.78;
-        let boxW = boxH * cardRatio;
-
-        if (boxW > w * 0.82) {
-            boxW = w * 0.82;
-            boxH = boxW / cardRatio;
-        }
-
-        const left = (w - boxW) / 2;
-        const top = (h - boxH) / 2;
-
+    function fallbackCorners() {
+        const w = overlay.width, h = overlay.height, ratio = 0.72;
+        let boxH = h * 0.78, boxW = boxH * ratio;
+        if (boxW > w * 0.82) { boxW = w * 0.82; boxH = boxW / ratio; }
+        const left = (w - boxW) / 2, top = (h - boxH) / 2;
         corners = [
-            { x: left, y: top },
-            { x: left + boxW, y: top },
-            { x: left + boxW, y: top + boxH },
-            { x: left, y: top + boxH }
+            {x:left,y:top},{x:left+boxW,y:top},
+            {x:left+boxW,y:top+boxH},{x:left,y:top+boxH}
         ];
-
         drawCorners();
     }
 
     function drawCorners() {
         clearOverlay();
         if (corners.length !== 4) return;
-
         ctx.save();
         ctx.beginPath();
-        ctx.moveTo(corners[0].x, corners[0].y);
-
-        for (let i = 1; i < 4; i++) {
-            ctx.lineTo(corners[i].x, corners[i].y);
-        }
-
+        ctx.moveTo(corners[0].x,corners[0].y);
+        for (let i=1;i<4;i++) ctx.lineTo(corners[i].x,corners[i].y);
         ctx.closePath();
-        ctx.fillStyle = "rgba(53,229,139,0.10)";
+        ctx.fillStyle="rgba(53,229,139,0.10)";
         ctx.fill();
-        ctx.strokeStyle = "#35e58b";
-        ctx.lineWidth = Math.max(3, overlay.width / 400);
+        ctx.strokeStyle="#35e58b";
+        ctx.lineWidth=Math.max(3,overlay.width/400);
         ctx.stroke();
-
-        corners.forEach((point, index) => {
-            const radius = Math.max(17, overlay.width / 48);
-
+        corners.forEach((p,i) => {
+            const r=Math.max(17,overlay.width/48);
             ctx.beginPath();
-            ctx.arc(point.x, point.y, radius, 0, Math.PI * 2);
-            ctx.fillStyle = "#ffffff";
+            ctx.arc(p.x,p.y,r,0,Math.PI*2);
+            ctx.fillStyle="#fff";
             ctx.fill();
-            ctx.lineWidth = Math.max(3, overlay.width / 500);
-            ctx.strokeStyle = "#159b60";
+            ctx.lineWidth=Math.max(3,overlay.width/500);
+            ctx.strokeStyle="#159b60";
             ctx.stroke();
-
-            ctx.fillStyle = "#111111";
-            ctx.font = `bold ${Math.max(17, overlay.width / 35)}px Arial`;
-            ctx.textAlign = "center";
-            ctx.textBaseline = "middle";
-            ctx.fillText(String(index + 1), point.x, point.y);
+            ctx.fillStyle="#111";
+            ctx.font=`bold ${Math.max(17,overlay.width/35)}px Arial`;
+            ctx.textAlign="center";
+            ctx.textBaseline="middle";
+            ctx.fillText(String(i+1),p.x,p.y);
         });
-
         ctx.restore();
     }
 
     function canvasPoint(event) {
-        const rect = overlay.getBoundingClientRect();
-
+        const r=overlay.getBoundingClientRect();
         return {
-            x: (event.clientX - rect.left) * overlay.width / rect.width,
-            y: (event.clientY - rect.top) * overlay.height / rect.height
+            x:(event.clientX-r.left)*overlay.width/r.width,
+            y:(event.clientY-r.top)*overlay.height/r.height
         };
     }
 
     function nearestCorner(point) {
-        let best = -1;
-        let distanceBest = Infinity;
-        const radius = Math.max(45, overlay.width * 0.075);
-
-        corners.forEach((corner, index) => {
-            const distance = Math.hypot(
-                point.x - corner.x,
-                point.y - corner.y
-            );
-
-            if (distance < distanceBest) {
-                distanceBest = distance;
-                best = index;
-            }
+        let best=-1, bestDistance=Infinity;
+        corners.forEach((p,i)=>{
+            const d=Math.hypot(point.x-p.x,point.y-p.y);
+            if(d<bestDistance){bestDistance=d;best=i;}
         });
-
-        return distanceBest <= radius ? best : -1;
+        return bestDistance<=Math.max(45,overlay.width*0.075)?best:-1;
     }
 
-    overlay.style.touchAction = "none";
-    overlay.style.cursor = "crosshair";
+    overlay.style.touchAction="none";
+    overlay.style.cursor="crosshair";
 
-    overlay.addEventListener("pointerdown", event => {
-        if (mode !== "editor" || busy) return;
-
-        const point = canvasPoint(event);
-        dragging = nearestCorner(point);
-
-        if (dragging !== -1) {
+    overlay.addEventListener("pointerdown",event=>{
+        if(mode!=="editor"||busy)return;
+        dragging=nearestCorner(canvasPoint(event));
+        if(dragging!==-1){
             event.preventDefault();
             overlay.setPointerCapture(event.pointerId);
-            setStatus("Déplace les points blancs sur les quatre coins de la carte.");
-        } else {
-            setStatus("Attrape un des quatre points blancs pour ajuster le cadrage.");
+            setStatus("Ajuste les points si nécessaire, puis lance le détourage.");
         }
     });
 
-    overlay.addEventListener("pointermove", event => {
-        if (mode !== "editor" || dragging === -1 || busy) return;
-
+    overlay.addEventListener("pointermove",event=>{
+        if(mode!=="editor"||dragging===-1||busy)return;
         event.preventDefault();
-        const point = canvasPoint(event);
-
-        corners[dragging] = {
-            x: Math.max(0, Math.min(overlay.width, point.x)),
-            y: Math.max(0, Math.min(overlay.height, point.y))
+        const p=canvasPoint(event);
+        corners[dragging]={
+            x:Math.max(0,Math.min(overlay.width,p.x)),
+            y:Math.max(0,Math.min(overlay.height,p.y))
         };
-
         drawCorners();
     });
 
-    function stopDragging() {
-        if (dragging !== -1) {
-            dragging = -1;
-            setStatus("Vérifie les quatre coins, puis valide le cadrage.");
+    function stopDragging(){
+        if(dragging!==-1){
+            dragging=-1;
+            setStatus("Cadrage ajusté. Vérifie les quatre coins.");
         }
     }
 
-    overlay.addEventListener("pointerup", stopDragging);
-    overlay.addEventListener("pointercancel", stopDragging);
-    overlay.addEventListener("lostpointercapture", stopDragging);
+    overlay.addEventListener("pointerup",stopDragging);
+    overlay.addEventListener("pointercancel",stopDragging);
+    overlay.addEventListener("lostpointercapture",stopDragging);
 
-    // MOTEUR DE REDRESSEMENT
+    // OpenCV : recherche du plus grand quadrilatère compatible avec une carte.
     function createWorker() {
         const workerCode = `
-            let cvReady = false;
-
-            self.Module = {
-                locateFile: file => "https://docs.opencv.org/4.x/" + file,
-                onRuntimeInitialized: () => {
-                    cvReady = true;
-                    self.postMessage({ type: "ready" });
+            let cvReady=false;
+            self.Module={
+                locateFile:file=>"https://docs.opencv.org/4.x/"+file,
+                onRuntimeInitialized:()=>{
+                    cvReady=true;
+                    self.postMessage({type:"ready"});
                 }
             };
 
-            try {
+            try{
                 importScripts("https://docs.opencv.org/4.x/opencv.js");
-            } catch (error) {
+            }
+            catch(e){
                 self.postMessage({
-                    type: "error",
-                    message: "Chargement OpenCV impossible : " + error.message
+                    type:"error",
+                    message:"Chargement OpenCV impossible : "+e.message
                 });
             }
 
-            self.onmessage = event => {
-                const data = event.data;
+            function orderPoints(points){
+                const sums=points.map(p=>p.x+p.y);
+                const diffs=points.map(p=>p.x-p.y);
+                const tl=points[sums.indexOf(Math.min(...sums))];
+                const br=points[sums.indexOf(Math.max(...sums))];
+                const tr=points[diffs.indexOf(Math.max(...diffs))];
+                const bl=points[diffs.indexOf(Math.min(...diffs))];
+                return [tl,tr,br,bl];
+            }
 
-                if (data.type !== "warp") return;
+            function detect(data){
+                let src,small,gray,blur,edges,dilated,contours,hierarchy,kernel;
+                try{
+                    const rgba=new Uint8ClampedArray(data.pixels);
+                    src=cv.matFromImageData(new ImageData(rgba,data.width,data.height));
+                    const scale=Math.min(1,1000/Math.max(data.width,data.height));
+                    small=new cv.Mat();
+                    cv.resize(src,small,new cv.Size(Math.round(data.width*scale),Math.round(data.height*scale)),0,0,cv.INTER_AREA);
+                    gray=new cv.Mat();
+                    blur=new cv.Mat();
+                    edges=new cv.Mat();
+                    dilated=new cv.Mat();
+                    contours=new cv.MatVector();
+                    hierarchy=new cv.Mat();
+                    cv.cvtColor(small,gray,cv.COLOR_RGBA2GRAY);
+                    cv.GaussianBlur(gray,blur,new cv.Size(5,5),0);
+                    cv.Canny(blur,edges,30,100);
+                    kernel=cv.Mat.ones(3,3,cv.CV_8U);
+                    cv.dilate(edges,dilated,kernel);
+                    cv.findContours(dilated,contours,hierarchy,cv.RETR_LIST,cv.CHAIN_APPROX_SIMPLE);
+                    let best=null,bestScore=-1;
+                    const imageArea=small.cols*small.rows;
 
-                if (!cvReady) {
+                    for(let i=0;i<contours.size();i++){
+                        const contour=contours.get(i),area=cv.contourArea(contour);
+                        if(area<imageArea*0.055){
+                            contour.delete();
+                            continue;
+                        }
+                        const perimeter=cv.arcLength(contour,true),approx=new cv.Mat();
+                        cv.approxPolyDP(contour,approx,0.02*perimeter,true);
+
+                        if(approx.rows===4&&cv.isContourConvex(approx)){
+                            const raw=[];
+                            const coords=approx.data32S;
+                            for(let j=0;j<4;j++)raw.push({x:coords[j*2],y:coords[j*2+1]});
+                            const p=orderPoints(raw);
+                            const width=(Math.hypot(p[1].x-p[0].x,p[1].y-p[0].y)+Math.hypot(p[2].x-p[3].x,p[2].y-p[3].y))/2;
+                            const height=(Math.hypot(p[3].x-p[0].x,p[3].y-p[0].y)+Math.hypot(p[2].x-p[1].x,p[2].y-p[1].y))/2;
+                            const ratio=width/height;
+
+                            if(ratio>0.52&&ratio<0.88){
+                                const score=area*(1-Math.abs(ratio-0.72)*0.9);
+                                if(score>bestScore){
+                                    bestScore=score;
+                                    best=p.map(q=>({x:q.x/scale,y:q.y/scale}));
+                                }
+                            }
+                        }
+                        approx.delete();
+                        contour.delete();
+                    }
+                    self.postMessage({type:"detected",corners:best});
+                }
+                catch(e){
+                    self.postMessage({type:"detect-error",message:e.message||"Détection impossible"});
+                }
+                finally{
+                    [src,small,gray,blur,edges,dilated,contours,hierarchy,kernel].forEach(m=>{if(m)m.delete();});
+                }
+            }
+
+            function warp(data){
+                let source,srcPts,dstPts,matrix,output;
+                try{
+                    source=cv.matFromImageData(new ImageData(new Uint8ClampedArray(data.pixels),data.width,data.height));
+                    srcPts=cv.matFromArray(4,1,cv.CV_32FC2,data.corners.flatMap(p=>[p.x,p.y]));
+                    const pad=data.pad,w=data.cardWidth,h=data.cardHeight;
+                    dstPts=cv.matFromArray(4,1,cv.CV_32FC2,[pad,pad,pad+w-1,pad,pad+w-1,pad+h-1,pad,pad+h-1]);
+                    matrix=cv.getPerspectiveTransform(srcPts,dstPts);
+                    output=new cv.Mat();
+                    cv.warpPerspective(source,output,matrix,new cv.Size(data.outputWidth,data.outputHeight),cv.INTER_CUBIC,cv.BORDER_CONSTANT,new cv.Scalar(0,0,0,0));
+                    const pixels=new Uint8ClampedArray(output.data);
                     self.postMessage({
-                        type: "error",
-                        message: "Le moteur de redressement n'est pas encore prêt."
-                    });
+                        type:"warped",
+                        pixels:pixels.buffer,
+                        width:output.cols,
+                        height:output.rows,
+                        pad,
+                        cardWidth:w,
+                        cardHeight:h
+                    },[pixels.buffer]);
+                }
+                catch(e){
+                    self.postMessage({type:"error",message:e.message||"Erreur pendant le redressement."});
+                }
+                finally{
+                    [source,srcPts,dstPts,matrix,output].forEach(m=>{if(m)m.delete();});
+                }
+            }
+
+            self.onmessage=e=>{
+                if(!cvReady){
+                    self.postMessage({type:"error",message:"Le moteur OpenCV n'est pas prêt."});
                     return;
                 }
-
-                let source;
-                let sourcePoints;
-                let destinationPoints;
-                let transform;
-                let output;
-
-                try {
-                    const rgba = new Uint8Array(data.pixels);
-
-                    source = cv.matFromArray(
-                        data.height,
-                        data.width,
-                        cv.CV_8UC4,
-                        rgba
-                    );
-
-                    sourcePoints = cv.matFromArray(
-                        4,
-                        1,
-                        cv.CV_32FC2,
-                        data.corners.flatMap(point => [point.x, point.y])
-                    );
-
-                    destinationPoints = cv.matFromArray(
-                        4,
-                        1,
-                        cv.CV_32FC2,
-                        [
-                            0, 0,
-                            data.outputWidth - 1, 0,
-                            data.outputWidth - 1, data.outputHeight - 1,
-                            0, data.outputHeight - 1
-                        ]
-                    );
-
-                    transform = cv.getPerspectiveTransform(
-                        sourcePoints,
-                        destinationPoints
-                    );
-
-                    output = new cv.Mat();
-
-                    cv.warpPerspective(
-                        source,
-                        output,
-                        transform,
-                        new cv.Size(data.outputWidth, data.outputHeight),
-                        cv.INTER_CUBIC,
-                        cv.BORDER_REPLICATE
-                    );
-
-                    const pixels = new Uint8ClampedArray(output.data);
-
-                    self.postMessage({
-                        type: "warped",
-                        pixels: pixels.buffer,
-                        width: output.cols,
-                        height: output.rows
-                    }, [pixels.buffer]);
-
-                } catch (error) {
-                    self.postMessage({
-                        type: "error",
-                        message: error.message || "Erreur pendant le redressement."
-                    });
-
-                } finally {
-                    [
-                        source,
-                        sourcePoints,
-                        destinationPoints,
-                        transform,
-                        output
-                    ].forEach(mat => {
-                        if (mat) mat.delete();
-                    });
-                }
+                if(e.data.type==="detect")detect(e.data);
+                if(e.data.type==="warp")warp(e.data);
             };
         `;
 
-        const blob = new Blob(
-            [workerCode],
-            { type: "application/javascript" }
-        );
+        const blob=new Blob([workerCode],{type:"application/javascript"});
+        workerUrl=URL.createObjectURL(blob);
+        worker=new Worker(workerUrl);
 
-        workerUrl = URL.createObjectURL(blob);
-        worker = new Worker(workerUrl);
+        worker.onmessage=event=>{
+            const data=event.data;
 
-        worker.onmessage = event => {
-            const data = event.data;
-
-            if (data.type === "ready") {
-                workerReady = true;
+            if(data.type==="ready"){
+                workerReady=true;
                 updateButtons();
-
-                setStatus(
-                    mode === "editor"
-                        ? "Moteur prêt. Ajuste les quatre coins de la carte."
-                        : "Caméra prête. Centre la carte dans le cadre vert."
-                );
-
+                setStatus("Scanner prêt. Place la carte dans le cadre.");
                 return;
             }
 
-            if (data.type === "error") {
-                busy = false;
+            if(data.type==="error"){
+                busy=false;
                 updateButtons();
                 setStatus(data.message);
-                console.error("Vesubia Scan :", data.message);
+                console.error("Vesubia Scan :",data.message);
                 return;
             }
 
-            if (data.type === "warped") {
-                finishCapture(data);
+            if(data.type==="detected"){
+                busy=false;
+                detectionFinished=true;
+
+                if(data.corners&&data.corners.length===4){
+                    corners=data.corners;
+                    drawCorners();
+                    setStatus("Carte détectée automatiquement ! Vérifie les coins, puis redresse.");
+                }else{
+                    fallbackCorners();
+                    setStatus("Contour non détecté avec certitude. Place les quatre points sur les bords de la carte.");
+                }
+                updateButtons();
+                return;
             }
+
+            if(data.type==="detect-error"){
+                busy=false;
+                detectionFinished=true;
+                fallbackCorners();
+                setStatus("Détection automatique impossible. Ajuste les quatre points manuellement.");
+                updateButtons();
+                console.warn(data.message);
+                return;
+            }
+
+            if(data.type==="warped")finishCapture(data);
         };
 
-        worker.onerror = error => {
-            busy = false;
+        worker.onerror=error=>{
+            busy=false;
             updateButtons();
-            setStatus("Erreur du moteur de redressement. Vérifie ta connexion.");
-            console.error("Worker Vesubia :", error);
+            setStatus("Erreur du moteur de scan. Vérifie ta connexion.");
+            console.error(error);
         };
     }
 
-    // OUVERTURE DE LA CAMÉRA
-    async function startCamera() {
+    async function startCamera(){
         closeScanner();
-
-        panel.hidden = false;
-        result.hidden = true;
-        mode = "camera";
-
+        panel.hidden=false;
+        result.hidden=true;
+        mode="camera";
         ensureButtons();
         removeEditor();
-
-        video.style.display = "block";
-        overlay.style.display = "block";
-
+        video.style.display="block";
+        overlay.style.display="block";
         setStatus("Ouverture de la caméra...");
         updateButtons();
 
-        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
             setStatus("La caméra nécessite HTTPS ou localhost.");
             return;
         }
 
-        try {
-            stream = await navigator.mediaDevices.getUserMedia({
-                audio: false,
-                video: {
-                    facingMode: { ideal: "environment" },
-                    width: { ideal: 1920 },
-                    height: { ideal: 1080 }
+        try{
+            stream=await navigator.mediaDevices.getUserMedia({
+                audio:false,
+                video:{
+                    facingMode:{ideal:"environment"},
+                    width:{ideal:1920},
+                    height:{ideal:1080}
                 }
             });
 
-            video.srcObject = stream;
+            video.srcObject=stream;
             await video.play();
 
-            if (!video.videoWidth || !video.videoHeight) {
+            if(!video.videoWidth||!video.videoHeight){
                 throw new Error("La caméra n'a pas fourni d'image.");
             }
 
-            overlay.width = video.videoWidth;
-            overlay.height = video.videoHeight;
-
+            overlay.width=video.videoWidth;
+            overlay.height=video.videoHeight;
             drawGuide();
             createWorker();
-
-            setStatus("Centre la carte dans le cadre vert, puis prends la photo.");
+            setStatus("Initialisation du scanner...");
             updateButtons();
 
-        } catch (error) {
-            console.error("Caméra Vesubia :", error);
+        }catch(error){
+            console.error("Caméra Vesubia :",error);
             stopCamera();
             stopWorker();
 
-            if (error.name === "NotAllowedError") {
-                setStatus("Autorise l'accès à la caméra dans ton navigateur.");
-            } else if (error.name === "NotFoundError") {
-                setStatus("Aucune caméra compatible n'a été trouvée.");
-            } else if (error.name === "NotReadableError") {
-                setStatus("La caméra est déjà utilisée par une autre application.");
-            } else {
-                setStatus(error.message || "Impossible d'ouvrir la caméra.");
-            }
+            if(error.name==="NotAllowedError")setStatus("Autorise l'accès à la caméra dans ton navigateur.");
+            else if(error.name==="NotFoundError")setStatus("Aucune caméra compatible n'a été trouvée.");
+            else if(error.name==="NotReadableError")setStatus("La caméra est déjà utilisée par une autre application.");
+            else setStatus(error.message||"Impossible d'ouvrir la caméra.");
         }
     }
 
-    // PRISE DE PHOTO
-    function takePhoto() {
-        if (!stream || mode !== "camera") return;
+    function takePhoto(){
+        if(!stream||mode!=="camera"||!workerReady)return;
 
-        try {
-            photoCanvas = document.createElement("canvas");
-            photoCanvas.width = video.videoWidth;
-            photoCanvas.height = video.videoHeight;
+        try{
+            photoCanvas=document.createElement("canvas");
+            photoCanvas.width=video.videoWidth;
+            photoCanvas.height=video.videoHeight;
 
-            const photoContext = photoCanvas.getContext("2d", {
-                willReadFrequently: true
-            });
+            const pctx=photoCanvas.getContext("2d",{willReadFrequently:true});
+            pctx.drawImage(video,0,0,photoCanvas.width,photoCanvas.height);
 
-            photoContext.drawImage(
-                video,
-                0,
-                0,
-                photoCanvas.width,
-                photoCanvas.height
-            );
+            editor=document.createElement("div");
+            editor.id="auto-scan-editor";
+            editor.style.cssText="position:relative;width:min(100%,650px);margin:12px auto;line-height:0;overflow:hidden;background:#050505;"+`aspect-ratio:${photoCanvas.width}/${photoCanvas.height};`;
 
-            // L'éditeur reprend exactement les dimensions de la photo.
-            editor = document.createElement("div");
-            editor.id = "auto-scan-editor";
-
-            editor.style.cssText =
-                "position:relative;width:min(100%,650px);margin:12px auto;" +
-                "line-height:0;overflow:hidden;background:#050505;" +
-                `aspect-ratio:${photoCanvas.width}/${photoCanvas.height};`;
-
-            photoCanvas.style.cssText =
-                "display:block;width:100%;height:100%;object-fit:fill;";
-
-            overlay.style.cssText =
-    "position:absolute;inset:0;width:100%;height:100%;" +
-    "display:block;touch-action:none;cursor:crosshair;" +
-    "pointer-events:auto;z-index:10;";
-
-overlay.style.pointerEvents = "auto";
+            photoCanvas.style.cssText="display:block;width:100%;height:100%;object-fit:fill;";
+            overlay.style.cssText="position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:crosshair;pointer-events:auto;z-index:10;";
 
             cameraBox.appendChild(editor);
             editor.appendChild(photoCanvas);
             editor.appendChild(overlay);
 
-            video.style.display = "none";
+            video.style.display="none";
             stopCamera();
-
-            mode = "editor";
-            setInitialCorners();
+            mode="editor";
+            corners=[];
+            detectionFinished=false;
+            busy=true;
             updateButtons();
+            setStatus("Analyse du contour extérieur et des coins arrondis...");
 
-            setStatus(
-                workerReady
-                    ? "Photo prise. Déplace les quatre points blancs sur les coins de la carte."
-                    : "Photo prise. Chargement du moteur de redressement..."
-            );
+            const frame=pctx.getImageData(0,0,photoCanvas.width,photoCanvas.height);
+            worker.postMessage({
+                type:"detect",
+                pixels:frame.data.buffer,
+                width:frame.width,
+                height:frame.height
+            },[frame.data.buffer]);
 
-        } catch (error) {
-            console.error("Photo Vesubia :", error);
-            setStatus(error.message || "Impossible de prendre la photo.");
+        }catch(error){
+            busy=false;
+            updateButtons();
+            setStatus(error.message||"Impossible d'analyser la photo.");
+            console.error(error);
         }
     }
 
-    // REPRENDRE LA PHOTO
-    function retakePhoto() {
-        if (busy) return;
-
+    function retakePhoto(){
+        if(busy)return;
         removeEditor();
-        corners = [];
-        mode = "camera";
-
-        video.style.display = "block";
-        overlay.style.display = "block";
-
-        if (stream) {
-            setStatus("Reprends la photo.");
-            updateButtons();
-        } else {
-            startCamera();
-        }
+        corners=[];
+        detectionFinished=false;
+        mode="camera";
+        video.style.display="block";
+        overlay.style.display="block";
+        startCamera();
     }
 
-    function validCorners(points) {
-        if (points.length !== 4) return false;
-
-        const [a, b, c, d] = points;
-
-        const cross = (p1, p2, p3) =>
-            (p2.x - p1.x) * (p3.y - p2.y) -
-            (p2.y - p1.y) * (p3.x - p2.x);
-
-        const crosses = [
-            cross(a, b, c),
-            cross(b, c, d),
-            cross(c, d, a),
-            cross(d, a, b)
-        ];
-
-        const allPositive = crosses.every(value => value > 0);
-        const allNegative = crosses.every(value => value < 0);
-
-        return allPositive || allNegative;
+    function validCorners(points){
+        if(points.length!==4)return false;
+        const [a,b,c,d]=points;
+        const cross=(p1,p2,p3)=>(p2.x-p1.x)*(p3.y-p2.y)-(p2.y-p1.y)*(p3.x-p2.x);
+        const values=[cross(a,b,c),cross(b,c,d),cross(c,d,a),cross(d,a,b)];
+        return values.every(v=>v>0)||values.every(v=>v<0);
     }
 
-    // VALIDATION ET REDRESSEMENT
-    function validatePhoto() {
-        if (mode !== "editor" || !photoCanvas || busy) return;
+    function validatePhoto(){
+        if(mode!=="editor"||!photoCanvas||busy||!workerReady)return;
 
-        if (!worker || !workerReady) {
-            setStatus("Patiente : le moteur de redressement se charge encore.");
-            return;
-        }
-
-        if (!validCorners(corners)) {
+        if(!validCorners(corners)){
             setStatus("Les coins se croisent. Replace les quatre points dans l'ordre.");
             return;
         }
 
-        busy = true;
+        busy=true;
         updateButtons();
+        setStatus("Redressement et détourage de la carte...");
 
-        setStatus("Redressement de la carte en cours...");
+        try{
+            const frame=photoCanvas.getContext("2d",{willReadFrequently:true}).getImageData(0,0,photoCanvas.width,photoCanvas.height);
+            const p=corners;
+            const distance=(a,b)=>Math.hypot(b.x-a.x,b.y-a.y);
+            const cardWidth=Math.round(Math.max(distance(p[0],p[1]),distance(p[3],p[2])));
+            const cardHeight=Math.round(Math.max(distance(p[0],p[3]),distance(p[1],p[2])));
 
-        try {
-            const photoContext = photoCanvas.getContext("2d", {
-                willReadFrequently: true
-            });
+            if(cardWidth<100||cardHeight<100)throw new Error("La sélection est trop petite.");
 
-            const frame = photoContext.getImageData(
-                0,
-                0,
-                photoCanvas.width,
-                photoCanvas.height
-            );
-
-            const ordered = corners.map(point => ({
-                x: point.x,
-                y: point.y
-            }));
-
-            const distance = (p1, p2) =>
-                Math.hypot(p2.x - p1.x, p2.y - p1.y);
-
-            const width = Math.round(Math.max(
-                distance(ordered[0], ordered[1]),
-                distance(ordered[3], ordered[2])
-            ));
-
-            const height = Math.round(Math.max(
-                distance(ordered[0], ordered[3]),
-                distance(ordered[1], ordered[2])
-            ));
-
-            if (width < 80 || height < 80) {
-                throw new Error("Le cadrage est trop petit. Agrandis la sélection.");
-            }
+            // Petite marge transparente pour ne jamais rogner le bord extérieur.
+            const pad=Math.max(8,Math.round(cardWidth*0.025));
 
             worker.postMessage({
-                type: "warp",
-                pixels: frame.data.buffer,
-                width: frame.width,
-                height: frame.height,
-                corners: ordered,
-                outputWidth: width,
-                outputHeight: height
-            }, [frame.data.buffer]);
+                type:"warp",
+                pixels:frame.data.buffer,
+                width:frame.width,
+                height:frame.height,
+                corners:p.map(q=>({x:q.x,y:q.y})),
+                cardWidth,
+                cardHeight,
+                pad,
+                outputWidth:cardWidth+pad*2,
+                outputHeight:cardHeight+pad*2
+            },[frame.data.buffer]);
 
-        } catch (error) {
-            busy = false;
+        }catch(error){
+            busy=false;
             updateButtons();
-
-            setStatus(error.message || "Impossible de préparer la photo.");
-            console.error("Validation Vesubia :", error);
+            setStatus(error.message||"Impossible de préparer la photo.");
+            console.error(error);
         }
     }
 
-    // FINALISATION DE LA PHOTO
-    async function finishCapture(data) {
-        try {
-            const output = document.createElement("canvas");
-            output.width = data.width;
-            output.height = data.height;
+    function roundedRectPath(context,x,y,w,h,r){
+        r=Math.min(r,w/2,h/2);
+        context.beginPath();
+        context.moveTo(x+r,y);
+        context.lineTo(x+w-r,y);
+        context.quadraticCurveTo(x+w,y,x+w,y+r);
+        context.lineTo(x+w,y+h-r);
+        context.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+        context.lineTo(x+r,y+h);
+        context.quadraticCurveTo(x,y+h,x,y+h-r);
+        context.lineTo(x,y+r);
+        context.quadraticCurveTo(x,y,x+r,y);
+        context.closePath();
+    }
 
-            const outputContext = output.getContext("2d");
-            const pixels = new Uint8ClampedArray(data.pixels);
+    async function finishCapture(data){
+        try{
+            const output=document.createElement("canvas");
+            output.width=data.width;
+            output.height=data.height;
 
-            outputContext.putImageData(
-                new ImageData(pixels, data.width, data.height),
-                0,
-                0
+            const octx=output.getContext("2d");
+            octx.putImageData(
+                new ImageData(new Uint8ClampedArray(data.pixels),data.width,data.height),
+                0,0
             );
 
-            const blob = await new Promise((resolve, reject) => {
-                output.toBlob(value => {
-                    if (value) {
-                        resolve(value);
-                    } else {
-                        reject(new Error("Impossible d'exporter la photo."));
-                    }
-                }, "image/jpeg", 0.96);
+            // Le masque ne touche que l'extérieur : le noir présent dans l'illustration reste intact.
+            octx.globalCompositeOperation="destination-in";
+            const radius=Math.round(data.cardWidth*0.035);
+            roundedRectPath(octx,data.pad,data.pad,data.cardWidth,data.cardHeight,radius);
+            octx.fillStyle="#fff";
+            octx.fill();
+            octx.globalCompositeOperation="source-over";
+
+            const blob=await new Promise((resolve,reject)=>
+                output.toBlob(b=>b?resolve(b):reject(new Error("Impossible d'exporter le PNG.")),"image/png")
+            );
+
+            if(blob.size>5*1024*1024){
+                throw new Error("Le PNG dépasse la limite de 5 Mo. Réduis légèrement la résolution.");
+            }
+
+            const file=new File([blob],"vesubia-scan.png",{
+                type:"image/png",
+                lastModified:Date.now()
             });
 
-            if (blob.size > 5 * 1024 * 1024) {
-                throw new Error("La photo corrigée dépasse la limite de 5 Mo.");
-            }
-
-            const file = new File(
-                [blob],
-                "vesubia-scan.jpg",
-                {
-                    type: "image/jpeg",
-                    lastModified: Date.now()
-                }
-            );
-
-            const transfer = new DataTransfer();
+            const transfer=new DataTransfer();
             transfer.items.add(file);
+            productInput.files=transfer.files;
 
-            productInput.files = transfer.files;
+            productInput.dispatchEvent(new Event("change",{bubbles:true}));
 
-            productInput.dispatchEvent(
-                new Event("change", { bubbles: true })
-            );
+            if(previewUrl)URL.revokeObjectURL(previewUrl);
+            previewUrl=URL.createObjectURL(blob);
+            preview.src=previewUrl;
+            preview.style.background="repeating-conic-gradient(#ddd 0% 25%,#fff 0% 50%) 50% / 16px 16px";
 
-            if (previewUrl) {
-                URL.revokeObjectURL(previewUrl);
-            }
-
-            previewUrl = URL.createObjectURL(blob);
-            preview.src = previewUrl;
-
-            result.hidden = false;
-            panel.hidden = true;
-
+            result.hidden=false;
+            panel.hidden=true;
             stopCamera();
             stopWorker();
             removeEditor();
+            mode="closed";
+            setStatus("Carte détourée avec succès. Le fond est transparent.");
 
-            mode = "closed";
-            setStatus("Carte numérisée avec succès.");
-
-        } catch (error) {
-            busy = false;
+        }catch(error){
+            busy=false;
             updateButtons();
-
-            setStatus(error.message || "Impossible de finaliser la photo.");
-            console.error("Finalisation Vesubia :", error);
+            setStatus(error.message||"Impossible de finaliser la photo.");
+            console.error("Finalisation Vesubia :",error);
         }
     }
 
-    // BOUTONS
-    openButton.addEventListener("click", startCamera);
-    closeButton?.addEventListener("click", closeScanner);
+    openButton.addEventListener("click",startCamera);
+    closeButton?.addEventListener("click",closeScanner);
 
-    retryButton?.addEventListener("click", () => {
-        if (previewUrl) {
+    retryButton?.addEventListener("click",()=>{
+        if(previewUrl){
             URL.revokeObjectURL(previewUrl);
-            previewUrl = null;
+            previewUrl=null;
         }
-
         preview.removeAttribute("src");
-        result.hidden = true;
-
+        result.hidden=true;
         startCamera();
     });
 
-    // NETTOYAGE
-    window.addEventListener("beforeunload", () => {
+    window.addEventListener("beforeunload",()=>{
         stopCamera();
         stopWorker();
-
-        if (previewUrl) {
-            URL.revokeObjectURL(previewUrl);
-        }
+        if(previewUrl)URL.revokeObjectURL(previewUrl);
     });
+
 })();
