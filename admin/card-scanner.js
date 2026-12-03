@@ -1,10 +1,16 @@
+
 /* ==========================================
-   VESUBIA DIGITAL SCAN — V5
+   VESUBIA DIGITAL SCAN — V5.1
    Détection multi-méthodes + perspective
+   Marge extérieure cible : 2 mm
 ========================================== */
 
 (() => {
     "use strict";
+
+    const CARD_WIDTH_MM = 63;
+    const CARD_HEIGHT_MM = 88;
+    const CROP_MARGIN_MM = 2;
 
     function waitForOpenCV() {
         return new Promise((resolve, reject) => {
@@ -65,16 +71,97 @@
         ];
     }
 
-    function expandCorners(points, factor = 1.012) {
-        const center = {
-            x: points.reduce((s, p) => s + p.x, 0) / 4,
-            y: points.reduce((s, p) => s + p.y, 0) / 4
-        };
+    // ==================================
+    // MARGE EXTÉRIEURE DE 2 MM
+    // ==================================
 
-        return points.map(p => ({
-            x: center.x + (p.x - center.x) * factor,
-            y: center.y + (p.y - center.y) * factor
-        }));
+    function expandCorners(points, marginMM = CROP_MARGIN_MM) {
+
+        const cardWidth = (
+            distance(points[0], points[1]) +
+            distance(points[3], points[2])
+        ) / 2;
+
+        const cardHeight = (
+            distance(points[0], points[3]) +
+            distance(points[1], points[2])
+        ) / 2;
+
+        if (!cardWidth || !cardHeight) {
+            throw new Error("Dimensions de carte invalides.");
+        }
+
+        const pixelsPerMM = (
+            cardWidth / CARD_WIDTH_MM +
+            cardHeight / CARD_HEIGHT_MM
+        ) / 2;
+
+        const marginPixels = marginMM * pixelsPerMM;
+        const shiftedLines = [];
+
+        for (let i = 0; i < 4; i++) {
+            const a = points[i];
+            const b = points[(i + 1) % 4];
+
+            const dx = b.x - a.x;
+            const dy = b.y - a.y;
+            const length = Math.hypot(dx, dy);
+
+            if (!length) {
+                throw new Error("Impossible de calculer la marge.");
+            }
+
+            const nx = dy / length;
+            const ny = -dx / length;
+
+            shiftedLines.push({
+                x1: a.x + nx * marginPixels,
+                y1: a.y + ny * marginPixels,
+                x2: b.x + nx * marginPixels,
+                y2: b.y + ny * marginPixels
+            });
+        }
+
+        function intersect(lineA, lineB) {
+            const x1 = lineA.x1;
+            const y1 = lineA.y1;
+            const x2 = lineA.x2;
+            const y2 = lineA.y2;
+            const x3 = lineB.x1;
+            const y3 = lineB.y1;
+            const x4 = lineB.x2;
+            const y4 = lineB.y2;
+
+            const denominator =
+                (x1 - x2) * (y3 - y4) -
+                (y1 - y2) * (x3 - x4);
+
+            if (Math.abs(denominator) < 0.0001) {
+                throw new Error("Géométrie de carte invalide.");
+            }
+
+            const determinantA = x1 * y2 - y1 * x2;
+            const determinantB = x3 * y4 - y3 * x4;
+
+            return {
+                x: (
+                    determinantA * (x3 - x4) -
+                    (x1 - x2) * determinantB
+                ) / denominator,
+
+                y: (
+                    determinantA * (y3 - y4) -
+                    (y1 - y2) * determinantB
+                ) / denominator
+            };
+        }
+
+        return points.map((point, i) => {
+            const previousLine = shiftedLines[(i + 3) % 4];
+            const currentLine = shiftedLines[i];
+
+            return intersect(previousLine, currentLine);
+        });
     }
 
     function getCardRatio(corners) {
@@ -92,6 +179,10 @@
 
         return height / width;
     }
+
+    // ==================================
+    // DÉTECTION DES QUADRILATÈRES
+    // ==================================
 
     function findBestQuadrilateral(cv, contours, imageArea) {
         let bestCorners = null;
@@ -187,8 +278,6 @@
 
                         const areaScore = area / imageArea;
 
-                        // Favorise les cartes assez grandes
-                        // et proches du ratio attendu.
                         const score =
                             ratioScore * 5 +
                             areaScore * 2;
@@ -210,6 +299,10 @@
 
         return bestCorners;
     }
+
+    // ==================================
+    // DÉTECTION PAR CONTOURS CANNY
+    // ==================================
 
     function detectFromEdges(cv, src, imageArea, low, high) {
         const gray = new cv.Mat();
@@ -277,6 +370,10 @@
         }
     }
 
+    // ==================================
+    // DÉTECTION PAR SEUILLAGE
+    // ==================================
+
     function detectFromThreshold(cv, src, imageArea, thresholdMode) {
         const gray = new cv.Mat();
         const thresholded = new cv.Mat();
@@ -332,7 +429,12 @@
         }
     }
 
+    // ==================================
+    // SCANNER PRINCIPAL
+    // ==================================
+
     async function scanPokemonCard(file) {
+
         if (!(file instanceof File)) {
             throw new Error("Fichier image invalide.");
         }
@@ -348,17 +450,20 @@
             willReadFrequently: true
         });
 
+        if (!ctx) {
+            throw new Error("Impossible de préparer la photographie.");
+        }
+
         ctx.drawImage(img, 0, 0);
 
         const src = cv.imread(canvas);
-        let bestCorners = null;
 
         try {
-            const imageArea = src.cols * src.rows;
 
-            // ==================================
+            const imageArea = src.cols * src.rows;
+            let bestCorners = null;
+
             // 1. MULTIPLE CANNY
-            // ==================================
 
             const edgeSettings = [
                 [20, 80],
@@ -379,9 +484,7 @@
                 if (bestCorners) break;
             }
 
-            // ==================================
             // 2. THRESHOLD OTSU
-            // ==================================
 
             if (!bestCorners) {
                 bestCorners = detectFromThreshold(
@@ -392,9 +495,7 @@
                 );
             }
 
-            // ==================================
             // 3. THRESHOLD ADAPTATIF
-            // ==================================
 
             if (!bestCorners) {
                 bestCorners = detectFromThreshold(
@@ -405,9 +506,7 @@
                 );
             }
 
-            // ==================================
             // 4. ÉCHEC
-            // ==================================
 
             if (!bestCorners) {
                 throw new Error(
@@ -415,18 +514,31 @@
                 );
             }
 
-            // ==================================
-            // 5. MARGE
-            // ==================================
+            // 5. MARGE DE 2 MM
 
             const corners = expandCorners(
                 bestCorners,
-                1.012
+                CROP_MARGIN_MM
             );
 
-            // ==================================
+            // Vérifier que la marge reste dans la photo.
+
+            const pointsInsideImage = corners.every(point =>
+                Number.isFinite(point.x) &&
+                Number.isFinite(point.y) &&
+                point.x >= 0 &&
+                point.y >= 0 &&
+                point.x < src.cols &&
+                point.y < src.rows
+            );
+
+            if (!pointsInsideImage) {
+                throw new Error(
+                    "La photo ne laisse pas assez d'espace autour de la carte pour conserver une marge de 2 mm. Reprends la photo en laissant davantage de fond autour de la carte."
+                );
+            }
+
             // 6. DIMENSIONS
-            // ==================================
 
             const width = Math.round(Math.max(
                 distance(corners[0], corners[1]),
@@ -438,9 +550,11 @@
                 distance(corners[1], corners[2])
             ));
 
-            // ==================================
+            if (width <= 0 || height <= 0) {
+                throw new Error("Dimensions de découpe invalides.");
+            }
+
             // 7. PERSPECTIVE
-            // ==================================
 
             const dst = cv.matFromArray(
                 4,
@@ -474,39 +588,47 @@
             const result = new cv.Mat();
 
             try {
+
                 cv.warpPerspective(
                     src,
                     result,
                     transform,
                     new cv.Size(width, height),
                     cv.INTER_LINEAR,
-                    cv.BORDER_REPLICATE
+                    cv.BORDER_CONSTANT,
+                    new cv.Scalar(255, 255, 255, 255)
                 );
 
+                // 8. EXPORT JPEG
+
                 const outputCanvas = document.createElement("canvas");
-outputCanvas.width = width;
-outputCanvas.height = height;
+                outputCanvas.width = width;
+                outputCanvas.height = height;
 
-cv.imshow(outputCanvas, result);
+                cv.imshow(outputCanvas, result);
 
-const outputFile = await new Promise((resolve, reject) => {
-    outputCanvas.toBlob(blob => {
-        if (!blob) {
-            reject(new Error("Impossible de générer l'image."));
-            return;
-        }
+                const outputFile = await new Promise((resolve, reject) => {
 
-        resolve(
-            new File(
-                [blob],
-                "vesubia-scan.jpg",
-                { type: "image/jpeg" }
-            )
-        );
-    }, "image/jpeg", 0.95);
-});
+                    outputCanvas.toBlob(blob => {
 
-return outputFile;
+                        if (!blob) {
+                            reject(
+                                new Error("Impossible de générer l'image.")
+                            );
+                            return;
+                        }
+
+                        resolve(
+                            new File(
+                                [blob],
+                                "vesubia-scan.jpg",
+                                { type: "image/jpeg" }
+                            )
+                        );
+
+                    }, "image/jpeg", 0.95);
+                });
+
                 return outputFile;
 
             } finally {
