@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -10,25 +9,26 @@
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
-<link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/base.css">
-<link rel="stylesheet" href="css/navigation.css">
-<link rel="stylesheet" href="css/buttons.css">
-<link rel="stylesheet" href="css/footer.css">
-<link rel="stylesheet" href="css/responsive.css">
-<link rel="stylesheet" href="css/palette.css">
-<link rel="stylesheet" href="css/effects.css">
-<link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/navigation.css">
+    <link rel="stylesheet" href="css/buttons.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/palette.css">
+    <link rel="stylesheet" href="css/effects.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/favoris.css">
 
-<!-- CSS DE LA PAGE FAVORIS EN DERNIER -->
-<link rel="stylesheet" href="css/favoris.css">
-    <!-- SUPABASE -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="admin/supabase.js"></script>
+    <script src="js/favoris.js" defer></script>
 </head>
+
+<body>
+
 <header class="site-header">
 
-    <!-- LOGO -->
     <a href="index.html" class="brand">
         <img src="images/logo/logom.png" alt="Logo Vesubia Card Store">
 
@@ -38,7 +38,6 @@
         </span>
     </a>
 
-    <!-- MENU MOBILE -->
     <button class="menu-toggle"
             id="menu-toggle"
             type="button"
@@ -50,10 +49,9 @@
         <span></span>
     </button>
 
-    <!-- NAVIGATION -->
     <nav class="main-nav" id="main-nav">
 
-        <a href="index.html" class="active">
+        <a href="index.html">
             <i class="fa-solid fa-house"></i> Accueil
         </a>
 
@@ -73,53 +71,52 @@
             <i class="fa-regular fa-envelope"></i> Contact
         </a>
 
-    </nav>
-
-    <!-- ACTIONS À DROITE -->
-    <div class="header-actions">
-
-        <a href="connexion.html" class="header-account">
-            <i class="fa-regular fa-user"></i>
-            <span>Mon compte</span>
+        <a href="avis.html">
+            <i class="fas fa-star"></i> Avis clients
         </a>
 
+    </nav>
+
+    <div class="header-actions">
         <a href="favoris.html" class="header-favorite" aria-label="Favoris">
             <i class="fa-regular fa-heart"></i>
         </a>
-
-    
     </div>
 
 </header>
-<body>
 
-    <main class="cart-page">
-        <a href="index.html" class="cart-back">
-            <i class="fa-solid fa-arrow-left"></i> Retour à la boutique
-        </a>
+<main class="cart-page">
 
-        <p class="section-eyebrow">VESUBIA CARD STORE</p>
-        <h1>Mes favoris</h1>
-        <p>Retrouvez toutes les cartes que vous avez aimées.</p>
+    <a href="boutique.html" class="cart-back">
+        <i class="fa-solid fa-arrow-left"></i> Retour à la boutique
+    </a>
 
-        <div id="favorite-products" class="featured-products">
-            <p>Chargement de vos favoris...</p>
-        </div>
+    <p class="section-eyebrow">VESUBIA CARD STORE</p>
 
-        <div class="cart-summary">
-            <h2>Valeur totale : <span id="favorites-total">0,00 €</span></h2>
-            <button type="button" id="reservation-request-button" class="product-button">
-    Réserver ma sélection
-</button>
-        </div>
-    </main>
-<script src="js/favoris.js"></script>
+    <h1>Mes favoris</h1>
+
+    <p>Retrouvez toutes les cartes que vous avez aimées.</p>
+
+    <div id="favorite-products" class="featured-products">
+        <p>Chargement de vos favoris...</p>
+    </div>
+
+    <div class="cart-summary">
+        <h2>Valeur totale : <span id="favorites-total">0,00 €</span></h2>
+    </div>
+
+</main>
+
 <footer class="site-footer">
+
     <div class="footer-legal">
-    <a href="cgu.html">Conditions d'utilisation</a>
-</div>
+        <a href="cgu.html">Conditions d'utilisation</a>
+    </div>
+
     <p>© 2026 <strong>VESUBIA CARD STORE</strong> — Tous droits réservés.</p>
+
 </footer>
+
 <script>
 document.addEventListener("DOMContentLoaded", () => {
     const button = document.getElementById("menu-toggle");

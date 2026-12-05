@@ -1,87 +1,45 @@
 document.addEventListener("DOMContentLoaded", async () => {
-
     if (typeof supabaseClient === "undefined") {
         console.error("Connexion Supabase introuvable.");
         return;
     }
 
     const PRODUCT_PAGE = "produit.html";
-
-    let currentUser = null;
+    const FAVORITES_KEY = "vesubia_favorites";
     let wishlistIds = new Set();
 
-    async function loadWishlist() {
-        const { data: { user }, error: authError } =
-            await supabaseClient.auth.getUser();
-
-        if (authError) throw authError;
-
-        currentUser = user;
-
-        if (!currentUser) return;
-
-        const { data, error } = await supabaseClient
-            .from("wishlist")
-            .select("product_id")
-            .eq("user_id", currentUser.id);
-
-        if (error) throw error;
-
-        wishlistIds = new Set((data || []).map(item => String(item.product_id)));
-    }
-
-    async function toggleWishlist(product, button) {
-        if (!currentUser) {
-            window.location.href = "connexion.html";
-            return;
-        }
-
-        const productId = String(product.id);
-        const isFavorite = wishlistIds.has(productId);
-
-        button.disabled = true;
-
+    function loadWishlist() {
         try {
-            if (isFavorite) {
-                const { error } = await supabaseClient
-                    .from("wishlist")
-                    .delete()
-                    .eq("user_id", currentUser.id)
-                    .eq("product_id", productId);
-
-                if (error) throw error;
-
-                wishlistIds.delete(productId);
-
-            } else {
-                const { error } = await supabaseClient
-                    .from("wishlist")
-                    .insert({
-                        user_id: currentUser.id,
-                        product_id: productId
-                    });
-
-                if (error) throw error;
-
-                wishlistIds.add(productId);
-            }
-
-            updateWishlistButton(button, productId);
-
+            const saved = JSON.parse(localStorage.getItem(FAVORITES_KEY) || "[]");
+            wishlistIds = new Set(saved.map(String));
         } catch (error) {
-            console.error("Erreur favoris :", error);
-            alert("Impossible de modifier votre liste d'envies.");
-        } finally {
-            button.disabled = false;
+            console.error("Erreur lecture favoris :", error);
+            wishlistIds = new Set();
         }
     }
 
-    // MISE À JOUR DU COEUR
+    function saveWishlist() {
+        localStorage.setItem(FAVORITES_KEY, JSON.stringify([...wishlistIds]));
+    }
+
+    function toggleWishlist(product, button) {
+        const productId = String(product.id);
+
+        if (wishlistIds.has(productId)) {
+            wishlistIds.delete(productId);
+        } else {
+            wishlistIds.add(productId);
+        }
+
+        saveWishlist();
+        updateWishlistButton(button, productId);
+        document.dispatchEvent(new CustomEvent("vesubia:favorites-updated"));
+    }
+
     function updateWishlistButton(button, productId) {
         const isFavorite = wishlistIds.has(String(productId));
 
         button.classList.toggle("is-favorite", isFavorite);
-
         button.innerHTML = isFavorite
             ? '<i class="fa-solid fa-heart"></i>'
             : '<i class="fa-regular fa-heart"></i>';
@@ -107,12 +65,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         return `${PRODUCT_PAGE}?id=${encodeURIComponent(product.id)}`;
     }
 
-    // ==========================================
-    // CRÉATION DES CARTES PRODUITS
-    // ==========================================
-
     function createProductCard(product, featured = false) {
-
         const article = document.createElement("article");
         article.className = "product-card";
         article.tabIndex = 0;
@@ -124,7 +77,6 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         const destination = productUrl(product);
 
-        // Toute la carte est cliquable
         article.addEventListener("click", event => {
             if (event.target.closest("a, button")) return;
             window.location.href = destination;
@@ -139,7 +91,6 @@ document.addEventListener("DOMContentLoaded", async () => {
             }
         });
 
-        // IMAGE
         const imageWrapper = document.createElement("div");
         imageWrapper.className = "product-image";
 
@@ -147,10 +98,8 @@ document.addEventListener("DOMContentLoaded", async () => {
         image.src = product.image_url || "";
         image.alt = product.name || "Produit Vesubia Card Store";
         image.loading = "lazy";
-
         imageWrapper.appendChild(image);
 
-        // FAVORIS
         const favoriteButton = document.createElement("button");
         favoriteButton.type = "button";
         favoriteButton.className = "wishlist-button";
@@ -164,7 +113,6 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         imageWrapper.appendChild(favoriteButton);
 
-        // BADGE À LA UNE
         if (featured && product.featured) {
             const badge = document.createElement("span");
             badge.className = "product-badge";
@@ -172,7 +120,6 @@ document.addEventListener("DOMContentLoaded", async () => {
             imageWrapper.appendChild(badge);
         }
 
-        // INFORMATIONS
         const info = document.createElement("div");
         info.className = "product-info";
 
@@ -198,12 +145,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         return article;
     }
 
-    // ==========================================
-    // RÉCUPÉRATION DES PRODUITS
-    // ==========================================
-
     async function fetchProducts() {
-
         const { data, error } = await supabaseClient
             .from("products")
             .select("*")
@@ -214,14 +156,8 @@ document.addEventListener("DOMContentLoaded", async () => {
         return data || [];
     }
 
-    // ==========================================
-    // ACCUEIL : PRODUITS À LA UNE
-    // ==========================================
-
     async function loadFeaturedProducts() {
-
         const container = document.getElementById("featured-products");
-
         if (!container) return;
 
         const { data, error } = await supabaseClient
@@ -248,14 +184,8 @@ document.addEventListener("DOMContentLoaded", async () => {
         });
     }
 
-    // ==========================================
-    // BOUTIQUE : CATALOGUE COMPLET
-    // ==========================================
-
     async function loadShopProducts() {
-
         const container = document.getElementById("shop-products");
-
         if (!container) return;
 
         const searchInput = document.getElementById("shop-search");
@@ -269,14 +199,11 @@ document.addEventListener("DOMContentLoaded", async () => {
         } catch (error) {
             console.error("Erreur catalogue :", error);
             container.textContent = "Impossible de charger les produits.";
-
             if (count) count.textContent = "";
-
             return;
         }
 
         function displayProducts() {
-
             const search = searchInput
                 ? searchInput.value.trim().toLowerCase()
                 : "";
@@ -286,13 +213,11 @@ document.addEventListener("DOMContentLoaded", async () => {
                 : "";
 
             const filtered = products.filter(product => {
-
                 const name = (product.name || "").toLowerCase();
                 const description = (product.description || "").toLowerCase();
 
                 const matchesSearch =
-                    name.includes(search) ||
-                    description.includes(search);
+                    name.includes(search) || description.includes(search);
 
                 const matchesCategory =
                     !category || product.category === category;
@@ -308,12 +233,10 @@ document.addEventListener("DOMContentLoaded", async () => {
             container.replaceChildren();
 
             if (filtered.length === 0) {
-
                 const empty = document.createElement("p");
                 empty.className = "products-empty";
                 empty.textContent =
                     "Aucun produit ne correspond à votre recherche.";
-
                 container.appendChild(empty);
                 return;
             }
@@ -334,14 +257,8 @@ document.addEventListener("DOMContentLoaded", async () => {
         displayProducts();
     }
 
-    // ==========================================
-    // FICHE PRODUIT INDIVIDUELLE
-    // ==========================================
-
     async function loadProductDetail() {
-
         const container = document.getElementById("product-detail");
-
         if (!container) return;
 
         const params = new URLSearchParams(window.location.search);
@@ -355,7 +272,6 @@ document.addEventListener("DOMContentLoaded", async () => {
         container.textContent = "Chargement du produit…";
 
         try {
-
             const { data: product, error } = await supabaseClient
                 .from("products")
                 .select("*")
@@ -372,13 +288,11 @@ document.addEventListener("DOMContentLoaded", async () => {
 
             container.replaceChildren();
 
-            // IMAGE
             const image = document.createElement("img");
             image.className = "product-detail-image";
             image.src = product.image_url || "";
             image.alt = product.name || "Produit Vesubia Card Store";
 
-            // CONTENU
             const content = document.createElement("div");
             content.className = "product-detail-content";
 
@@ -395,7 +309,6 @@ document.addEventListener("DOMContentLoaded", async () => {
 
             const stock = document.createElement("p");
             stock.className = "product-detail-stock";
-
             stock.textContent = Number(product.stock) > 0
                 ? "Disponible en boutique"
                 : "Actuellement indisponible";
@@ -405,7 +318,6 @@ document.addEventListener("DOMContentLoaded", async () => {
             description.textContent = product.description ||
                 "Aucune description n’a été renseignée pour ce produit.";
 
-            // BOUTON FAVORIS SUR LA FICHE PRODUIT
             const favoriteButton = document.createElement("button");
             favoriteButton.type = "button";
             favoriteButton.className =
@@ -415,7 +327,6 @@ document.addEventListener("DOMContentLoaded", async () => {
                 const isFavorite = wishlistIds.has(String(product.id));
 
                 favoriteButton.classList.toggle("is-favorite", isFavorite);
-
                 favoriteButton.innerHTML = isFavorite
                     ? '<i class="fa-solid fa-heart"></i> Retirer des favoris'
                     : '<i class="fa-regular fa-heart"></i> Ajouter aux favoris';
@@ -423,8 +334,8 @@ document.addEventListener("DOMContentLoaded", async () => {
 
             updateFavoriteButton();
 
-            favoriteButton.addEventListener("click", async () => {
-                await toggleWishlist(product, favoriteButton);
+            favoriteButton.addEventListener("click", () => {
+                toggleWishlist(product, favoriteButton);
                 updateFavoriteButton();
             });
 
@@ -443,34 +354,25 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         } catch (error) {
             console.error("Erreur fiche produit :", error);
-
             container.textContent =
                 "Impossible de charger cette fiche produit pour le moment.";
         }
     }
 
-    // ==========================================
-    // PRODUITS SIMILAIRES
-    // ==========================================
-
     async function loadRelatedProducts(currentProduct) {
-
         const section = document.getElementById("related-products-section");
         const container = document.getElementById("related-products");
 
         if (!section || !container) return;
 
         try {
-
             const products = await fetchProducts();
 
             let related = products.filter(product =>
                 String(product.id) !== String(currentProduct.id)
             );
 
-            // Produits de la même catégorie en premier
             if (currentProduct.category) {
-
                 const sameCategory = related.filter(product =>
                     product.category === currentProduct.category
                 );
@@ -483,7 +385,6 @@ document.addEventListener("DOMContentLoaded", async () => {
             }
 
             related = related.slice(0, 4);
-
             container.replaceChildren();
 
             if (related.length === 0) {
@@ -503,20 +404,11 @@ document.addEventListener("DOMContentLoaded", async () => {
         }
     }
 
-    // ==========================================
-    // DÉMARRAGE
-    // ==========================================
-
-    try {
-        await loadWishlist();
-    } catch (error) {
-        console.error("Erreur chargement favoris :", error);
-    }
+    loadWishlist();
 
     await Promise.all([
         loadFeaturedProducts(),
         loadShopProducts(),
         loadProductDetail()
     ]);
-
 });

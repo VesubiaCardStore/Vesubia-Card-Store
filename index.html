@@ -109,10 +109,7 @@
     <!-- ACTIONS À DROITE -->
     <div class="header-actions">
 
-        <a href="connexion.html" class="header-account">
-            <i class="fa-regular fa-user"></i>
-            <span>Mon compte</span>
-        </a>
+        
 
         <a href="favoris.html" class="header-favorite" aria-label="Favoris">
             <i class="fa-regular fa-heart"></i>
@@ -156,30 +153,12 @@
     <a href="cgu.html">Conditions d'utilisation</a>
 </div>
 
-    <p>© 2026 <strong>VESUBIA CARD STORE</strong> — Tous droits réservés.</p>
+    <p id="admin-secret-trigger">
+    © 2026 <strong>VESUBIA CARD STORE</strong> — Tous droits réservés.
+</p>
 </footer>
 
-<script>
-    const secretButton = document.getElementById("admin-secret-trigger");
 
-    let clickCount = 0;
-    let clickTimer;
-
-    secretButton.addEventListener("click", function () {
-        clickCount++;
-
-        clearTimeout(clickTimer);
-
-        if (clickCount >= 5) {
-           window.location.href = "admin/dashboard.html";
-            return;
-        }
-
-        clickTimer = setTimeout(() => {
-            clickCount = 0;
-        }, 2500);
-    });
-</script>
 <script>
 document.addEventListener("DOMContentLoaded", () => {
 
@@ -242,5 +221,33 @@ fetch("cookies.html")
     })
     .catch(error => console.error("Erreur cookies :", error));
 </script>
+<script>
+(() => {
+    const trigger = document.getElementById("admin-secret-trigger");
+    if (!trigger) return;
+
+    let clicks = 0;
+    let timer;
+
+    trigger.style.cursor = "default";
+
+    trigger.addEventListener("click", (event) => {
+        event.preventDefault();
+        clicks++;
+
+        clearTimeout(timer);
+
+        if (clicks === 5) {
+            window.location.href = "admin/dashboard.html";
+            return;
+        }
+
+        timer = setTimeout(() => {
+            clicks = 0;
+        }, 4000);
+    });
+})();
+</script>
+
 </body>
 </html>
