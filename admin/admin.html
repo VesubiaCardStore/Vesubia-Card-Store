@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -14,96 +13,16 @@
     <script src="supabase.js"></script>
 
     <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
-    <script async src="https://docs.opencv.org/4.x/opencv.js"></script>
     <script src="card-recognition.js" defer></script>
     <script src="card-scanner-new.js" defer></script>
+
     <script src="admin.js" defer></script>
-    
-
-    <style>
-        /* Cadre du scanner : rouge Vesubia, sans contour vert */
-        #auto-scan-overlay {
-            filter: hue-rotate(-120deg) saturate(1.35);
-        }
-
-        .camera-guide {
-            border: 2px solid rgba(220, 38, 55, .95) !important;
-            border-radius: 18px !important;
-            box-shadow:
-                0 0 0 1px rgba(255,255,255,.72),
-                0 0 22px rgba(220,38,55,.28),
-                inset 0 0 18px rgba(220,38,55,.08) !important;
-            pointer-events: none;
-        }
-
-        /* Déclencheur photo circulaire */
-        #capture-card-button {
-            width: 76px !important;
-            height: 76px !important;
-            min-width: 76px !important;
-            padding: 0 !important;
-            display: inline-flex !important;
-            align-items: center !important;
-            justify-content: center !important;
-            border-radius: 50% !important;
-            border: 5px solid #fff !important;
-            background: linear-gradient(145deg, #ed3548, #a90f27) !important;
-            color: #fff !important;
-            font-size: 27px !important;
-            line-height: 1 !important;
-            box-shadow: 0 5px 22px rgba(0,0,0,.35), 0 0 0 2px rgba(220,38,55,.25) !important;
-            cursor: pointer;
-            transition: transform .18s ease, filter .18s ease;
-        }
-
-        #capture-card-button:hover {
-            filter: brightness(1.08);
-            transform: scale(1.04);
-        }
-
-        #capture-card-button:active {
-            transform: scale(.96);
-        }
-
-        .scanner-save-button {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            margin-top: 14px;
-            padding: 13px 19px;
-            border: 1px solid rgba(220,38,55,.55);
-            border-radius: 12px;
-            background: #171719;
-            color: #fff;
-            font: inherit;
-            font-weight: 650;
-            cursor: pointer;
-        }
-
-        .scanner-save-button:hover {
-            background: #252126;
-            border-color: #e23b50;
-        }
-
-        .scanner-save-button[hidden] {
-            display: none !important;
-        }
-
-        @media (max-width: 600px) {
-            #capture-card-button {
-                width: 70px !important;
-                height: 70px !important;
-                min-width: 70px !important;
-            }
-        }
-    </style>
 </head>
 
 <body class="admin-page">
 
     <header class="admin-header">
-        <a href="../index.html" class="admin-brand">
+        <a href="../index.html" class="admin-brand">**
             <img src="logorouge.png" alt="Vesubia">
             <span>
                 <strong>VESUBIA</strong>
@@ -249,13 +168,8 @@
 
                                 <div class="camera-actions">
 
-                                    <button
-                                        type="button"
-                                        id="capture-card-button"
-                                        aria-label="Prendre la photo"
-                                        title="Prendre la photo"
-                                    >
-                                        📸
+                                    <button type="button" id="capture-card-button">
+                                        📸 Prendre la photo
                                     </button>
 
                                     <button type="button" id="close-camera-button">
@@ -272,7 +186,8 @@
 
 
                         <!-- PHOTO CLASSIQUE SANS SCANNER -->
-                        <div class="classic-product-photo" style="margin-top:30px;">
+                        <div class="classic-product-photo"
+                             style="margin-top:30px;">
 
                             <h3>📸 Photographier un autre produit</h3>
 
@@ -301,7 +216,8 @@
 
 
                         <!-- IMPORT IMAGE -->
-                        <div class="classic-product-import" style="margin-top:30px;">
+                        <div class="classic-product-import"
+                             style="margin-top:30px;">
 
                             <h3>🖼️ Importer une image</h3>
 
@@ -339,14 +255,6 @@
                             ✨ Scanner et améliorer
                         </button>
 
-                        <button
-                            type="button"
-                            id="save-scanned-image"
-                            class="scanner-save-button"
-                            hidden
-                        >
-                            ↓ Enregistrer le scan
-                        </button>
 
                         <div class="vesubia-hd-options">
 
@@ -423,6 +331,7 @@
                         required
                     >
 
+
                     <label for="product-description">
                         Description
                     </label>
@@ -433,6 +342,7 @@
                         placeholder="Présentez votre produit..."
                         required
                     ></textarea>
+
 
                     <div class="form-row">
 
@@ -453,6 +363,7 @@
 
                         </div>
 
+
                         <div>
 
                             <label for="product-stock">
@@ -471,6 +382,7 @@
                         </div>
 
                     </div>
+
 
                     <label for="product-category">
                         Catégorie
@@ -553,6 +465,7 @@
 
                 </div>
 
+
                 <p id="form-message" role="status"></p>
 
             </form>
@@ -587,10 +500,12 @@
             return;
         }
 
+
         // OUVRIR L'APPAREIL PHOTO CLASSIQUE
         classicCameraButton.addEventListener("click", () => {
             classicCameraInput.click();
         });
+
 
         // UTILISER LA PHOTO PRISE COMME IMAGE DU PRODUIT
         classicCameraInput.addEventListener("change", () => {
@@ -598,6 +513,7 @@
             const file = classicCameraInput.files[0];
 
             if (!file) return;
+
 
             // VERIFICATION DU FORMAT
             const allowedTypes = [
@@ -615,6 +531,7 @@
 
             }
 
+
             // VERIFICATION DE LA TAILLE
             if (file.size > 5 * 1024 * 1024) {
 
@@ -625,6 +542,7 @@
 
             }
 
+
             // TRANSFERT VERS L'INPUT PRODUIT EXISTANT
             const transfer = new DataTransfer();
 
@@ -632,12 +550,14 @@
 
             productImageInput.files = transfer.files;
 
+
             // DECLENCHEMENT DE L'EVENEMENT CHANGE
             productImageInput.dispatchEvent(
                 new Event("change", {
                     bubbles: true
                 })
             );
+
 
             // APERÇU PHOTO CLASSIQUE
             const previewURL = URL.createObjectURL(file);
@@ -666,15 +586,18 @@
 
             }
 
+
             // RESET INPUT CAMERA POUR PERMETTRE UNE NOUVELLE PHOTO
             classicCameraInput.value = "";
 
         });
 
+
     });
     </script>
 
-    <script src="auto-camera-scanner.js"></script>
-<script src="camera-scanner.js"></script>
+
+    <script src="camera-scanner.js"></script>
+
 </body>
 </html>

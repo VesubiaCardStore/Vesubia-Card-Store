@@ -1,3 +1,4 @@
+
 // ==========================================
 // VESUBIA CARD STORE — ADMINISTRATION
 // Version nettoyée et corrigée
@@ -16,13 +17,12 @@
     const productForm = document.getElementById("product-form");
     const loginMessage = document.getElementById("login-message");
     const formMessage = document.getElementById("form-message");
-    const logoutButton = document.getElementById("dashboard-logout");
+    const logoutButton = document.getElementById("logout-button");
     const publishButton = document.getElementById("publish-button");
     const imageInput = document.getElementById("product-image");
     const originalPreview = document.getElementById("original-preview");
     const imagePreview = document.getElementById("image-preview");
     const scanCardButton = document.getElementById("scan-card-button");
-    const saveScannedButton = document.getElementById("save-scanned-image");
 
     // ==========================================
     // ÉTAT
@@ -70,7 +70,6 @@
         imagePreview?.replaceChildren();
 
         processedImageFile = null;
-        if (saveScannedButton) saveScannedButton.hidden = true;
     }
 
     function showLogin(message = "", isError = false) {
@@ -299,7 +298,6 @@
     imageInput?.addEventListener("change", async () => {
         clearImagePreview();
         setMessage(formMessage, "");
-        if (saveScannedButton) saveScannedButton.hidden = true;
 
         const file = imageInput.files?.[0];
         if (!file) return;
@@ -335,8 +333,10 @@
         setMessage(formMessage, "Préparation de la photo...");
 
         try {
+            // Conservation de la photo originale
             processedImageFile = file;
 
+            // Création d'un aperçu léger
             const bitmap = await createImageBitmap(file);
 
             try {
@@ -385,6 +385,7 @@
                     }, "image/jpeg", 0.85);
                 });
 
+                // Libération des ressources graphiques
                 canvas.width = 0;
                 canvas.height = 0;
 
@@ -482,7 +483,6 @@
             }
 
             processedImageFile = scannedFile;
-            if (saveScannedButton) saveScannedButton.hidden = false;
 
             if (previewUrl) {
                 URL.revokeObjectURL(previewUrl);
@@ -526,74 +526,6 @@
             if (publishButton) {
                 publishButton.disabled = false;
             }
-        }
-    });
-
-    // ==========================================
-    // ENREGISTREMENT DU SCAN SUR LE TÉLÉPHONE
-    // ==========================================
-
-    saveScannedButton?.addEventListener("click", async () => {
-        const file = processedImageFile;
-        if (!file) {
-            setMessage(formMessage, "Aucun scan à enregistrer.", true);
-            return;
-        }
-
-        const extension =
-            file.type === "image/png" ? "png" :
-            file.type === "image/webp" ? "webp" : "jpg";
-
-        const downloadFile = new File(
-            [file],
-            "vesubia-scan." + extension,
-            { type: file.type || "image/jpeg" }
-        );
-
-        try {
-            if (
-                navigator.share &&
-                navigator.canShare &&
-                navigator.canShare({ files: [downloadFile] })
-            ) {
-                await navigator.share({
-                    files: [downloadFile],
-                    title: "Scan Vesubia"
-                });
-
-                setMessage(
-                    formMessage,
-                    "Menu de partage ouvert : choisis « Enregistrer l’image » pour la garder sur ton téléphone."
-                );
-                return;
-            }
-
-            const url = URL.createObjectURL(downloadFile);
-            const link = document.createElement("a");
-            link.href = url;
-            link.download = downloadFile.name;
-            link.style.display = "none";
-            document.body.appendChild(link);
-            link.click();
-            link.remove();
-
-            window.setTimeout(() => URL.revokeObjectURL(url), 1500);
-
-            setMessage(
-                formMessage,
-                "Téléchargement lancé. Vérifie le dossier Téléchargements de ton appareil."
-            );
-
-        } catch (error) {
-            if (error?.name === "AbortError") return;
-
-            console.error("Enregistrement du scan :", error);
-
-            setMessage(
-                formMessage,
-                "Impossible d’ouvrir l’enregistrement. Réessaie ou utilise le téléchargement du navigateur.",
-                true
-            );
         }
     });
 
@@ -651,6 +583,7 @@
                 currentUser.id + "/" +
                 crypto.randomUUID() + "." + extension;
 
+            // Envoi de l'image dans Supabase Storage
             const { error: uploadError } = await supabaseClient.storage
                 .from("product-images")
                 .upload(uploadedImagePath, imageFile, {
@@ -670,6 +603,7 @@
                 );
             }
 
+            // Informations du produit
             const product = {
                 name: document.getElementById("product-name").value.trim(),
                 description: document.getElementById("product-description").value.trim(),
@@ -680,6 +614,7 @@
                 featured: document.getElementById("product-featured").checked
             };
 
+            // Enregistrement du produit
             const { error: insertError } = await supabaseClient
                 .from("products")
                 .insert(product);
@@ -702,6 +637,7 @@
         } catch (error) {
             console.error("Erreur de publication :", error);
 
+            // Suppression de l'image si la publication échoue
             if (uploadedImagePath) {
                 const { error: removeError } = await supabaseClient.storage
                     .from("product-images")
