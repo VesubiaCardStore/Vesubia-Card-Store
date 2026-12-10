@@ -8,6 +8,8 @@
     <title>Conditions d'utilisation | Vesubia Card Store</title>
     <meta name="description" content="Conditions générales d'utilisation du site Vesubia Card Store.">
 
+    <link rel="icon" type="image/png" href="images/logo/logop.png">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -29,12 +31,19 @@
             padding: 0;
         }
 
+        html {
+            min-height: 100%;
+        }
+
         body {
             background: var(--bg);
             color: var(--text);
             font-family: 'Poppins', sans-serif;
             line-height: 1.8;
             min-height: 100vh;
+            min-height: 100svh;
+            display: flex;
+            flex-direction: column;
         }
 
         body::before {
@@ -43,7 +52,7 @@
             top: -200px;
             left: 50%;
             transform: translateX(-50%);
-            width: 700px;
+            width: min(700px, 100%);
             height: 500px;
             background: radial-gradient(
                 ellipse,
@@ -57,6 +66,7 @@
         .topbar {
             border-bottom: 1px solid var(--border);
             padding: 20px 6%;
+            width: 100%;
         }
 
         .topbar a {
@@ -73,7 +83,8 @@
 
         .container {
             width: min(900px, 90%);
-            margin: 80px auto;
+            margin: 70px auto;
+            flex: 1 0 auto;
         }
 
         .eyebrow {
@@ -144,6 +155,10 @@
             color: var(--red-light);
         }
 
+        a {
+            overflow-wrap: anywhere;
+        }
+
         .back {
             display: inline-block;
             margin-top: 20px;
@@ -163,6 +178,9 @@
             border-top: 1px solid var(--border);
             padding: 25px 6%;
             text-align: center;
+            width: 100%;
+            flex-shrink: 0;
+            margin-top: auto;
         }
 
         footer p {
@@ -171,9 +189,24 @@
             margin: 0;
         }
 
+        .footer-legal {
+            margin-bottom: 12px;
+        }
+
+        .footer-legal a {
+            color: #999;
+            font-size: 11px;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-legal a:hover {
+            color: var(--red-light);
+        }
+
         @media (max-width: 600px) {
             .container {
-                margin: 50px auto;
+                margin: 45px auto;
             }
 
             .intro {
@@ -183,28 +216,21 @@
             h2 {
                 font-size: 20px;
             }
+
+            .topbar {
+                padding: 17px 5%;
+            }
+
+            .topbar a {
+                font-size: 11px;
+            }
         }
-        
-.footer-legal {
-    margin-bottom: 12px;
-}
-
-.footer-legal a {
-    color: #999;
-    font-size: 11px;
-    text-decoration: none;
-    transition: color 0.3s ease;
-}
-
-.footer-legal a:hover {
-    color: #c62828;
-}
-</style>
     </style>
 </head>
 
 <body>
 
+    <!-- RETOUR -->
     <header class="topbar">
         <a href="index.html">← RETOUR À VESUBIA CARD STORE</a>
     </header>
@@ -215,38 +241,51 @@
 
         <h1>Conditions générales d'utilisation</h1>
 
-        <p class="updated">Dernière mise à jour : 30 novembre 2026</p>
+        <p class="updated">
+            Dernière mise à jour : 10 décembre 2026
+        </p>
 
         <div class="intro">
             <p>
                 Les présentes Conditions Générales d'Utilisation définissent
                 les règles d'utilisation du site Vesubia Card Store.
-                En naviguant sur le site ou en utilisant ses fonctionnalités,
-                l'utilisateur s'engage à respecter les présentes conditions.
+
+                En naviguant sur le site et en utilisant ses différentes
+                fonctionnalités, l'utilisateur accepte les présentes conditions.
             </p>
         </div>
 
+        <!-- 1 -->
         <section>
             <h2>1. Objet</h2>
 
             <p>
-                Les présentes Conditions Générales d'Utilisation définissent
-                les règles d'utilisation du site Vesubia Card Store,
-                accessible aux visiteurs et aux utilisateurs disposant
-                d'un compte client.
+                Le site Vesubia Card Store a pour objectif de présenter
+                la boutique, ses produits, ses collections et ses différents
+                services.
             </p>
 
             <p>
-                Le site permet de consulter les cartes disponibles,
-                de créer un compte personnel, de gérer une liste de favoris
-                et d'effectuer des demandes de réservation.
+                Le site permet notamment :
             </p>
 
+            <ul>
+                <li>De consulter le catalogue des produits disponibles.</li>
+                <li>De découvrir les cartes rares et les collections.</li>
+                <li>De consulter les informations relatives à la Gaming Room.</li>
+                <li>D'ajouter des produits à une liste de favoris.</li>
+                <li>De consulter les avis clients.</li>
+                <li>De retrouver les coordonnées et les moyens de contact de la boutique.</li>
+            </ul>
+
             <p>
-                Les présentes conditions encadrent l'utilisation de ces fonctionnalités.
+                Le site constitue principalement une vitrine informative
+                permettant aux visiteurs de découvrir l'univers de
+                Vesubia Card Store.
             </p>
         </section>
 
+        <!-- 2 -->
         <section>
             <h2>2. Accès au site</h2>
 
@@ -257,9 +296,9 @@
             </p>
 
             <p>
-                La consultation du catalogue, la création d'un compte,
-                l'utilisation des favoris et les demandes de réservation
-                ne donnent lieu à aucun paiement directement sur le site.
+                La consultation du catalogue, des différentes pages
+                et des informations présentées sur le site ne nécessite
+                aucun paiement.
             </p>
 
             <p>
@@ -270,150 +309,61 @@
             </p>
         </section>
 
+        <!-- 3 -->
         <section>
-            <h2>3. Création d'un compte client</h2>
+            <h2>3. Absence de compte client</h2>
 
             <p>
-                La création d'un compte client est nécessaire pour accéder
-                à certaines fonctionnalités, notamment la gestion des favoris
-                et les demandes de réservation.
+                Le site Vesubia Card Store ne propose pas d'espace client
+                nécessitant la création d'un compte personnel.
             </p>
 
             <p>
-                Lors de son inscription, l'utilisateur s'engage à fournir
-                des informations exactes et à jour.
+                Les visiteurs peuvent consulter librement les différentes
+                pages du site et accéder aux informations disponibles
+                sans inscription préalable.
             </p>
 
             <p>
-                L'utilisateur est responsable de la confidentialité
-                de ses identifiants de connexion et de l'utilisation
-                de son compte.
-            </p>
-
-            <p>
-                Il s'engage à ne pas partager ses identifiants avec des tiers
-                et à informer Vesubia Card Store en cas d'utilisation
-                suspecte ou non autorisée de son compte.
+                Aucune création de compte n'est nécessaire pour consulter
+                le catalogue ou utiliser la fonctionnalité de favoris.
             </p>
         </section>
 
+        <!-- 4 -->
         <section>
-            <h2>4. Espace client</h2>
+            <h2>4. Fonctionnalité des favoris</h2>
 
             <p>
-                L'espace client permet à l'utilisateur de retrouver
-                et de gérer les fonctionnalités mises à sa disposition,
-                notamment :
+                Le site propose une fonctionnalité permettant aux visiteurs
+                d'ajouter certains produits à une liste de favoris afin
+                de les retrouver plus facilement.
             </p>
 
-            <ul>
-                <li>Ses informations personnelles.</li>
-                <li>Ses favoris.</li>
-                <li>Ses demandes de réservation.</li>
-                <li>Le suivi de ses réservations.</li>
-                <li>Les informations et notifications relatives à son compte.</li>
-            </ul>
+            <p>
+                L'utilisation des favoris est facultative et ne nécessite
+                pas la création d'un compte client.
+            </p>
 
             <p>
-                Les fonctionnalités de l'espace client peuvent évoluer
-                au fil des mises à jour du site.
+                L'ajout d'un produit aux favoris ne constitue en aucun cas
+                une commande, une réservation ou une demande d'achat.
+            </p>
+
+            <p>
+                Cette fonctionnalité ne garantit pas la disponibilité
+                du produit ni son maintien en stock.
             </p>
         </section>
 
+        <!-- 5 -->
         <section>
-            <h2>5. Favoris</h2>
+            <h2>5. Disponibilité des produits</h2>
 
             <p>
-                L'utilisateur peut ajouter des cartes à sa liste de favoris
-                afin de les retrouver plus facilement.
-            </p>
-
-            <p>
-                L'ajout d'une carte aux favoris ne constitue pas une réservation
-                et ne garantit pas la disponibilité du produit.
-            </p>
-
-            <p>
-                Les favoris sont un outil de sélection et de préparation
-                des demandes de réservation.
-            </p>
-        </section>
-
-        <section>
-            <h2>6. Demandes de réservation</h2>
-
-            <p>
-                Les demandes de réservation sont effectuées depuis
-                les fonctionnalités prévues sur le site.
-            </p>
-
-            <p>
-                Une demande envoyée par l'utilisateur ne constitue pas
-                une réservation définitive. Toute réservation est soumise
-                à la validation de l'administration de Vesubia Card Store.
-            </p>
-
-            <p>
-                L'administration se réserve le droit d'accepter ou de refuser
-                une demande en fonction notamment de la disponibilité des cartes,
-                du stock et des conditions de réservation.
-            </p>
-
-            <p>
-                L'utilisateur peut consulter l'état de sa demande
-                depuis son espace client.
-            </p>
-
-            <p>
-                Les différents statuts affichés sur le site permettent
-                de suivre l'évolution de la demande, notamment lorsqu'elle
-                est en attente de validation, acceptée ou refusée.
-            </p>
-
-            <p>
-                Une réservation validée est soumise aux délais et modalités
-                de retrait communiqués par Vesubia Card Store.
-            </p>
-
-            <p>
-                Le non-respect des délais de retrait peut entraîner
-                l'annulation de la réservation et la remise de la carte
-                en disponibilité.
-            </p>
-        </section>
-
-        <section>
-            <h2>7. Absence de paiement en ligne</h2>
-
-            <p>
-                Le site Vesubia Card Store ne propose pas de paiement en ligne.
-            </p>
-
-            <p>
-                Les demandes de réservation effectuées sur le site
-                ne constituent pas une transaction financière
-                et aucun paiement n'est demandé au moment de la réservation
-                sur la plateforme.
-            </p>
-
-            <p>
-                Le site constitue un outil de consultation du catalogue
-                et de gestion des demandes de réservation.
-            </p>
-
-            <p>
-                Les éventuelles modalités de règlement sont communiquées
-                en dehors du système de réservation en ligne, le cas échéant.
-            </p>
-        </section>
-
-        <section>
-            <h2>8. Disponibilité des cartes</h2>
-
-            <p>
-                Les informations relatives aux cartes, à leur description
-                et à leur disponibilité sont affichées à titre informatif
-                et peuvent évoluer.
+                Les informations relatives aux produits, à leurs descriptions,
+                à leurs prix et à leur disponibilité sont affichées
+                à titre informatif.
             </p>
 
             <p>
@@ -424,11 +374,99 @@
             </p>
 
             <p>
-                L'affichage d'une carte sur le site, notamment dans les favoris,
-                ne garantit pas qu'elle pourra être réservée.
+                La présence d'un produit sur le site ne garantit pas
+                sa disponibilité immédiate en boutique.
+            </p>
+
+            <p>
+                Pour obtenir une confirmation concernant un produit,
+                son prix ou sa disponibilité, le visiteur est invité
+                à contacter directement la boutique.
             </p>
         </section>
 
+        <!-- 6 -->
+        <section>
+            <h2>6. Absence de réservation et de commande en ligne</h2>
+
+            <p>
+                Le site Vesubia Card Store ne propose aucun système
+                de réservation, de commande ou d'achat en ligne.
+            </p>
+
+            <p>
+                Les visiteurs ne peuvent pas réserver un produit,
+                bloquer un article ou effectuer une commande directement
+                depuis le site.
+            </p>
+
+            <p>
+                Pour toute demande concernant un produit, sa disponibilité
+                ou une éventuelle réservation, les visiteurs doivent
+                prendre directement contact avec la boutique.
+            </p>
+
+            <p>
+                Les demandes peuvent être adressées par les moyens
+                de communication indiqués sur la page Contact,
+                notamment par téléphone ou via les réseaux sociaux.
+            </p>
+
+            <p>
+                Toute éventuelle réservation est traitée directement
+                avec la boutique, en dehors du site internet.
+            </p>
+        </section>
+
+        <!-- 7 -->
+        <section>
+            <h2>7. Absence de paiement en ligne</h2>
+
+            <p>
+                Le site Vesubia Card Store ne propose aucun système
+                de paiement en ligne.
+            </p>
+
+            <p>
+                Aucune transaction financière ne peut être effectuée
+                directement depuis le site.
+            </p>
+
+            <p>
+                Les modalités de règlement relatives aux achats effectués
+                auprès de la boutique sont communiquées directement
+                par Vesubia Card Store.
+            </p>
+        </section>
+
+        <!-- 8 -->
+        <section>
+            <h2>8. Évaluation des collections et des articles</h2>
+
+            <p>
+                Les visiteurs souhaitant faire évaluer une collection
+                ou un article peuvent se rendre directement en boutique
+                avec les produits concernés.
+            </p>
+
+            <p>
+                Vesubia Card Store propose une évaluation gratuite
+                des collections et des articles présentés en boutique.
+            </p>
+
+            <p>
+                Un éventuel rachat des articles peut également être
+                envisagé après évaluation et accord entre les parties.
+            </p>
+
+            <p>
+                Une évaluation ne constitue pas une obligation de rachat.
+                Les conditions d'une éventuelle transaction sont
+                déterminées directement avec la boutique.
+            </p>
+        </section>
+
+        <!-- 9 -->
         <section>
             <h2>9. Comportement des utilisateurs</h2>
 
@@ -437,63 +475,48 @@
                 respectueuse et conforme aux lois en vigueur.
             </p>
 
-            <p>Il lui est notamment interdit :</p>
+            <p>
+                Il lui est notamment interdit :
+            </p>
 
             <ul>
                 <li>D'utiliser le site à des fins frauduleuses ou illégales.</li>
+
                 <li>
-                    De tenter d'accéder aux comptes d'autres utilisateurs
-                    ou aux espaces administratifs sans autorisation.
+                    De tenter d'accéder aux espaces administratifs
+                    sans autorisation.
                 </li>
-                <li>De perturber le fonctionnement du site.</li>
+
+                <li>
+                    De perturber le fonctionnement normal du site.
+                </li>
+
                 <li>
                     De tenter de modifier, contourner ou compromettre
                     les systèmes de sécurité.
                 </li>
+
                 <li>
                     D'utiliser des robots, scripts ou procédés automatisés
                     visant à détourner les fonctionnalités du site.
                 </li>
+
                 <li>
-                    De fournir volontairement des informations fausses
-                    dans le cadre de la création ou de l'utilisation de son compte.
-                </li>
-                <li>
-                    D'utiliser les fonctionnalités de réservation de manière
-                    abusive ou répétée dans le but de perturber la gestion des stocks.
+                    De reproduire ou d'exploiter les contenus du site
+                    sans autorisation lorsque celle-ci est nécessaire.
                 </li>
             </ul>
 
             <p>
-                Tout comportement contraire aux présentes conditions pourra
-                entraîner des mesures de restriction ou de suspension du compte.
+                Tout comportement contraire aux présentes conditions
+                pourra entraîner les mesures nécessaires à la protection
+                du site et de ses utilisateurs.
             </p>
         </section>
 
+        <!-- 10 -->
         <section>
-            <h2>10. Suspension ou suppression d'un compte</h2>
-
-            <p>
-                Vesubia Card Store se réserve le droit de suspendre,
-                restreindre ou supprimer un compte en cas de fraude,
-                d'abus, de comportement malveillant, de non-respect
-                des présentes conditions ou d'utilisation susceptible
-                de porter atteinte au bon fonctionnement du site.
-            </p>
-
-            <p>
-                L'utilisateur peut également demander la suppression
-                de son compte en contactant Vesubia Card Store.
-            </p>
-
-            <p>
-                La suppression du compte pourra être effectuée sous réserve
-                des obligations légales de conservation de certaines données.
-            </p>
-        </section>
-
-        <section>
-            <h2>11. Propriété intellectuelle</h2>
+            <h2>10. Propriété intellectuelle</h2>
 
             <p>
                 Les contenus présents sur le site, notamment les textes,
@@ -514,8 +537,9 @@
             </p>
         </section>
 
+        <!-- 11 -->
         <section>
-            <h2>12. Responsabilité</h2>
+            <h2>11. Responsabilité</h2>
 
             <p>
                 Vesubia Card Store s'efforce de garantir le bon fonctionnement
@@ -525,8 +549,8 @@
             <p>
                 Toutefois, le site peut faire l'objet d'interruptions,
                 de maintenances, de dysfonctionnements ou d'indisponibilités
-                liés notamment à des problèmes techniques, à la connexion internet
-                ou à des services tiers.
+                liés notamment à des problèmes techniques, à la connexion
+                internet ou à des services tiers.
             </p>
 
             <p>
@@ -535,8 +559,9 @@
             </p>
 
             <p>
-                L'utilisateur reste responsable de l'utilisation qu'il fait
-                de son compte et des fonctionnalités proposées.
+                Les informations relatives aux produits et à leur disponibilité
+                sont susceptibles d'évoluer. Il appartient aux visiteurs
+                de contacter la boutique pour obtenir une confirmation.
             </p>
 
             <p>
@@ -546,11 +571,12 @@
             </p>
         </section>
 
+        <!-- 12 -->
         <section>
-            <h2>13. Données personnelles</h2>
+            <h2>12. Données personnelles</h2>
 
             <p>
-                Les données personnelles collectées dans le cadre
+                Les éventuelles données personnelles collectées dans le cadre
                 de l'utilisation du site sont traitées conformément
                 à la Politique de Confidentialité de Vesubia Card Store.
             </p>
@@ -560,10 +586,17 @@
                 leur utilisation, leur durée de conservation ainsi que
                 les droits dont disposent les utilisateurs.
             </p>
+
+            <p>
+                Pour toute question relative aux données personnelles,
+                les visiteurs peuvent contacter Vesubia Card Store
+                via la page Contact.
+            </p>
         </section>
 
+        <!-- 13 -->
         <section>
-            <h2>14. Modification des conditions</h2>
+            <h2>13. Modification des conditions</h2>
 
             <p>
                 Vesubia Card Store se réserve le droit de modifier
@@ -581,8 +614,9 @@
             </p>
         </section>
 
+        <!-- 14 -->
         <section>
-            <h2>15. Contact</h2>
+            <h2>14. Contact</h2>
 
             <p>
                 Pour toute question concernant le site, son fonctionnement
@@ -590,14 +624,24 @@
                 l'utilisateur peut contacter Vesubia Card Store
                 via la page Contact du site.
             </p>
+
         </section>
 
-        <a href="index.html" class="back">← Retour à la boutique</a>
+        <a href="index.html" class="back">
+            ← Retour à la boutique
+        </a>
 
     </main>
 
+    <!-- FOOTER -->
     <footer>
-        <p>© Vesubia Card Store — Tous droits réservés.</p>
+        <div class="footer-legal">
+            <a href="cgu.html">Conditions d'utilisation</a>
+        </div>
+
+        <p>
+            © 2026 <strong>VESUBIA CARD STORE</strong> — Tous droits réservés.
+        </p>
     </footer>
 
 </body>
