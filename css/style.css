@@ -31,3 +31,30 @@ textarea,
 select {
     font-family: "Inter", sans-serif;
 }
+/* =====================================
+   STRUCTURE GLOBALE DU SITE
+   FOOTER TOUJOURS EN BAS
+===================================== */
+
+html {
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+}
+
+body > main {
+    flex: 1 0 auto;
+    width: 100%;
+}
+
+body > footer,
+body > .site-footer {
+    margin-top: auto !important;
+    flex-shrink: 0;
+    width: 100%;
+}
