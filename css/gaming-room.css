@@ -1325,3 +1325,43 @@
         line-height: 1.4;
     }
 }
+
+/* BANDEAU GAMING ROOM */
+.gaming-highlights {
+    padding: 0 !important;
+}
+
+.gaming-highlights-grid {
+    min-height: 120px;
+    align-items: center;
+}
+
+.gaming-highlight {
+    padding: 10px 12px !important;
+    gap: 13px;
+}
+
+.gaming-highlight > i {
+    font-size: 23px !important;
+}
+
+.gaming-highlight strong {
+    font-size: 17px !important;
+    font-weight: 800;
+}
+
+.gaming-highlight small {
+    font-size: 12px !important;
+}
+
+/* MOBILE */
+@media (max-width: 650px) {
+    .gaming-highlights-grid {
+        min-height: auto;
+    }
+
+    .gaming-highlight {
+        min-height: 78px !important;
+        padding: 9px 7px !important;
+    }
+}
