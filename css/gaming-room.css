@@ -1,0 +1,1280 @@
+
+/* =========================================
+   VESUBIA - GAMING ROOM
+   Design compact, clair et responsive
+========================================= */
+
+.gaming-page {
+    --gaming-red: #d71920;
+    --gaming-gold: #d9b45b;
+    --gaming-bg: #111;
+    --gaming-panel: #191919;
+    background: var(--gaming-bg);
+    color: #f5f5f5;
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+}
+
+.gaming-page * {
+    box-sizing: border-box;
+}
+
+.gaming-page main {
+    background: var(--gaming-bg);
+}
+
+.gaming-container {
+    width: min(1120px, 92%);
+    margin: 0 auto;
+}
+
+/* =========================================
+   HERO
+========================================= */
+
+.gaming-hero {
+    position: relative;
+    min-height: 470px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background: #101010;
+}
+
+.gaming-hero-image {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(90deg, rgba(0,0,0,.92) 0%, rgba(0,0,0,.72) 48%, rgba(0,0,0,.2) 100%),
+        url("../images/gaming/gamingroom2.jpg") center 48% / cover no-repeat;
+}
+
+.gaming-hero-content {
+    position: relative;
+    z-index: 1;
+    padding-top: 55px;
+    padding-bottom: 55px;
+}
+
+.gaming-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--gaming-gold);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 13px;
+}
+
+.gaming-eyebrow::before {
+    content: "";
+    width: 22px;
+    height: 2px;
+    background: var(--gaming-red);
+}
+
+.gaming-hero h1 {
+    margin: 0 0 15px;
+    color: #fff;
+    font-size: clamp(38px, 5vw, 62px);
+    line-height: 1.04;
+    font-weight: 900;
+    letter-spacing: -1.5px;
+}
+
+.gaming-hero h1 span,
+.gaming-intro-text h2 span,
+.gaming-switch-text h2 span {
+    color: var(--gaming-gold);
+}
+
+.gaming-hero p {
+    max-width: 470px;
+    margin: 0 0 22px;
+    color: #ddd;
+    font-size: 14px;
+    line-height: 1.65;
+}
+
+.gaming-hero-bottom {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.gaming-hero-price {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+}
+
+.gaming-hero-price strong {
+    color: #fff;
+    font-size: 34px;
+    font-weight: 900;
+}
+
+.gaming-hero-price span {
+    color: #ccc;
+    font-size: 13px;
+}
+
+.gaming-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 18px;
+    border-radius: 4px;
+    background: var(--gaming-red);
+    color: #fff;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 800;
+    transition: background .2s;
+}
+
+.gaming-button:hover {
+    background: #ad1117;
+}
+
+.gaming-hero-indicator {
+    position: absolute;
+    right: 4%;
+    bottom: 20px;
+    z-index: 2;
+    color: rgba(255,255,255,.7);
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.gaming-hero-indicator span {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    margin-right: 7px;
+    border-radius: 50%;
+    background: var(--gaming-red);
+}
+
+/* =========================================
+   INFORMATIONS RAPIDES
+========================================= */
+
+.gaming-highlights {
+    background: #191919;
+    border-bottom: 1px solid #292929;
+}
+
+.gaming-highlights-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.gaming-highlight {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 17px 12px;
+    border-right: 1px solid #303030;
+}
+
+.gaming-highlight:last-child {
+    border-right: 0;
+}
+
+.gaming-highlight > i {
+    color: var(--gaming-gold);
+    font-size: 20px;
+}
+
+.gaming-highlight strong,
+.gaming-highlight small {
+    display: block;
+}
+
+.gaming-highlight strong {
+    color: #fff;
+    font-size: 13px;
+}
+
+.gaming-highlight small {
+    margin-top: 3px;
+    color: #999;
+    font-size: 11px;
+}
+
+/* =========================================
+   SECTIONS COMMUNES
+========================================= */
+
+.gaming-section {
+    padding: 48px 0;
+}
+
+.gaming-page h2 {
+    color: #fff;
+}
+
+.gaming-page p {
+    overflow-wrap: break-word;
+}
+
+/* =========================================
+   PRESENTATION
+========================================= */
+
+.gaming-intro {
+    background: #111;
+}
+
+.gaming-intro-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 38px;
+}
+
+.gaming-intro-image {
+    position: relative;
+    height: 310px;
+    overflow: hidden;
+    border-radius: 5px;
+}
+
+.gaming-intro-image img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+.gaming-image-caption {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    padding: 11px 15px;
+    background: rgba(0,0,0,.78);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.gaming-image-caption i {
+    margin-right: 7px;
+    color: var(--gaming-gold);
+}
+
+.gaming-intro-text h2,
+.gaming-switch-text h2 {
+    margin: 0 0 14px;
+    font-size: clamp(27px, 3.5vw, 38px);
+    line-height: 1.12;
+    font-weight: 900;
+}
+
+.gaming-intro-text p,
+.gaming-switch-text p {
+    margin: 0 0 12px;
+    color: #bcbcbc;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.gaming-intro-feature {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 17px;
+    color: var(--gaming-gold);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* =========================================
+   TARIFS
+========================================= */
+
+.gaming-prices {
+    padding: 45px 0;
+    background: #171717;
+    border-top: 1px solid #242424;
+    border-bottom: 1px solid #242424;
+}
+
+.gaming-section-heading {
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.gaming-section-heading .gaming-eyebrow {
+    margin-bottom: 8px;
+}
+
+.gaming-section-heading h2 {
+    margin: 0 0 8px;
+    font-size: clamp(26px, 3.5vw, 36px);
+    font-weight: 900;
+}
+
+.gaming-section-heading h2 span {
+    color: var(--gaming-red);
+}
+
+.gaming-section-heading p {
+    margin: 0;
+    color: #aaa;
+    font-size: 13px;
+}
+
+.gaming-price-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    max-width: 820px;
+    margin: 0 auto;
+}
+
+.gaming-price-card {
+    position: relative;
+    padding: 23px 25px;
+    background: #202020;
+    border: 1px solid #333;
+    border-radius: 5px;
+}
+
+.gaming-price-featured {
+    border: 1px solid var(--gaming-red);
+}
+
+.gaming-price-icon {
+    margin-bottom: 10px;
+    color: var(--gaming-gold);
+    font-size: 21px;
+}
+
+.gaming-card-label {
+    display: block;
+    margin-bottom: 5px;
+    color: #999;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.gaming-price-card h3 {
+    margin: 0 0 8px;
+    color: #fff;
+    font-size: 18px;
+}
+
+.gaming-price {
+    margin: 5px 0 10px;
+    color: #fff;
+    font-size: 36px;
+    font-weight: 900;
+}
+
+.gaming-price small {
+    color: #aaa;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.gaming-price-card p {
+    margin: 0;
+    color: #aaa;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.gaming-card-separator {
+    height: 1px;
+    margin: 15px 0 12px;
+    background: #383838;
+}
+
+.gaming-price-detail {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 7px;
+    color: #ddd;
+    font-size: 11px;
+}
+
+.gaming-price-detail i {
+    color: var(--gaming-gold);
+}
+
+.gaming-pass-label {
+    position: absolute;
+    top: 0;
+    right: 0;
+    padding: 6px 10px;
+    background: var(--gaming-red);
+    color: #fff;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.gaming-payment-notice {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    max-width: 820px;
+    margin: 17px auto 0;
+    padding: 13px 16px;
+    background: #202020;
+    border-left: 3px solid var(--gaming-gold);
+}
+
+.gaming-payment-notice > i {
+    color: var(--gaming-gold);
+    font-size: 20px;
+}
+
+.gaming-payment-notice strong {
+    color: #fff;
+    font-size: 11px;
+}
+
+.gaming-payment-notice p {
+    margin: 3px 0 0;
+    color: #aaa;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+/* =========================================
+   PHOTO IMMERSIVE
+========================================= */
+
+.gaming-photo-banner {
+    position: relative;
+    height: 250px;
+    overflow: hidden;
+}
+
+.gaming-photo-banner > img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: center;
+}
+
+.gaming-photo-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 30px 8%;
+    background: linear-gradient(90deg, rgba(0,0,0,.75), rgba(0,0,0,.08));
+}
+
+.gaming-photo-overlay > span {
+    color: var(--gaming-gold);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.gaming-photo-overlay h2 {
+    margin: 8px 0 0;
+    color: #fff;
+    font-size: clamp(30px, 5vw, 48px);
+    line-height: 1;
+    font-weight: 900;
+}
+
+.gaming-photo-overlay h2 strong {
+    color: var(--gaming-red);
+}
+
+/* =========================================
+   NINTENDO SWITCH
+========================================= */
+
+.gaming-switch {
+    background: #111;
+}
+
+.gaming-switch-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 38px;
+}
+
+.gaming-switch-text h2 {
+    margin-top: 0;
+}
+
+.gaming-games {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin: 16px 0;
+}
+
+.gaming-games span {
+    padding: 7px 10px;
+    border: 1px solid #444;
+    border-radius: 3px;
+    color: #eee;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .5px;
+}
+
+.gaming-age {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 13px;
+    background: rgba(217,180,91,.08);
+    border: 1px solid rgba(217,180,91,.3);
+    color: var(--gaming-gold);
+}
+
+.gaming-age > i {
+    font-size: 18px;
+}
+
+.gaming-age strong,
+.gaming-age small {
+    display: block;
+}
+
+.gaming-age strong {
+    font-size: 11px;
+}
+
+.gaming-age small {
+    margin-top: 2px;
+    color: #aaa;
+    font-size: 10px;
+}
+
+.gaming-switch-images {
+    position: relative;
+    min-height: 310px;
+}
+
+.gaming-switch-main {
+    width: 82%;
+    height: 270px;
+    display: block;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+.gaming-switch-detail {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 42%;
+    height: 145px;
+    object-fit: cover;
+    border: 5px solid #111;
+    border-radius: 5px;
+}
+
+.gaming-switch-decoration {
+    position: absolute;
+    top: 15px;
+    right: 0;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 12px;
+    background: var(--gaming-red);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+/* =========================================
+   DERNIERE PHOTO
+========================================= */
+
+.gaming-final-photo {
+    position: relative;
+    height: 230px;
+    overflow: hidden;
+}
+
+.gaming-final-photo > img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+.gaming-final-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    text-align: center;
+    background: rgba(0,0,0,.55);
+}
+
+.gaming-final-overlay > span {
+    color: var(--gaming-gold);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.gaming-final-overlay h2 {
+    margin: 5px 0;
+    color: #fff;
+    font-size: 38px;
+    font-weight: 900;
+}
+
+.gaming-final-overlay h2 span {
+    color: var(--gaming-red);
+}
+
+.gaming-final-overlay p {
+    margin: 0 0 13px;
+    color: #ddd;
+    font-size: 12px;
+}
+
+/* =========================================
+   CONDITIONS
+========================================= */
+
+.gaming-conditions {
+    padding: 20px 0;
+    background: #191919;
+    border-top: 1px solid #303030;
+}
+
+.gaming-conditions-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.gaming-conditions-grid > div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.gaming-conditions-grid > div > i {
+    color: var(--gaming-gold);
+    font-size: 18px;
+}
+
+.gaming-conditions-grid strong {
+    color: #fff;
+    font-size: 11px;
+}
+
+.gaming-conditions-grid p {
+    margin: 3px 0 0;
+    color: #aaa;
+    font-size: 10px;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.gaming-page .site-footer {
+    margin-top: 0;
+}
+
+/* =========================================
+   TABLETTE
+========================================= */
+
+@media (max-width: 800px) {
+    .gaming-intro-grid,
+    .gaming-switch-grid {
+        gap: 25px;
+    }
+
+    .gaming-intro-image {
+        height: 270px;
+    }
+
+    .gaming-switch-images {
+        min-height: 270px;
+    }
+
+    .gaming-switch-main {
+        height: 235px;
+    }
+
+    .gaming-switch-detail {
+        height: 120px;
+    }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 650px) {
+    .gaming-hero {
+        min-height: 430px;
+    }
+
+    .gaming-hero-image {
+        background:
+            linear-gradient(90deg, rgba(0,0,0,.88), rgba(0,0,0,.48)),
+            url("../images/gaming/gamingroom2.jpg") center / cover no-repeat;
+    }
+
+    .gaming-hero-content {
+        padding-top: 45px;
+        padding-bottom: 45px;
+    }
+
+    .gaming-hero h1 {
+        font-size: 40px;
+    }
+
+    .gaming-hero p {
+        max-width: 390px;
+        font-size: 13px;
+    }
+
+    .gaming-hero-indicator {
+        display: none;
+    }
+
+    .gaming-highlights-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .gaming-highlight {
+        justify-content: flex-start;
+        padding: 12px 5px;
+        border-right: 0;
+        border-bottom: 1px solid #303030;
+    }
+
+    .gaming-highlight:last-child {
+        border-bottom: 0;
+    }
+
+    .gaming-section {
+        padding: 32px 0;
+    }
+
+    .gaming-intro-grid,
+    .gaming-switch-grid {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .gaming-intro-image {
+        height: 230px;
+    }
+
+    .gaming-intro-text h2,
+    .gaming-switch-text h2 {
+        font-size: 29px;
+    }
+
+    .gaming-prices {
+        padding: 32px 0;
+    }
+
+    .gaming-section-heading {
+        margin-bottom: 18px;
+    }
+
+    .gaming-price-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .gaming-price-card {
+        padding: 20px;
+    }
+
+    .gaming-price {
+        font-size: 32px;
+    }
+
+    .gaming-photo-banner {
+        height: 190px;
+    }
+
+    .gaming-switch-images {
+        min-height: 250px;
+    }
+
+    .gaming-switch-main {
+        width: 88%;
+        height: 220px;
+    }
+
+    .gaming-switch-detail {
+        width: 40%;
+        height: 115px;
+    }
+
+    .gaming-final-photo {
+        height: 200px;
+    }
+
+    .gaming-conditions-grid {
+        grid-template-columns: 1fr;
+        gap: 13px;
+    }
+}
+
+@media (max-width: 380px) {
+    .gaming-hero h1 {
+        font-size: 34px;
+    }
+
+    .gaming-hero-bottom {
+        gap: 15px;
+    }
+
+    .gaming-button {
+        padding: 11px 13px;
+        font-size: 11px;
+    }
+}
+
+/* =========================================
+   BANDEAUX GRAPHIQUES SANS PHOTOS
+========================================= */
+
+.gaming-photo-banner,
+.gaming-final-photo {
+    position: relative;
+    height: 125px;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 85% 50%, rgba(170, 15, 25, .22), transparent 45%),
+        linear-gradient(110deg, #191919 0%, #111 55%, #260b0e 100%);
+    border-top: 1px solid #302020;
+    border-bottom: 1px solid #302020;
+}
+
+.gaming-photo-banner > img,
+.gaming-final-photo > img {
+    display: none;
+}
+
+.gaming-photo-overlay,
+.gaming-final-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 15px 7%;
+    text-align: left;
+    background: transparent;
+}
+
+.gaming-photo-overlay > span,
+.gaming-final-overlay > span {
+    color: #d9b45b;
+    font-size: 9px;
+    letter-spacing: 2px;
+    font-weight: 900;
+}
+
+.gaming-photo-overlay h2,
+.gaming-final-overlay h2 {
+    margin: 3px 0;
+    color: #fff;
+    font-size: clamp(25px, 3vw, 36px);
+    line-height: 1;
+    font-weight: 900;
+}
+
+.gaming-photo-overlay h2 strong,
+.gaming-final-overlay h2 span {
+    color: #d71920;
+}
+
+.gaming-final-overlay p {
+    margin: 3px 0 0;
+    color: #aaa;
+    font-size: 11px;
+}
+
+@media (max-width: 650px) {
+    .gaming-photo-banner,
+    .gaming-final-photo {
+        height: 110px;
+    }
+
+    .gaming-photo-overlay,
+    .gaming-final-overlay {
+        padding-left: 5%;
+    }
+}
+/* Suppression des deux bandeaux photo */
+.gaming-photo-banner,
+.gaming-final-photo {
+    display: none !important;
+}
+
+
+/* =========================================
+   AJUSTEMENT DES ESPACEMENTS
+========================================= */
+
+/* Tarifs */
+.gaming-prices {
+    padding: 55px 0 50px;
+}
+
+.gaming-section-heading {
+    margin-bottom: 30px;
+}
+
+.gaming-price-grid {
+    gap: 22px;
+}
+
+.gaming-price-card {
+    padding: 26px 25px;
+}
+
+.gaming-payment-notice {
+    margin-top: 22px;
+}
+
+/* Espace Nintendo */
+.gaming-switch {
+    padding: 55px 0 60px;
+}
+
+.gaming-switch-grid {
+    gap: 55px;
+}
+
+.gaming-switch-text h2 {
+    margin-bottom: 18px;
+}
+
+.gaming-switch-text p {
+    margin-bottom: 16px;
+    line-height: 1.8;
+}
+
+.gaming-switch-images {
+    min-height: 330px;
+}
+
+.gaming-switch-main {
+    height: 290px;
+}
+
+/* Conditions */
+.gaming-conditions {
+    padding: 25px 0;
+}
+
+.gaming-conditions-grid {
+    gap: 30px;
+}
+
+/* =========================================
+   FOOTER CENTRÉ
+========================================= */
+
+.gaming-page .site-footer {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 22px 15px;
+    text-align: center;
+    background: #101010;
+    border-top: 1px solid #292929;
+}
+
+.gaming-page .site-footer .footer-legal {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    text-align: center;
+}
+
+.gaming-page .site-footer p {
+    width: 100%;
+    margin: 0;
+    text-align: center;
+    color: #999;
+    font-size: 12px;
+}
+
+.gaming-page .site-footer strong {
+    color: #d9b45b;
+}
+
+/* Mobile */
+@media (max-width: 650px) {
+    .gaming-prices,
+    .gaming-switch {
+        padding: 35px 0;
+    }
+
+    .gaming-switch-grid {
+        gap: 25px;
+    }
+
+    .gaming-switch-images {
+        min-height: 250px;
+    }
+
+    .gaming-switch-main {
+        height: 220px;
+    }
+
+    .gaming-conditions-grid {
+        gap: 18px;
+    }
+}
+
+/* =========================================
+   EFFETS FLUIDES AU SURVOL
+   Vesubia Gaming Room
+========================================= */
+
+/* Transitions douces */
+.gaming-price-card,
+.gaming-button,
+.gaming-highlight,
+.gaming-intro-image img,
+.gaming-switch-main,
+.gaming-switch-detail,
+.gaming-game-tag,
+.gaming-age {
+    transition:
+        transform .3s ease,
+        box-shadow .3s ease,
+        border-color .3s ease,
+        background-color .3s ease,
+        filter .3s ease;
+}
+
+/* Cartes de tarifs */
+.gaming-price-card:hover {
+    transform: translateY(-5px);
+    border-color: #d71920;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, .3);
+}
+
+/* Boutons */
+.gaming-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 20px rgba(215, 25, 32, .3);
+    background-color: #ed252c;
+}
+
+/* Photos de présentation */
+.gaming-intro-image {
+    overflow: hidden;
+}
+
+.gaming-intro-image img:hover {
+    transform: scale(1.045);
+    filter: brightness(1.08);
+}
+
+/* Photos Nintendo */
+.gaming-switch-main:hover,
+.gaming-switch-detail:hover {
+    transform: scale(1.035);
+    filter: brightness(1.1);
+}
+
+/* Informations rapides */
+.gaming-highlight:hover {
+    background: rgba(255, 255, 255, .035);
+    transform: translateX(4px);
+}
+
+.gaming-highlight:hover > i {
+    color: #ed252c;
+}
+
+/* Jeux */
+.gaming-game-tag:hover {
+    border-color: #d71920;
+    background: rgba(215, 25, 32, .12);
+    transform: translateY(-3px);
+}
+
+/* Badge âge */
+.gaming-age:hover {
+    border-color: #d9b45b;
+    background: rgba(217, 180, 91, .16);
+}
+
+/* Respect des préférences de réduction des animations */
+@media (prefers-reduced-motion: reduce) {
+    .gaming-page *,
+    .gaming-page *::before,
+    .gaming-page *::after {
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+    }
+}
+/* =========================================
+   ANIMATIONS FLUIDES - GAMING ROOM
+========================================= */
+
+/* Photos */
+.gaming-intro-image img,
+.gaming-switch-images img {
+    transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+}
+
+/* Zoom très léger et progressif */
+.gaming-intro-image:hover img,
+.gaming-switch-images img:hover {
+    transform: scale(1.025);
+}
+
+/* Cartes de tarifs */
+.gaming-price-card {
+    transition:
+        transform 600ms cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 600ms ease,
+        border-color 600ms ease;
+}
+
+/* Bouton */
+.gaming-button {
+    transition:
+        transform 450ms cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 450ms ease;
+}
+
+/* Désactivation des animations si nécessaire */
+@media (prefers-reduced-motion: reduce) {
+    .gaming-intro-image img,
+    .gaming-switch-images img,
+    .gaming-price-card,
+    .gaming-button {
+        transition: none;
+    }
+}
+/* ==========================================
+   GAMING ROOM — OPTIMISATION MOBILE
+========================================== */
+
+@media (max-width: 650px) {
+
+    /* HERO */
+    .gaming-hero {
+        min-height: 0;
+        height: auto;
+        padding: 45px 0 48px;
+        align-items: center;
+    }
+
+    .gaming-hero-content {
+        width: 90%;
+        margin: 0 auto;
+        padding: 0;
+    }
+
+    .gaming-eyebrow {
+        font-size: 9px;
+        letter-spacing: 1.5px;
+        margin-bottom: 13px;
+    }
+
+    .gaming-hero h1 {
+        font-size: clamp(34px, 9vw, 40px);
+        line-height: 1.06;
+        letter-spacing: -1px;
+        margin-bottom: 16px;
+    }
+
+    .gaming-hero p {
+        font-size: 13px;
+        line-height: 1.6;
+        margin-bottom: 20px;
+    }
+
+    /* PRIX ET BOUTON */
+    .gaming-hero-bottom {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 13px;
+    }
+
+    .gaming-hero-price {
+        margin: 0;
+    }
+
+    .gaming-hero-price strong {
+        font-size: 35px;
+    }
+
+    .gaming-button {
+        padding: 12px 17px;
+        font-size: 12px;
+    }
+
+    /* INFORMATIONS TARIFAIRES */
+    .gaming-highlights-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0;
+    }
+
+    .gaming-highlight {
+        min-width: 0;
+        min-height: 105px;
+        padding: 15px 9px;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        gap: 8px;
+        border-right: 1px solid #303030;
+        border-bottom: 0;
+    }
+
+    .gaming-highlight:last-child {
+        border-right: 0;
+    }
+
+    .gaming-highlight > i {
+        font-size: 18px;
+    }
+
+    .gaming-highlight strong {
+        font-size: 11px;
+    }
+
+    .gaming-highlight small {
+        font-size: 9px;
+        line-height: 1.4;
+    }
+}

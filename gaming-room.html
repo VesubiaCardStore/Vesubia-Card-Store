@@ -1,0 +1,647 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Gaming Room | Vesubia Card Store</title>
+    <meta name="description" content="Découvrez la Gaming Room de Vesubia Card Store : jeux vidéo, Nintendo Switch, Mario et Pokémon. Accès dès 3 € de l'heure.">
+
+    <link rel="icon" type="image/png" href="images/logo/logop.png">
+
+    <!-- STYLES DU SITE -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/buttons.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/palette.css">
+    <link rel="stylesheet" href="css/effects.css">
+
+    <!-- STYLE GAMING ROOM -->
+    <link rel="stylesheet" href="css/gaming-room.css">
+
+    <!-- HEADER -->
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="cookies.css">
+
+    <!-- ICONES -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- POLICE -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <script src="js/theme.js" defer></script>
+    <script src="js/main.js" defer></script>
+</head>
+
+<body class="gaming-page">
+
+<!-- HEADER -->
+
+<header class="site-header">
+
+    <a href="index.html" class="brand">
+        <img src="images/logo/logom.png" alt="Logo Vesubia Card Store">
+        <span class="brand-name">
+            <strong>VESUBIA</strong>
+            <small>CARD STORE</small>
+        </span>
+    </a>
+
+    <button class="menu-toggle"
+            id="menu-toggle"
+            type="button"
+            aria-label="Ouvrir le menu"
+            aria-expanded="false"
+            aria-controls="main-nav">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <nav class="main-nav" id="main-nav">
+
+        <a href="index.html">
+            <i class="fa-solid fa-house"></i> Accueil
+        </a>
+
+        <a href="boutique.html">
+            <i class="fa-solid fa-cart-shopping"></i> Boutique
+        </a>
+
+        <a href="cartes-rares.html">
+            <i class="fa-regular fa-gem"></i> Cartes rares
+        </a>
+<a href="gaming-room.html" class="active">
+    <i class="fa-solid fa-gamepad"></i> Gaming Room
+</a>
+        <a href="histoire.html">
+            <i class="fa-solid fa-book-open"></i> Notre histoire
+        </a>
+
+        <a href="contact.html">
+            <i class="fa-regular fa-envelope"></i> Contact
+        </a>
+
+    </nav>
+
+    <div class="header-actions">
+        <a href="favoris.html" class="header-favorite" aria-label="Favoris">
+            <i class="fa-regular fa-heart"></i>
+        </a>
+    </div>
+
+</header>
+
+
+<main>
+
+    <!-- HERO -->
+
+    <section class="gaming-hero">
+
+        <div class="gaming-hero-image"></div>
+
+        <div class="gaming-container gaming-hero-content">
+
+            <span class="gaming-eyebrow">
+                L'EXPÉRIENCE GAMING VESUBIA
+            </span>
+
+            <h1>
+                ENTREZ DANS<br>
+                L'UNIVERS <span>GAMING.</span>
+            </h1>
+
+            <p>
+                Jouez, partagez et profitez d'un espace
+                entièrement dédié aux jeux vidéo.
+                Retrouvez la Gaming Room de Vesubia
+                et venez vivre votre prochaine partie !
+            </p>
+
+            <div class="gaming-hero-bottom">
+
+                <div class="gaming-hero-price">
+                    <strong>3 €</strong>
+                    <span>par heure</span>
+                </div>
+
+                <a href="#tarifs" class="gaming-button">
+                    Découvrir les tarifs
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="gaming-hero-indicator">
+            <span></span>
+            GAMING ROOM VESUBIA
+        </div>
+
+    </section>
+
+
+    <!-- BANDEAU INFORMATIONS -->
+
+    <section class="gaming-highlights">
+
+        <div class="gaming-container gaming-highlights-grid">
+
+            <div class="gaming-highlight">
+                <i class="fa-solid fa-clock"></i>
+                <div>
+                    <strong>3 € / heure</strong>
+                    <small>Entrée à l'heure</small>
+                </div>
+            </div>
+
+            <div class="gaming-highlight">
+                <i class="fa-solid fa-ticket"></i>
+                <div>
+                    <strong>15 €</strong>
+                    <small>Gaming Pass · 10 séances</small>
+                </div>
+            </div>
+
+            <div class="gaming-highlight">
+                <i class="fa-solid fa-gamepad"></i>
+                <div>
+                    <strong>Nintendo Switch</strong>
+                    <small>Accessible dès 6 ans</small>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PRESENTATION -->
+
+    <section class="gaming-intro gaming-section">
+
+        <div class="gaming-container gaming-intro-grid">
+
+            <div class="gaming-intro-image">
+                <img
+                    src="images/gaming/gamingroom2.jpg"
+                    alt="Vue de la Gaming Room Vesubia"
+                    loading="lazy">
+                <span class="gaming-image-caption">
+                    <i class="fa-solid fa-gamepad"></i>
+                    VOTRE ESPACE DE JEU
+                </span>
+            </div>
+
+            <div class="gaming-intro-text">
+
+                <span class="gaming-eyebrow">
+                    BIENVENUE CHEZ VESUBIA
+                </span>
+
+                <h2>
+                    BIEN PLUS QU'UNE<br>
+                    SIMPLE <span>SALLE DE JEU.</span>
+                </h2>
+
+                <p>
+                    Envie de changer d'air, de jouer entre amis
+                    ou simplement de profiter d'un moment gaming ?
+                    Notre espace vous accueille dans une ambiance
+                    conviviale et immersive.
+                </p>
+
+                <p>
+                    Installez-vous, prenez les manettes et profitez
+                    pleinement de votre session de jeu.
+                </p>
+
+                <div class="gaming-intro-feature">
+                    <i class="fa-solid fa-bolt"></i>
+                    <span>Une expérience gaming à découvrir chez Vesubia.</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- TARIFS -->
+
+    <section class="gaming-prices gaming-section" id="tarifs">
+
+        <div class="gaming-container">
+
+            <div class="gaming-section-heading">
+
+                <span class="gaming-eyebrow">
+                    NOS FORMULES
+                </span>
+
+                <h2>
+                    À CHACUN SON <span>RYTHME.</span>
+                </h2>
+
+                <p>
+                    Choisissez la formule qui vous correspond
+                    et profitez de votre espace gaming.
+                </p>
+
+            </div>
+
+
+            <div class="gaming-price-grid">
+
+                <!-- ENTREE A L'HEURE -->
+
+                <article class="gaming-price-card">
+
+                    <div class="gaming-price-icon">
+                        <i class="fa-solid fa-clock"></i>
+                    </div>
+
+                    <span class="gaming-card-label">
+                        ACCÈS CLASSIQUE
+                    </span>
+
+                    <h3>Entrée à l'heure</h3>
+
+                    <div class="gaming-price">
+                        3 € <small>/ heure</small>
+                    </div>
+
+                    <p>
+                        Profitez librement de votre session
+                        de jeu dans notre espace gaming.
+                    </p>
+
+                    <div class="gaming-card-separator"></div>
+
+                    <div class="gaming-price-detail">
+                        <i class="fa-solid fa-check"></i>
+                        Accès non accompagné dès 12 ans
+                    </div>
+
+                </article>
+
+
+                <!-- GAMING PASS -->
+
+                <article class="gaming-price-card gaming-price-featured">
+
+                    <span class="gaming-pass-label">
+                        LE BON PLAN
+                    </span>
+
+                    <div class="gaming-price-icon">
+                        <i class="fa-solid fa-ticket"></i>
+                    </div>
+
+                    <span class="gaming-card-label">
+                        FORMULE AVANTAGEUSE
+                    </span>
+
+                    <h3>Gaming Pass</h3>
+
+                    <div class="gaming-price">
+                        15 € <small>/ pass</small>
+                    </div>
+
+                    <p>
+                        Profitez de 10 séances d'une heure
+                        pour prolonger le plaisir du jeu.
+                    </p>
+
+                    <div class="gaming-card-separator"></div>
+
+                    <div class="gaming-price-detail">
+                        <i class="fa-solid fa-check"></i>
+                        10 séances d'une heure
+                    </div>
+
+                    <div class="gaming-price-detail">
+                        <i class="fa-solid fa-check"></i>
+                        Seulement 1,50 € la séance
+                    </div>
+
+                </article>
+
+            </div>
+
+
+            <!-- PAIEMENT EN BOUTIQUE -->
+
+            <div class="gaming-payment-notice">
+
+                <i class="fa-solid fa-store"></i>
+
+                <div>
+                    <strong>PAIEMENT UNIQUEMENT EN BOUTIQUE</strong>
+                    <p>
+                        Tous les paiements s'effectuent exclusivement
+                        directement en boutique. Aucun paiement en ligne
+                        n'est proposé.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PHOTO IMMERSIVE -->
+
+    <section class="gaming-photo-banner">
+
+        <img
+            src="images/gaming/noel.png"
+            alt="Ambiance de la Gaming Room"
+            loading="lazy">
+
+        <div class="gaming-photo-overlay">
+
+            <span>READY PLAYER ONE ?</span>
+
+            <h2>
+                À VOUS DE<br>
+                <strong>JOUER.</strong>
+            </h2>
+
+        </div>
+
+    </section>
+
+
+    <!-- NINTENDO SWITCH -->
+
+    <section class="gaming-switch gaming-section">
+
+        <div class="gaming-container gaming-switch-grid">
+
+            <div class="gaming-switch-text">
+
+                <span class="gaming-eyebrow">
+                    UN ESPACE POUR TOUS
+                </span>
+
+                <h2>
+                    PLACE À<br>
+                    <span>NINTENDO.</span>
+                </h2>
+
+                <p>
+                    Retrouvez également notre espace Nintendo Switch
+                    et profitez de vos jeux préférés sur grand écran.
+                </p>
+
+                <p>
+                    Mario, Pokémon et bien d'autres univers vous attendent
+                    pour partager de bons moments en famille ou entre amis.
+                </p>
+
+                <div class="gaming-games">
+
+                    <span>SUPER MARIO</span>
+                    <span>POKÉMON</span>
+                    <span>ET BIEN D'AUTRES</span>
+
+                </div>
+
+                <div class="gaming-age">
+                    <i class="fa-solid fa-child"></i>
+                    <div>
+                        <strong>Accessible dès 6 ans</strong>
+                        <small>Espace Nintendo Switch</small>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <div class="gaming-switch-images">
+
+                <img
+                    class="gaming-switch-main"
+                    src="images/gaming/gamingroom.jpg"
+                    alt="Espace Nintendo Switch"
+                    loading="lazy">
+
+                <img
+                    class="gaming-switch-detail"
+                    src="images/gaming/gamingroom5.jpg"
+                    alt="Installation gaming"
+                    loading="lazy">
+
+                <div class="gaming-switch-decoration">
+                    <i class="fa-solid fa-gamepad"></i>
+                    <span>LET'S PLAY</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- DERNIERE PHOTO -->
+
+    <section class="gaming-final-photo">
+
+        <img
+            src="images/gaming/noel.png"
+            alt="Découvrez la Gaming Room Vesubia"
+            loading="lazy">
+
+        <div class="gaming-final-overlay">
+
+            <span>VESUBIA CARD STORE</span>
+
+            <h2>
+                GAME ON<span>.</span>
+            </h2>
+
+            <p>
+                Votre prochaine partie commence ici.
+            </p>
+
+            <a href="#tarifs" class="gaming-button">
+                Voir les tarifs
+                <i class="fa-solid fa-arrow-up"></i>
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- CONDITIONS -->
+
+    <section class="gaming-conditions">
+
+        <div class="gaming-container gaming-conditions-grid">
+
+            <div>
+                <i class="fa-solid fa-user-shield"></i>
+                <div>
+                    <strong>Gaming Room</strong>
+                    <p>Accès non accompagné à partir de 12 ans.</p>
+                </div>
+            </div>
+
+            <div>
+                <i class="fa-solid fa-gamepad"></i>
+                <div>
+                    <strong>Nintendo Switch</strong>
+                    <p>Âge minimum : 6 ans.</p>
+                </div>
+            </div>
+
+            <div>
+                <i class="fa-solid fa-store"></i>
+                <div>
+                    <strong>Paiements</strong>
+                    <p>Uniquement en boutique.</p>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer class="site-footer">
+
+    <div class="footer-legal">
+        <a href="cgu.html">Conditions d'utilisation</a>
+    </div>
+
+    <p id="admin-secret-trigger">
+        © 2026 <strong>VESUBIA CARD STORE</strong> — Tous droits réservés.
+    </p>
+
+</footer>
+
+
+<!-- MENU MOBILE -->
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    const menuButton = document.getElementById("menu-toggle");
+    const menu = document.getElementById("main-nav");
+
+    if (!menuButton || !menu) return;
+
+    function closeMenu() {
+        menu.classList.remove("is-open");
+        menuButton.classList.remove("active");
+        menuButton.setAttribute("aria-expanded", "false");
+        menuButton.setAttribute("aria-label", "Ouvrir le menu");
+    }
+
+    menuButton.addEventListener("click", () => {
+
+        const isOpen = menu.classList.toggle("is-open");
+
+        menuButton.classList.toggle("active", isOpen);
+        menuButton.setAttribute("aria-expanded", isOpen);
+
+        menuButton.setAttribute(
+            "aria-label",
+            isOpen ? "Fermer le menu" : "Ouvrir le menu"
+        );
+
+    });
+
+    menu.querySelectorAll("a").forEach(link => {
+        link.addEventListener("click", closeMenu);
+    });
+
+    document.addEventListener("click", event => {
+        if (
+            !menu.contains(event.target) &&
+            !menuButton.contains(event.target)
+        ) {
+            closeMenu();
+        }
+    });
+
+    document.addEventListener("keydown", event => {
+        if (event.key === "Escape") closeMenu();
+    });
+
+});
+</script>
+
+
+<!-- COOKIES -->
+
+<div id="cookie-container"></div>
+
+<script>
+fetch("cookies.html")
+    .then(response => response.text())
+    .then(html => {
+
+        document.getElementById("cookie-container").innerHTML = html;
+
+        const script = document.createElement("script");
+        script.src = "cookies.js";
+
+        document.body.appendChild(script);
+
+    })
+    .catch(error => console.error("Erreur cookies :", error));
+</script>
+
+
+<!-- ACCES ADMIN SECRET -->
+
+<script>
+(() => {
+
+    const trigger = document.getElementById("admin-secret-trigger");
+
+    if (!trigger) return;
+
+    let clicks = 0;
+    let timer;
+
+    trigger.style.cursor = "default";
+
+    trigger.addEventListener("click", event => {
+
+        event.preventDefault();
+        clicks++;
+
+        clearTimeout(timer);
+
+        if (clicks === 5) {
+            window.location.href = "admin/dashboard.html";
+            return;
+        }
+
+        timer = setTimeout(() => {
+            clicks = 0;
+        }, 4000);
+
+    });
+
+})();
+</script>
+
+</body>
+</html>
