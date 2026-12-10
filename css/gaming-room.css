@@ -1278,3 +1278,50 @@
         line-height: 1.4;
     }
 }
+
+/* =========================================
+   GAMING ROOM — BANDEAU INFORMATIONS
+========================================= */
+
+/* ORDINATEUR */
+.gaming-highlight {
+    padding: 10px 12px !important;
+    gap: 14px;
+}
+
+.gaming-highlight > i {
+    font-size: 23px !important;
+}
+
+.gaming-highlight strong {
+    font-size: 17px !important;
+    font-weight: 800;
+}
+
+.gaming-highlight small {
+    font-size: 12px !important;
+    margin-top: 4px;
+}
+
+/* MOBILE */
+@media (max-width: 650px) {
+    .gaming-highlight {
+        min-height: 78px !important;
+        padding: 9px 7px !important;
+        gap: 7px;
+    }
+
+    .gaming-highlight > i {
+        font-size: 19px !important;
+    }
+
+    .gaming-highlight strong {
+        font-size: 12px !important;
+        line-height: 1.3;
+    }
+
+    .gaming-highlight small {
+        font-size: 10px !important;
+        line-height: 1.4;
+    }
+}
