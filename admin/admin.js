@@ -1,4 +1,3 @@
-
 // ==========================================
 // VESUBIA CARD STORE — ADMINISTRATION
 // ==========================================
@@ -29,6 +28,7 @@
 
     let currentUser = null;
     let processedImageFile = null;
+    let sourceImageFile = null;
     let originalPreviewUrl = null;
     let previewUrl = null;
     let isProcessingImage = false;
@@ -69,6 +69,7 @@
         imagePreview?.replaceChildren();
 
         processedImageFile = null;
+        sourceImageFile = null;
     }
 
     function showLogin(message = "", isError = false) {
@@ -344,29 +345,21 @@
         setMessage(formMessage, "Préparation de la photo...");
 
         try {
+            sourceImageFile = file;
             processedImageFile = file;
 
             const bitmap = await createImageBitmap(file);
 
             try {
-                const maxPreviewSize = 1200;
-
+                const maxSize = 2400;
                 const scale = Math.min(
                     1,
-                    maxPreviewSize / Math.max(bitmap.width, bitmap.height)
+                    maxSize / Math.max(bitmap.width, bitmap.height)
                 );
 
                 const canvas = document.createElement("canvas");
-
-                canvas.width = Math.max(
-                    1,
-                    Math.round(bitmap.width * scale)
-                );
-
-                canvas.height = Math.max(
-                    1,
-                    Math.round(bitmap.height * scale)
-                );
+                canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+                canvas.height = Math.max(1, Math.round(bitmap.height * scale));
 
                 const context = canvas.getContext("2d");
 
@@ -382,23 +375,15 @@
                     canvas.height
                 );
 
-                const previewBlob = await new Promise((resolve, reject) => {
-                    canvas.toBlob((blob) => {
-                        if (blob) {
-                            resolve(blob);
-                        } else {
-                            reject(
-                                new Error("Création de l'aperçu impossible.")
-                            );
-                        }
-                    }, "image/jpeg", 0.85);
+                const blob = await new Promise((resolve, reject) => {
+                    canvas.toBlob((result) => {
+                        if (result) resolve(result);
+                        else reject(new Error("Impossible de lire cette image."));
+                    }, "image/jpeg", 0.94);
                 });
 
-                canvas.width = 0;
-                canvas.height = 0;
-
                 const previewFile = new File(
-                    [previewBlob],
+                    [blob],
                     "vesubia-preview.jpg",
                     { type: "image/jpeg" }
                 );
@@ -444,6 +429,110 @@
                 true
             );
         }
+    });    // ==========================================
+    // NUMÉRISATION ET AMÉLIORATION DE LA PHOTO
+    // ==========================================
+
+    async function enhanceCardImage(file, quality) {
+        const profiles = {
+            natural:  { brightness: 1.00, contrast: 1.02, saturation: 1.02 },
+            balanced: { brightness: 1.02, contrast: 1.07, saturation: 1.07 },
+            premium:  { brightness: 1.035, contrast: 1.11, saturation: 1.12 }
+        };
+
+        const profile = profiles[quality] || profiles.balanced;
+        const bitmap = await createImageBitmap(file);
+
+        try {
+            const canvas = document.createElement("canvas");
+            const maxSize = 2000;
+            const scale = Math.min(1, maxSize / Math.max(bitmap.width, bitmap.height));
+            canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+            canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+
+            const context = canvas.getContext("2d");
+            if (!context) throw new Error("Impossible de préparer l'amélioration.");
+
+            context.filter = `brightness(${profile.brightness}) contrast(${profile.contrast}) saturate(${profile.saturation})`;
+            context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+            context.filter = "none";
+
+            const blob = await new Promise((resolve, reject) => {
+                canvas.toBlob(result => {
+                    if (result) resolve(result);
+                    else reject(new Error("Impossible d'exporter la photo améliorée."));
+                }, "image/jpeg", 0.96);
+            });
+
+            canvas.width = 0;
+            canvas.height = 0;
+
+            return new File([blob], "vesubia-card-final.jpg", {
+                type: "image/jpeg",
+                lastModified: Date.now()
+            });
+        } finally {
+            bitmap.close();
+        }
+    }
+
+    async function renderFinalPreview(file) {
+        if (previewUrl) URL.revokeObjectURL(previewUrl);
+        previewUrl = URL.createObjectURL(file);
+        if (imagePreview) {
+            imagePreview.replaceChildren(
+                createPreviewImage(previewUrl, "Photo finale améliorée")
+            );
+        }
+    }
+
+    scanCardButton?.addEventListener("click", async () => {
+        if (isProcessingImage) return;
+
+        const file = sourceImageFile || imageInput?.files?.[0];
+        if (!file) {
+            setMessage(formMessage, "Ajoute ou prends d'abord une photo.", true);
+            return;
+        }
+
+        isProcessingImage = true;
+        scanCardButton.disabled = true;
+        const originalLabel = scanCardButton.textContent;
+        scanCardButton.textContent = "Traitement en cours...";
+
+        try {
+            setMessage(formMessage, "Détection des contours et redressement de la carte...");
+
+            let rectifiedFile = file;
+            const alreadyRectified = file.name === "vesubia-scan.jpg";
+
+            if (!alreadyRectified) {
+                if (typeof window.scanPokemonCard !== "function") {
+                    throw new Error("Le moteur V7 est absent. Vérifie que card-scanner.js est chargé.");
+                }
+                rectifiedFile = await window.scanPokemonCard(file);
+            }
+
+            setMessage(formMessage, "Amélioration de la luminosité, du contraste et des couleurs...");
+            const quality = document.getElementById("scan-quality")?.value || "balanced";
+            const finalFile = await enhanceCardImage(rectifiedFile, quality);
+
+            processedImageFile = finalFile;
+            await renderFinalPreview(finalFile);
+
+            const transfer = new DataTransfer();
+            transfer.items.add(finalFile);
+            imageInput.files = transfer.files;
+
+            setMessage(formMessage, "Carte redressée et améliorée ! Tu peux vérifier l'aperçu puis publier.");
+        } catch (error) {
+            console.error("Vesubia Digital Scan :", error);
+            setMessage(formMessage, error.message || "Une erreur est survenue pendant le traitement.", true);
+        } finally {
+            isProcessingImage = false;
+            scanCardButton.disabled = false;
+            scanCardButton.textContent = originalLabel;
+        }
     });
 
     // ==========================================
@@ -463,11 +552,7 @@
         if (!productForm.reportValidity()) return;
 
         if (!processedImageFile) {
-            setMessage(
-                formMessage,
-                "Ajoute d'abord une photo.",
-                true
-            );
+            setMessage(formMessage, "Ajoute d'abord une photo.", true);
             return;
         }
 
@@ -497,7 +582,6 @@
                 currentUser.id + "/" +
                 crypto.randomUUID() + "." + extension;
 
-            // ENVOI DE L'IMAGE DANS SUPABASE STORAGE
             const { error: uploadError } = await supabaseClient.storage
                 .from("product-images")
                 .upload(uploadedImagePath, imageFile, {
@@ -512,50 +596,35 @@
                 .getPublicUrl(uploadedImagePath);
 
             if (!imageData?.publicUrl) {
-                throw new Error(
-                    "Impossible de récupérer l'adresse de l'image."
-                );
+                throw new Error("Impossible de récupérer l'adresse de l'image.");
             }
 
-            // INFORMATIONS DU PRODUIT
             const product = {
                 name: document.getElementById("product-name").value.trim(),
                 description: document.getElementById("product-description").value.trim(),
                 price: Number(document.getElementById("product-price").value),
                 stock: Number(document.getElementById("product-stock").value),
                 category: document.getElementById("product-category").value,
-
-                // NOUVEAU : ÉTAT DU PRODUIT
                 condition: document.getElementById("product-condition").value,
-
                 image_url: imageData.publicUrl,
                 featured: document.getElementById("product-featured").checked
             };
 
-            // ENREGISTREMENT DU PRODUIT
             const { error: insertError } = await supabaseClient
                 .from("products")
                 .insert(product);
 
             if (insertError) throw insertError;
 
-            setMessage(
-                formMessage,
-                "Produit publié avec succès !"
-            );
+            setMessage(formMessage, "Produit publié avec succès !");
 
             productForm.reset();
-
-            if (imageInput) {
-                imageInput.value = "";
-            }
-
+            if (imageInput) imageInput.value = "";
             clearImagePreview();
 
         } catch (error) {
             console.error("Erreur de publication :", error);
 
-            // SUPPRESSION DE L'IMAGE SI LA PUBLICATION ÉCHOUE
             if (uploadedImagePath) {
                 const { error: removeError } = await supabaseClient.storage
                     .from("product-images")
