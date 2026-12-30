@@ -1,4 +1,3 @@
-
 /* ==========================================
    VESUBIA CARD STORE
    AUTO CAMERA SCANNER
@@ -239,8 +238,7 @@
                         ) {
                             continue;
                         }
-
-                        const points = [];
+                                                const points = [];
 
                         for (let j = 0; j < 4; j++) {
 
@@ -493,10 +491,10 @@
     }
 
     // ==========================================
-    // ATTENDRE LE MOTEUR V7
+    // ATTENDRE LE MOTEUR DE NUMÉRISATION
     // ==========================================
 
-    async function waitForV7() {
+    async function waitForScannerEngine() {
 
         const start = Date.now();
 
@@ -513,12 +511,11 @@
             typeof window.scanPokemonCard !== "function"
         ) {
             throw new Error(
-                "Le moteur V7 est introuvable. Vérifiez le chargement de card-scanner.js."
+                "Le moteur de numérisation est introuvable. Vérifiez le chargement de card-scanner.js."
             );
         }
     }
-
-    // ==========================================
+        // ==========================================
     // CAPTURE AUTOMATIQUE
     // ==========================================
 
@@ -539,8 +536,8 @@
 
         try {
 
-            // Attendre que le moteur V7 soit disponible
-            await waitForV7();
+            // Attendre que le moteur de numérisation soit disponible
+            await waitForScannerEngine();
 
             const canvas = document.createElement("canvas");
 
@@ -584,7 +581,7 @@
             status.textContent =
                 "Traitement et correction de la carte...";
 
-            // Traitement par le moteur V7
+            // Traitement par le moteur de numérisation
             const processedFile =
                 await window.scanPokemonCard(originalFile);
 
@@ -593,16 +590,18 @@
                 !(processedFile instanceof Blob)
             ) {
                 throw new Error(
-                    "Le moteur V7 n'a pas renvoyé une image valide."
+                    "Le moteur de numérisation n'a pas renvoyé une image valide."
                 );
             }
 
+            const outputType = processedFile.type || "image/png";
+            const extension = outputType === "image/png" ? "png" :
+                outputType === "image/webp" ? "webp" : "jpg";
+
             const finalFile = new File(
                 [processedFile],
-                "vesubia-carte-traitee.jpg",
-                {
-                    type: processedFile.type || "image/jpeg"
-                }
+                `vesubia-carte-traitee.${extension}`,
+                { type: outputType }
             );
 
             // Transférer l'image au formulaire produit

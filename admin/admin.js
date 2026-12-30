@@ -29,6 +29,7 @@
     let currentUser = null;
     let processedImageFile = null;
     let sourceImageFile = null;
+    let currentImageIsRectified = false;
     let originalPreviewUrl = null;
     let previewUrl = null;
     let isProcessingImage = false;
@@ -70,6 +71,7 @@
 
         processedImageFile = null;
         sourceImageFile = null;
+        currentImageIsRectified = false;
     }
 
     function showLogin(message = "", isError = false) {
@@ -348,6 +350,10 @@
             sourceImageFile = file;
             processedImageFile = file;
 
+            // Une image issue du scanner automatique est déjà redressée.
+            currentImageIsRectified =
+                /^vesubia-(carte-traitee|card-final|scan)\./i.test(file.name);
+
             const bitmap = await createImageBitmap(file);
 
             try {
@@ -429,7 +435,9 @@
                 true
             );
         }
-    });    // ==========================================
+    });
+
+    // ==========================================
     // NUMÉRISATION ET AMÉLIORATION DE LA PHOTO
     // ==========================================
 
@@ -446,31 +454,46 @@
         try {
             const canvas = document.createElement("canvas");
             const maxSize = 2000;
-            const scale = Math.min(1, maxSize / Math.max(bitmap.width, bitmap.height));
+            const scale = Math.min(
+                1,
+                maxSize / Math.max(bitmap.width, bitmap.height)
+            );
+
             canvas.width = Math.max(1, Math.round(bitmap.width * scale));
             canvas.height = Math.max(1, Math.round(bitmap.height * scale));
 
             const context = canvas.getContext("2d");
-            if (!context) throw new Error("Impossible de préparer l'amélioration.");
 
-            context.filter = `brightness(${profile.brightness}) contrast(${profile.contrast}) saturate(${profile.saturation})`;
+            if (!context) {
+                throw new Error("Impossible de préparer l'amélioration.");
+            }
+
+            context.filter =
+                `brightness(${profile.brightness}) contrast(${profile.contrast}) saturate(${profile.saturation})`;
+
             context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
             context.filter = "none";
+
+            // Garder le PNG pour préserver la transparence des coins arrondis.
+            const keepTransparency = file.type === "image/png";
+            const outputType = keepTransparency ? "image/png" : "image/jpeg";
+            const extension = keepTransparency ? "png" : "jpg";
 
             const blob = await new Promise((resolve, reject) => {
                 canvas.toBlob(result => {
                     if (result) resolve(result);
                     else reject(new Error("Impossible d'exporter la photo améliorée."));
-                }, "image/jpeg", 0.96);
+                }, outputType, keepTransparency ? undefined : 0.96);
             });
 
             canvas.width = 0;
             canvas.height = 0;
 
-            return new File([blob], "vesubia-card-final.jpg", {
-                type: "image/jpeg",
+            return new File([blob], `vesubia-card-final.${extension}`, {
+                type: outputType,
                 lastModified: Date.now()
             });
+
         } finally {
             bitmap.close();
         }
@@ -478,7 +501,9 @@
 
     async function renderFinalPreview(file) {
         if (previewUrl) URL.revokeObjectURL(previewUrl);
+
         previewUrl = URL.createObjectURL(file);
+
         if (imagePreview) {
             imagePreview.replaceChildren(
                 createPreviewImage(previewUrl, "Photo finale améliorée")
@@ -490,6 +515,7 @@
         if (isProcessingImage) return;
 
         const file = sourceImageFile || imageInput?.files?.[0];
+
         if (!file) {
             setMessage(formMessage, "Ajoute ou prends d'abord une photo.", true);
             return;
@@ -497,37 +523,67 @@
 
         isProcessingImage = true;
         scanCardButton.disabled = true;
+
         const originalLabel = scanCardButton.textContent;
         scanCardButton.textContent = "Traitement en cours...";
 
         try {
-            setMessage(formMessage, "Détection des contours et redressement de la carte...");
+            setMessage(
+                formMessage,
+                "Détection des contours et redressement de la carte..."
+            );
 
             let rectifiedFile = file;
-            const alreadyRectified = file.name === "vesubia-scan.jpg";
 
+            const alreadyRectified =
+                currentImageIsRectified ||
+                /^vesubia-(carte-traitee|card-final|scan)\./i.test(file.name);
+
+            // Ne pas recadrer une deuxième fois une image déjà traitée.
             if (!alreadyRectified) {
                 if (typeof window.scanPokemonCard !== "function") {
-                    throw new Error("Le moteur V7 est absent. Vérifie que card-scanner.js est chargé.");
+                    throw new Error(
+                        "Le moteur de numérisation est absent. Vérifie que card-scanner.js est chargé."
+                    );
                 }
+
                 rectifiedFile = await window.scanPokemonCard(file);
             }
 
-            setMessage(formMessage, "Amélioration de la luminosité, du contraste et des couleurs...");
-            const quality = document.getElementById("scan-quality")?.value || "balanced";
+            setMessage(
+                formMessage,
+                "Amélioration de la luminosité, du contraste et des couleurs..."
+            );
+
+            const quality =
+                document.getElementById("scan-quality")?.value || "balanced";
+
             const finalFile = await enhanceCardImage(rectifiedFile, quality);
 
             processedImageFile = finalFile;
+            sourceImageFile = finalFile;
+            currentImageIsRectified = true;
+
             await renderFinalPreview(finalFile);
 
             const transfer = new DataTransfer();
             transfer.items.add(finalFile);
             imageInput.files = transfer.files;
 
-            setMessage(formMessage, "Carte redressée et améliorée ! Tu peux vérifier l'aperçu puis publier.");
+            setMessage(
+                formMessage,
+                "Carte redressée et améliorée ! Tu peux vérifier l'aperçu puis publier."
+            );
+
         } catch (error) {
             console.error("Vesubia Digital Scan :", error);
-            setMessage(formMessage, error.message || "Une erreur est survenue pendant le traitement.", true);
+
+            setMessage(
+                formMessage,
+                error.message || "Une erreur est survenue pendant le traitement.",
+                true
+            );
+
         } finally {
             isProcessingImage = false;
             scanCardButton.disabled = false;
@@ -619,7 +675,9 @@
             setMessage(formMessage, "Produit publié avec succès !");
 
             productForm.reset();
+
             if (imageInput) imageInput.value = "";
+
             clearImagePreview();
 
         } catch (error) {
