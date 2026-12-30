@@ -1,4 +1,3 @@
-
 /* ADMINISTRATION VESUBIA */
 
 .admin-page {
@@ -33,7 +32,7 @@
 
 .admin-brand strong {
     display: block;
-    font-family: 'Playfair Display', serif;
+    font-family: "Playfair Display", serif;
     font-size: 22px;
     letter-spacing: 2px;
 }
@@ -65,7 +64,7 @@
 }
 
 .admin-welcome h1 {
-    font-family: 'Playfair Display', serif;
+    font-family: "Playfair Display", serif;
     font-size: clamp(32px, 5vw, 46px);
     margin: 12px 0;
 }
@@ -109,7 +108,7 @@
 }
 
 .admin-section-heading h2 {
-    font-family: 'Playfair Display', serif;
+    font-family: "Playfair Display", serif;
     font-size: 27px;
     margin: 10px 0 25px;
 }
@@ -144,10 +143,12 @@
 }
 
 .admin-empty {
-    padding: 45px 20px;
+    padding: 30px 20px;
+    color: #999;
     text-align: center;
-    border: 1px dashed rgba(255, 217, 40, .35);
-    border-radius: 10px;
+    background: #151518;
+    border: 1px dashed rgba(255, 217, 40, .2);
+    border-radius: 8px;
 }
 
 .admin-empty > span {
@@ -156,51 +157,7 @@
 }
 
 .admin-empty h3 {
-    font-family: 'Playfair Display', serif;
-}
-
-/* MOBILE */
-
-@media (max-width: 600px) {
-    .admin-header {
-        padding: 12px 4%;
-    }
-
-    .admin-brand img {
-        width: 43px;
-        height: 43px;
-    }
-
-    .admin-brand strong {
-        font-size: 18px;
-    }
-
-    .admin-back {
-        font-size: 11px;
-    }
-
-    .admin-container {
-        width: 92%;
-        padding: 40px 0;
-    }
-
-    .admin-stats {
-        grid-template-columns: 1fr;
-        gap: 12px;
-        margin: 30px 0 45px;
-    }
-
-    .admin-stat {
-        padding: 18px;
-    }
-
-    .admin-actions {
-        grid-template-columns: 1fr;
-    }
-
-    .admin-action-card {
-        padding: 20px;
-    }
+    font-family: "Playfair Display", serif;
 }
 
 /* FORMULAIRE PRODUIT */
@@ -220,7 +177,7 @@
 
 .form-section h2 {
     color: #FFD928;
-    font-family: 'Playfair Display', serif;
+    font-family: "Playfair Display", serif;
     font-size: 21px;
     margin: 0 0 25px;
 }
@@ -252,225 +209,6 @@
     border-color: #FFD928;
 }
 
-.form-section textarea {
-    resize: vertical;
-}
-
-.form-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 20px;
-}
-
-.image-upload {
-    min-height: 170px;
-    border: 1px dashed #FFD928;
-    border-radius: 9px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 9px;
-    cursor: pointer;
-    color: #F5F2E9;
-}
-
-.image-upload input {
-    max-width: 220px;
-    font-size: 12px;
-}
-
-.upload-icon {
-    font-size: 35px;
-    color: #FFD928;
-}
-
-.image-upload small,
-.featured-option small {
-    color: #B9B9BE;
-}
-
-.image-preview img {
-    display: block;
-    max-width: 220px;
-    max-height: 220px;
-    object-fit: contain;
-    margin: 20px auto 0;
-}
-
-.featured-option {
-    display: flex;
-    align-items: flex-start;
-    gap: 14px;
-    cursor: pointer;
-}
-
-.featured-option input {
-    accent-color: #FFD928;
-    width: 18px;
-    height: 18px;
-}
-
-.featured-option strong,
-.featured-option small {
-    display: block;
-}
-
-.featured-option small {
-    margin-top: 7px;
-    line-height: 1.5;
-}
-
-.form-buttons {
-    display: flex;
-    justify-content: flex-end;
-    gap: 15px;
-    margin-top: 25px;
-}
-
-.cancel-button,
-.publish-button {
-    padding: 13px 22px;
-    border-radius: 6px;
-    text-decoration: none;
-    cursor: pointer;
-    font: inherit;
-}
-
-.cancel-button {
-    border: 1px solid #FFD928;
-    color: #FFD928;
-}
-
-.publish-button {
-    border: 1px solid #FFD928;
-    background: #FFD928;
-    color: #09090B;
-    font-weight: 600;
-}
-
-#form-message {
-    color: #FFD928;
-    text-align: right;
-}
-
-@media (max-width: 600px) {
-    .form-section {
-        padding: 20px 16px;
-    }
-
-    .form-row {
-        grid-template-columns: 1fr;
-        gap: 0;
-    }
-
-    .form-buttons {
-        flex-direction: column-reverse;
-    }
-
-    .form-buttons a,
-    .form-buttons button {
-        text-align: center;
-        width: 100%;
-        box-sizing: border-box;
-    }
-}
-
-/* CONNEXION ADMINISTRATEUR */
-
-#login-section {
-    width: min(100% - 40px, 460px);
-    margin: 75px auto;
-    padding: 42px;
-    background:
-        radial-gradient(ellipse at top left, rgba(255, 217, 40, 0.09), transparent 55%),
-        linear-gradient(145deg, #151518, #151518);
-    border: 1px solid rgba(255, 217, 40, 0.35);
-    border-radius: 12px;
-    box-shadow: 0 25px 70px rgba(0, 0, 0, 0.28);
-}
-
-#login-section .admin-eyebrow {
-    display: block;
-    margin-bottom: 14px;
-    color: #FFD928;
-    font-size: 10px;
-    letter-spacing: 3px;
-    font-weight: 700;
-}
-
-#login-section h1 {
-    margin: 0 0 12px;
-    color: #F5F2E9;
-    font-size: 30px;
-    line-height: 1.2;
-}
-
-#login-section > p {
-    margin-bottom: 32px;
-    color: #B9B9BE;
-    font-size: 14px;
-}
-
-#login-section form {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-}
-
-#login-section label {
-    margin-top: 8px;
-    color: #F5F2E9;
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.4px;
-}
-
-#login-section input {
-    width: 100%;
-    box-sizing: border-box;
-    padding: 15px 16px;
-    color: #F5F2E9;
-    background: #0D0D10;
-    border: 1px solid rgba(255, 217, 40, 0.25);
-    border-radius: 6px;
-    outline: none;
-    transition: border-color 0.25s, box-shadow 0.25s;
-}
-
-#login-section input:focus {
-    border-color: #FFD928;
-    box-shadow: 0 0 0 3px rgba(255, 217, 40, 0.12);
-}
-
-#login-section input::placeholder {
-    color: #85858D;
-}
-
-#login-section .publish-button {
-    width: 100%;
-    margin-top: 18px;
-    padding: 15px;
-    color: #101827;
-    background: linear-gradient(135deg, #FFD928, #E8C31D);
-    border: 1px solid #FFD928;
-    border-radius: 6px;
-    font-weight: 700;
-    letter-spacing: 0.5px;
-    cursor: pointer;
-    transition: transform 0.2s, box-shadow 0.2s;
-}
-
-#login-section .publish-button:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 24px rgba(255, 217, 40, 0.2);
-}
-
-#login-message {
-    min-height: 18px;
-    color: #FFD928;
-    font-size: 13px;
-}
 .form-section textarea {
     resize: vertical;
 }
@@ -574,33 +312,7 @@
     text-align: right;
 }
 
-@media (max-width: 600px) {
-    .form-section {
-        padding: 20px 16px;
-    }
-
-    .form-row {
-        grid-template-columns: 1fr;
-        gap: 0;
-    }
-
-    .form-buttons {
-        flex-direction: column-reverse;
-    }
-
-    .form-buttons a,
-    .form-buttons button {
-        text-align: center;
-        width: 100%;
-        box-sizing: border-box;
-    }
-}
-
 /* CONNEXION ADMINISTRATEUR */
-
-/* ==========================================
-   CONNEXION ADMIN - VESUBIA
-========================================== */
 
 #login-section {
     width: min(100% - 40px, 460px);
@@ -695,30 +407,14 @@
     color: #FFD928;
     font-size: 13px;
 }
-
-/* Mobile */
-@media (max-width: 600px) {
-    #login-section {
-        width: auto;
-        margin: 35px 18px;
-        padding: 28px 22px;
-    }
-
-    #login-section h1 {
-        font-size: 25px;
-    }
-}
-
-/* ==========================================
-   GESTION DES PRODUITS
-========================================== */
+/* GESTION DES PRODUITS */
 
 .products-manager {
     padding-top: 45px;
     padding-bottom: 70px;
-}/* ==========================================
-   LISTE DES PRODUITS
-========================================== */
+}
+
+/* LISTE DES PRODUITS */
 
 .products-grid {
     display: grid;
@@ -810,9 +506,7 @@
     background: #E53935;
 }
 
-/* ==========================================
-   FILTRES PRODUITS
-========================================== */
+/* FILTRES PRODUITS */
 
 .products-filters {
     display: flex;
@@ -841,9 +535,7 @@
     color: #85858D;
 }
 
-/* ==========================================
-   TABLEAU DE BORD - STATISTIQUES
-========================================== */
+/* TABLEAU DE BORD - STATISTIQUES */
 
 .stats-grid {
     display: grid;
@@ -880,9 +572,7 @@
     font-size: 12px;
 }
 
-/* ==========================================
-   BOUTONS ADMIN
-========================================== */
+/* BOUTONS ADMIN */
 
 .admin-button {
     display: inline-flex;
@@ -916,9 +606,7 @@
     background: #FFD928;
 }
 
-/* ==========================================
-   MESSAGES ADMIN
-========================================== */
+/* MESSAGES ADMIN */
 
 .admin-message {
     padding: 12px 15px;
@@ -930,53 +618,7 @@
     font-size: 13px;
 }
 
-.admin-empty {
-    padding: 30px 20px;
-    color: #999;
-    text-align: center;
-    background: #151518;
-    border: 1px dashed rgba(255, 217, 40, 0.2);
-    border-radius: 8px;
-}
-
-/* ==========================================
-   RESPONSIVE ADMIN
-========================================== */
-
-@media (max-width: 768px) {
-    .products-grid {
-        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-        gap: 12px;
-    }
-
-    .product-card img {
-        height: 150px;
-    }
-
-    .products-filters {
-        flex-direction: column;
-    }
-
-    .products-filters input,
-    .products-filters select {
-        width: 100%;
-        box-sizing: border-box;
-    }
-
-    .stats-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-
-@media (max-width: 420px) {
-    .stats-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .products-grid {
-        grid-template-columns: 1fr 1fr;
-    }
-}/* Gestion des avis clients — Vesubia Card Store */
+/* AVIS CLIENTS */
 
 .reviews-refresh-button,
 .dashboard-review-delete {
@@ -1081,28 +723,8 @@
     border-color: #E53935;
 }
 
-@media(max-width:600px) {
-    .dashboard-review-card {
-        padding: 15px;
-    }
+/* DESIGN DU DASHBOARD */
 
-    .dashboard-review-top {
-        flex-direction: column;
-        gap: 5px;
-    }
-
-    .dashboard-review-photos img {
-        width: 82px;
-        height: 82px;
-    }
-
-    .reviews-refresh-button {
-        padding: 8px 10px;
-        font-size: 12px;
-    }
-}/* ===== RESTAURATION DU DESIGN DU DASHBOARD ===== */
-
-/* Titre centré */
 body.admin-page .admin-welcome {
     text-align: center !important;
     width: 100%;
@@ -1119,7 +741,6 @@ body.admin-page .admin-welcome p {
     text-align: center;
 }
 
-/* Textes des statistiques */
 body.admin-page .admin-stat,
 body.admin-page .admin-stat span {
     color: #F5F2E9 !important;
@@ -1130,7 +751,6 @@ body.admin-page .admin-stat strong {
     color: #FFD928 !important;
 }
 
-/* Cartes produits : 4 par ligne sur grand écran */
 body.admin-page .admin-products-grid {
     display: grid !important;
     grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
@@ -1148,7 +768,8 @@ body.admin-page .admin-product-card img {
     object-fit: contain;
 }
 
-/* Boutons des filtres */
+/* FILTRES DU STOCK */
+
 body.admin-page .dashboard-stock-filters {
     display: flex;
     flex-wrap: wrap;
@@ -1174,7 +795,6 @@ body.admin-page .dashboard-filter-button.is-active {
     border-color: #FFD928;
 }
 
-/* Bouton fermer */
 body.admin-page #close-product-list {
     padding: 10px 17px;
     color: #FFD928;
@@ -1183,26 +803,6 @@ body.admin-page #close-product-list {
     border-radius: 7px;
     cursor: pointer;
 }
-
-/* Adaptation écran */
-@media (max-width: 1000px) {
-    body.admin-page .admin-products-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    }
-}
-
-@media (max-width: 700px) {
-    body.admin-page .admin-products-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    }
-}
-
-@media (max-width: 450px) {
-    body.admin-page .admin-products-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-        gap: 10px !important;
-    }
-}/* BARRE DE RECHERCHE - GESTION DU STOCK */
 
 body.admin-page .dashboard-stock-search {
     display: block;
@@ -1227,9 +827,9 @@ body.admin-page .dashboard-stock-search:focus {
 
 body.admin-page .dashboard-stock-search::placeholder {
     color: #999;
-}/* ==========================================
-   CORRECTION BOUTONS PRODUITS
-========================================== */
+}
+
+/* BOUTONS DES PRODUITS */
 
 body.admin-page .admin-product-actions {
     display: flex !important;
@@ -1250,7 +850,6 @@ body.admin-page .admin-product-actions button {
     transition: .2s;
 }
 
-/* Modifier : jaune */
 body.admin-page .admin-product-actions .edit-product-button {
     color: #101013 !important;
     background: #FFD928 !important;
@@ -1262,7 +861,6 @@ body.admin-page .admin-product-actions .edit-product-button:hover {
     transform: translateY(-2px);
 }
 
-/* Supprimer : rouge */
 body.admin-page .admin-product-actions .delete-product-button {
     color: #FF7772 !important;
     background: rgba(229,57,53,.08) !important;
@@ -1274,144 +872,7 @@ body.admin-page .admin-product-actions .delete-product-button:hover {
     background: #E53935 !important;
     transform: translateY(-2px);
 }
-/* =====================================
-   VESUBIA DIGITAL SCAN
-===================================== */
-
-.scanner-section {
-    display: flex;
-    flex-direction: column;
-    gap: 25px;
-}
-
-.scanner-heading h2 {
-    margin: 8px 0;
-}
-
-.scanner-heading p {
-    color: #999;
-}
-
-.scanner-upload {
-    border: 1px dashed #9b8255;
-    border-radius: 16px;
-    background: #171719;
-    padding: 45px 20px;
-    text-align: center;
-}
-
-.scanner-upload-icon {
-    color: #c5a66d;
-    font-size: 38px;
-}
-
-.scanner-upload h3 {
-    color: #f4f0e8;
-    margin: 12px 0 8px;
-}
-
-.scanner-upload p,
-.scanner-upload small {
-    color: #999;
-}
-
-.scanner-upload input {
-    display: none;
-}
-
-.scanner-upload-button {
-    display: inline-block;
-    margin: 18px 0;
-    padding: 13px 24px;
-    border: 1px solid #b69a65;
-    border-radius: 9px;
-    color: #e2c58e;
-    cursor: pointer;
-    transition: 0.2s;
-}
-
-.scanner-upload-button:hover {
-    background: #b69a65;
-    color: #151515;
-}
-
-.scanner-actions {
-    display: flex;
-    justify-content: center;
-}
-
-.scanner-actions button {
-    max-width: 350px;
-    width: 100%;
-}
-
-.scanner-preview {
-    margin-top: 10px;
-}
-
-.scanner-preview-heading {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 15px;
-}
-
-.scanner-preview-heading span,
-.scanner-preview-card > span {
-    color: #b69a65;
-    font-size: 11px;
-    letter-spacing: 1px;
-}
-
-.scanner-preview-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 15px;
-}
-
-.scanner-preview-card {
-    min-width: 0;
-    background: #111113;
-    border: 1px solid #34302a;
-    border-radius: 12px;
-    padding: 15px;
-    text-align: center;
-}
-
-.scanner-preview-card > span {
-    display: block;
-    margin-bottom: 12px;
-}
-
-.scanner-preview-card img {
-    max-width: 100%;
-    max-height: 420px;
-    object-fit: contain;
-    border-radius: 7px;
-}
-
-#original-preview,
-#image-preview {
-    min-height: 180px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-@media (max-width: 650px) {
-    .scanner-preview-grid {
-        grid-template-columns: 1fr;
-    }
-}
-
-/* VESUBIA - PRESENTATION PREMIUM DES CARTES */
-
-#image-preview {
-    background: #101014;
-    padding: 28px;
-    border-radius: 14px;
-}
+/* APERÇU DE LA CARTE */
 
 #image-preview img {
     display: block;
@@ -1420,299 +881,16 @@ body.admin-page .admin-product-actions .delete-product-button:hover {
     width: auto;
     height: auto;
     object-fit: contain;
-
     border: 2px solid #77777d;
     border-radius: 18px;
-clip-path: inset(0 round 18px);
-
+    clip-path: inset(0 round 18px);
     box-shadow:
         0 5px 12px rgba(0, 0, 0, 0.45),
         0 15px 35px rgba(0, 0, 0, 0.65),
         0 0 18px rgba(190, 160, 105, 0.12);
 }
 
-
-/* VESUBIA HD - OPTIONS DE QUALITÉ */
-
-.vesubia-hd-options {
-    max-width: 500px;
-    margin: 20px auto;
-    padding: 18px;
-    background: #111113;
-    border: 1px solid #50432f;
-    border-radius: 12px;
-}
-
-.vesubia-hd-options label {
-    display: block;
-    margin-bottom: 10px;
-    color: #c9aa70;
-    font-size: 11px;
-    letter-spacing: 1.5px;
-}
-
-.vesubia-hd-options select {
-    width: 100%;
-    padding: 13px;
-    color: #e9dfca;
-    background: #202024;
-    border: 1px solid #75603c;
-    border-radius: 8px;
-}
-
-.vesubia-hd-options p {
-    margin: 12px 0 0;
-    color: #999;
-    font-size: 12px;
-    line-height: 1.5;
-}
-/* ==========================================
-   VESUBIA CAMERA SCANNER
-========================================== */
-
-.camera-scanner {
-    margin: 20px 0;
-}
-
-.camera-container {
-    position: relative;
-    width: 100%;
-    max-width: 700px;
-    margin: 15px auto;
-    background: #000;
-    overflow: hidden;
-    border-radius: 14px;
-}
-
-#camera-video {
-    display: block;
-    width: 100%;
-    height: auto;
-    max-height: 75vh;
-    object-fit: contain;
-    background: #000;
-}
-
-.camera-guide {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 55%;
-    aspect-ratio: 2.5 / 3.5;
-    transform: translate(-50%, -50%);
-    border: 2px solid rgba(255, 255, 255, 0.85);
-    border-radius: 12px;
-    box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.25);
-    pointer-events: none;
-}
-
-.camera-actions {
-    display: flex;
-    justify-content: center;
-    gap: 12px;
-    flex-wrap: wrap;
-    margin-top: 12px;
-}
-
-#camera-panel[hidden] {
-    display: none !important;
-}
-
-#open-camera-button {
-    width: 100%;
-    max-width: 400px;
-    display: block;
-    margin: 15px auto;
-}/* ==========================================
-   VESUBIA CAMERA SCANNER
-========================================== */
-
-.camera-scanner {
-    width: 100%;
-    margin: 20px 0;
-}
-
-#open-camera-button {
-    display: block;
-    width: 100%;
-    max-width: 450px;
-    margin: 20px auto;
-    padding: 15px;
-    border-radius: 12px;
-    cursor: pointer;
-}
-
-.camera-container {
-    position: relative;
-    width: 100%;
-    max-width: 700px;
-    margin: 20px auto;
-    background: #000;
-    overflow: hidden;
-    border-radius: 16px;
-}
-
-#camera-video {
-    display: block;
-    width: 100%;
-    height: auto;
-    max-height: 75vh;
-    object-fit: contain;
-    background: #000;
-}
-
-.camera-guide {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 65%;
-    aspect-ratio: 2.5 / 3.5;
-    transform: translate(-50%, -50%);
-    border: 2px solid rgba(255, 255, 255, 0.9);
-    border-radius: 12px;
-    box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.25);
-    pointer-events: none;
-}
-
-.camera-actions {
-    display: flex;
-    justify-content: center;
-    gap: 12px;
-    flex-wrap: wrap;
-    margin: 15px 0;
-}
-
-.camera-actions button {
-    padding: 14px 20px;
-    border-radius: 10px;
-    cursor: pointer;
-}
-
-#camera-panel[hidden] {
-    display: none !important;
-}
-
-#camera-canvas {
-    display: none;
-}
-
-@media (max-width: 600px) {
-
-    .camera-container {
-        width: 100%;
-    }
-
-    .camera-guide {
-        width: 75%;
-    }
-
-    .camera-actions {
-        flex-direction: column;
-    }
-
-    .camera-actions button {
-        width: 100%;
-    }
-
-}
-
-/* =========================
-   VESUBIA DIGITAL SCAN
-========================= */
-
-.vesubia-scan-section {
-    border: 1px solid rgba(214, 180, 91, 0.35);
-}
-
-.scan-description {
-    color: #bdbdbd;
-    margin-bottom: 25px;
-}
-
-.scan-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 15px;
-    margin: 20px 0;
-}
-
-#card-camera,
-#card-import {
-    display: none;
-}
-
-.scan-action-button {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    min-height: 55px;
-    padding: 15px 22px;
-    box-sizing: border-box;
-    border-radius: 10px;
-    cursor: pointer;
-    transition: .25s ease;
-    font-weight: 600;
-    font-family: inherit;
-}
-
-.scan-camera {
-    background: linear-gradient(135deg, #d6b45b, #b89137);
-    color: #0a0a0a;
-    border: 1px solid #d6b45b;
-}
-
-.scan-import {
-    background: #191919;
-    color: #f2f2f2;
-    border: 1px solid rgba(214, 180, 91, 0.4);
-}
-
-.scan-action-button:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 5px 20px rgba(214, 180, 91, 0.12);
-}
-
-.scan-icon {
-    font-size: 20px;
-}
-
-.scan-info {
-    display: block;
-    color: #999;
-    font-size: 12px;
-    margin-top: 10px;
-}
-
-#card-image-preview {
-    margin-top: 20px;
-}
-
-#card-image-preview img {
-    display: block;
-    max-width: 280px;
-    width: 100%;
-    height: auto;
-    border-radius: 12px;
-    border: 1px solid rgba(214, 180, 91, 0.35);
-    margin-top: 15px;
-}
-
-#card-image-preview p {
-    color: #d6b45b;
-    font-size: 13px;
-    margin-top: 10px;
-}
-
-@media (max-width: 600px) {
-    .scan-actions {
-        flex-direction: column;
-    }
-
-    .scan-action-button {
-        width: 100%;
-    }
-}/* HEADER BUTTONS */
+/* BOUTONS DE L'EN-TÊTE */
 
 .admin-header-actions {
     display: flex;
@@ -1721,48 +899,6 @@ clip-path: inset(0 round 18px);
 }
 
 .admin-shop-button,
-.admin-logout {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 11px 18px;
-    border-radius: 7px;
-    font-family: "Poppins", sans-serif;
-    font-size: 0.85rem;
-    text-decoration: none;
-    transition: 0.25s ease;
-    cursor: pointer;
-}
-
-.admin-shop-button {
-    color: #d4af37 !important;
-    background: #171717;
-    border: 1px solid #383838;
-}
-
-.admin-shop-button:hover {
-    color: #fff !important;
-    border-color: #d4af37;
-    background: #202020;
-}
-
-.admin-logout {
-    color: #fff;
-    background: #a9252c;
-    border: 1px solid #a9252c;
-}
-
-.admin-logout:hover {
-    background: #c32b33;
-    border-color: #c32b33;
-}/* HEADER ADMIN BUTTONS */
-
-.admin-header-actions {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
 .admin-dashboard-button,
 .admin-logout {
     display: inline-flex;
@@ -1777,12 +913,14 @@ clip-path: inset(0 round 18px);
     cursor: pointer;
 }
 
+.admin-shop-button,
 .admin-dashboard-button {
     color: #d4af37 !important;
     background: #171717;
     border: 1px solid #383838;
 }
 
+.admin-shop-button:hover,
 .admin-dashboard-button:hover {
     color: #fff !important;
     border-color: #d4af37;
@@ -1800,13 +938,11 @@ clip-path: inset(0 round 18px);
     border-color: #c32b33;
 }
 
-
-/* ==========================================
-   VESUBIA - NOUVEAU SCANNER AUTOMATIQUE
-========================================== */
+/* NOUVEAU SCANNER AUTOMATIQUE */
 
 #auto-scan-panel {
     width: 100%;
+    max-width: 520px;
     margin: 18px auto;
 }
 
@@ -1885,13 +1021,158 @@ clip-path: inset(0 round 18px);
 #auto-scan-preview {
     display: block;
     width: 100%;
+    max-width: 100%;
     max-height: 550px;
+    height: auto;
     margin: 15px auto;
     object-fit: contain;
     border-radius: 10px;
 }
 
+/* CAMERA CLASSIQUE */
+
+#classic-camera-button {
+    display: block;
+    width: 100%;
+    max-width: 450px;
+    margin: 15px auto;
+}
+
+#classic-camera-input {
+    display: none;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1000px) {
+    body.admin-page .admin-products-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .products-grid {
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        gap: 12px;
+    }
+
+    .product-card img {
+        height: 150px;
+    }
+
+    .products-filters {
+        flex-direction: column;
+    }
+
+    .products-filters input,
+    .products-filters select {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 700px) {
+    body.admin-page .admin-products-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+}
+
 @media (max-width: 600px) {
+    .admin-header {
+        padding: 12px 4%;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .admin-brand img {
+        width: 43px;
+        height: 43px;
+    }
+
+    .admin-brand strong {
+        font-size: 18px;
+    }
+
+    .admin-back {
+        font-size: 11px;
+    }
+
+    .admin-container {
+        width: 92%;
+        padding: 40px 0;
+    }
+
+    .admin-stats {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        margin: 30px 0 45px;
+    }
+
+    .admin-stat {
+        padding: 18px;
+    }
+
+    .admin-actions {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-action-card {
+        padding: 20px;
+    }
+
+    .form-section {
+        padding: 20px 16px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .form-buttons {
+        flex-direction: column-reverse;
+    }
+
+    .form-buttons a,
+    .form-buttons button {
+        width: 100%;
+        box-sizing: border-box;
+        text-align: center;
+    }
+
+    #login-section {
+        width: auto;
+        margin: 35px 18px;
+        padding: 28px 22px;
+    }
+
+    #login-section h1 {
+        font-size: 25px;
+    }
+
+    .dashboard-review-card {
+        padding: 15px;
+    }
+
+    .dashboard-review-top {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .dashboard-review-photos img {
+        width: 82px;
+        height: 82px;
+    }
+
+    .reviews-refresh-button {
+        padding: 8px 10px;
+        font-size: 12px;
+    }
+
     .auto-scan-camera {
         width: 100%;
         height: min(60vh, 520px);
@@ -1899,7 +1180,215 @@ clip-path: inset(0 round 18px);
         border-radius: 9px;
     }
 
+    .auto-scan-actions {
+        flex-wrap: wrap;
+    }
+
     .auto-scan-actions button {
+        flex: 1;
         min-height: 42px;
     }
+
+    .admin-header-actions {
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+
+    .admin-header-actions a,
+    .admin-header-actions button {
+        padding: 9px 11px;
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 450px) {
+    body.admin-page .admin-products-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+    }
+}
+
+@media (max-width: 420px) {
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .products-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}/* CORRECTION PRESENTATION FORMULAIRE PRODUIT */
+
+body.admin-page {
+    font-family: "Poppins", Arial, sans-serif;
+    color: #F5F2E9;
+    background: #09090B;
+}
+
+body.admin-page h1,
+body.admin-page h2,
+body.admin-page h3 {
+    font-family: "Playfair Display", Georgia, serif;
+}
+
+.scanner-section {
+    padding: 28px;
+    background: #151518;
+    border: 1px solid rgba(255, 217, 40, .3);
+    border-radius: 12px;
+}
+
+.scanner-heading {
+    margin-bottom: 25px;
+}
+
+.scanner-heading h2 {
+    margin: 8px 0 18px;
+    color: #FFD928;
+    font-size: 23px;
+}
+
+.scanner-heading p,
+.scanner-upload p {
+    color: #B9B9BE;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.scanner-upload {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.scanner-upload-icon {
+    display: none;
+}
+
+#vesubia-auto-scanner {
+    width: 100%;
+}
+
+#auto-scan-open,
+.scanner-upload-button,
+#classic-camera-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 12px 20px;
+    color: #101013;
+    background: #FFD928;
+    border: 1px solid #FFD928;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+#auto-scan-open:hover,
+.scanner-upload-button:hover,
+#classic-camera-button:hover {
+    background: #FFE766;
+    transform: translateY(-2px);
+}
+
+.classic-product-photo,
+.classic-product-import {
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 217, 40, .18);
+}
+
+.classic-product-photo h3,
+.classic-product-import h3 {
+    margin: 0 0 10px;
+    color: #F5F2E9;
+    font-size: 18px;
+}
+
+.classic-product-import label {
+    margin: 12px 10px 12px 0;
+}
+
+.classic-product-import input[type="file"] {
+    display: block;
+    margin: 12px 0;
+    color: #F5F2E9;
+    font-family: inherit;
+    font-size: 12px;
+}
+
+.classic-product-import small {
+    display: block;
+    color: #999;
+    font-size: 11px;
+}
+
+.scanner-actions {
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 217, 40, .18);
+}
+
+.scanner-actions .publish-button {
+    width: 100%;
+}
+
+#auto-scan-panel {
+    margin-top: 20px;
+}
+
+#auto-scan-close,
+#auto-scan-retry {
+    color: #FFD928;
+    background: #151518;
+    border: 1px solid #FFD928;
+    border-radius: 6px;
+    padding: 11px 20px;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+#product-form .form-section {
+    color: #F5F2E9;
+}
+
+@media (max-width: 600px) {
+    .scanner-section {
+        padding: 20px 15px;
+    }
+
+    .scanner-heading h2 {
+        font-size: 20px;
+    }
+
+    .scanner-upload {
+        gap: 18px;
+    }
+
+    #auto-scan-open,
+    #classic-camera-button,
+    .scanner-upload-button {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}/* Masquer le champ natif : le label jaune suffit */
+.classic-product-import input[type="file"] {
+    display: none !important;
+}
+
+/* Le bouton jaune déclenche toujours le sélecteur */
+.classic-product-import label[for="product-image"] {
+    display: inline-flex;
+    width: auto;
+    min-width: 155px;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    margin: 12px 0;
+    padding: 12px 20px;
+    cursor: pointer;
 }

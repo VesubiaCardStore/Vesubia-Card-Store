@@ -1,7 +1,6 @@
 
 // ==========================================
 // VESUBIA CARD STORE — ADMINISTRATION
-// Version nettoyée et corrigée
 // ==========================================
 
 (() => {
@@ -76,14 +75,17 @@
         if (loginSection) loginSection.hidden = false;
         if (productSection) productSection.hidden = true;
         if (logoutButton) logoutButton.hidden = true;
+
         setMessage(loginMessage, message, isError);
     }
 
     function showProductForm(user) {
         currentUser = user;
+
         if (loginSection) loginSection.hidden = true;
         if (productSection) productSection.hidden = false;
         if (logoutButton) logoutButton.hidden = false;
+
         setMessage(loginMessage, "");
     }
 
@@ -97,17 +99,20 @@
                 "Erreur : connexion Supabase indisponible.",
                 true
             );
+
             console.error("Supabase ou supabaseClient est introuvable.");
             return false;
         }
 
         if (!loginForm || !productForm || !imageInput || !publishButton) {
             console.error("Éléments HTML de l'administration introuvables.");
+
             setMessage(
                 loginMessage,
                 "Erreur de chargement de l'administration. Vérifie les identifiants HTML.",
                 true
             );
+
             return false;
         }
 
@@ -146,6 +151,7 @@
 
         try {
             const { data, error } = await supabaseClient.auth.getSession();
+
             if (error) throw error;
 
             if (!data.session) return;
@@ -155,16 +161,20 @@
 
             if (!isAdmin) {
                 await supabaseClient.auth.signOut();
+
                 showLogin(
                     "Ce compte n'a pas les droits administrateur.",
                     true
                 );
+
                 return;
             }
 
             showProductForm(user);
+
         } catch (error) {
             console.error("Initialisation admin :", error);
+
             showLogin(
                 "Impossible de vérifier la connexion : " +
                 (error.message || "erreur inconnue"),
@@ -204,9 +214,7 @@
             'button[type="submit"], input[type="submit"]'
         );
 
-        if (submitButton) {
-            submitButton.disabled = true;
-        }
+        if (submitButton) submitButton.disabled = true;
 
         setMessage(loginMessage, "Connexion en cours...");
 
@@ -227,11 +235,14 @@
 
             if (!isAdmin) {
                 await supabaseClient.auth.signOut();
+
                 currentUser = null;
+
                 showLogin(
                     "Connexion réussie, mais ce compte n'a pas les droits administrateur.",
                     true
                 );
+
                 return;
             }
 
@@ -256,9 +267,7 @@
             }
 
         } finally {
-            if (submitButton) {
-                submitButton.disabled = false;
-            }
+            if (submitButton) submitButton.disabled = false;
         }
     });
 
@@ -269,6 +278,7 @@
     logoutButton?.addEventListener("click", async () => {
         try {
             const { error } = await supabaseClient.auth.signOut();
+
             if (error) throw error;
 
             currentUser = null;
@@ -300,6 +310,7 @@
         setMessage(formMessage, "");
 
         const file = imageInput.files?.[0];
+
         if (!file) return;
 
         const allowedTypes = [
@@ -333,10 +344,8 @@
         setMessage(formMessage, "Préparation de la photo...");
 
         try {
-            // Conservation de la photo originale
             processedImageFile = file;
 
-            // Création d'un aperçu léger
             const bitmap = await createImageBitmap(file);
 
             try {
@@ -385,7 +394,6 @@
                     }, "image/jpeg", 0.85);
                 });
 
-                // Libération des ressources graphiques
                 canvas.width = 0;
                 canvas.height = 0;
 
@@ -401,7 +409,7 @@
                     originalPreview.replaceChildren(
                         createPreviewImage(
                             originalPreviewUrl,
-                            "Aperçu original de la carte"
+                            "Aperçu original du produit"
                         )
                     );
                 }
@@ -417,7 +425,7 @@
 
                 setMessage(
                     formMessage,
-                    "Photo chargée ! Tu peux scanner ou publier."
+                    "Photo chargée ! Tu peux publier le produit."
                 );
 
             } finally {
@@ -439,97 +447,6 @@
     });
 
     // ==========================================
-    // SCANNER VESUBIA
-    // ==========================================
-
-    scanCardButton?.addEventListener("click", async () => {
-        if (isProcessingImage || isPublishing) return;
-
-        const originalFile = imageInput?.files?.[0];
-
-        if (!originalFile) {
-            setMessage(
-                formMessage,
-                "Choisis d'abord une photo.",
-                true
-            );
-            return;
-        }
-
-        if (typeof window.scanPokemonCard !== "function") {
-            setMessage(
-                formMessage,
-                "Le scanner n'est pas chargé. Actualise la page et réessaie.",
-                true
-            );
-            return;
-        }
-
-        isProcessingImage = true;
-        scanCardButton.disabled = true;
-        scanCardButton.textContent = "Redressement en cours...";
-
-        if (publishButton) {
-            publishButton.disabled = true;
-        }
-
-        try {
-            const scannedFile = await window.scanPokemonCard(
-                processedImageFile || originalFile
-            );
-
-            if (!(scannedFile instanceof File)) {
-                throw new Error("Le résultat du scan est invalide.");
-            }
-
-            processedImageFile = scannedFile;
-
-            if (previewUrl) {
-                URL.revokeObjectURL(previewUrl);
-                previewUrl = null;
-            }
-
-            previewUrl = URL.createObjectURL(scannedFile);
-
-            if (imagePreview) {
-                imagePreview.replaceChildren(
-                    createPreviewImage(
-                        previewUrl,
-                        "Carte redressée avec marge"
-                    )
-                );
-            }
-
-            setMessage(
-                formMessage,
-                "Scan terminé ! Vérifie le résultat avant publication."
-            );
-
-        } catch (error) {
-            console.error("Erreur du scanner :", error);
-
-            processedImageFile = originalFile;
-
-            setMessage(
-                formMessage,
-                "Le scan a échoué : " +
-                (error.message || "erreur inconnue") +
-                ". La photo originale est conservée.",
-                true
-            );
-
-        } finally {
-            isProcessingImage = false;
-            scanCardButton.disabled = false;
-            scanCardButton.textContent = "✨ Scanner et améliorer";
-
-            if (publishButton) {
-                publishButton.disabled = false;
-            }
-        }
-    });
-
-    // ==========================================
     // PUBLICATION DU PRODUIT
     // ==========================================
 
@@ -539,10 +456,7 @@
         if (isPublishing || isProcessingImage) return;
 
         if (!currentUser) {
-            showLogin(
-                "Connecte-toi pour publier un produit.",
-                true
-            );
+            showLogin("Connecte-toi pour publier un produit.", true);
             return;
         }
 
@@ -583,7 +497,7 @@
                 currentUser.id + "/" +
                 crypto.randomUUID() + "." + extension;
 
-            // Envoi de l'image dans Supabase Storage
+            // ENVOI DE L'IMAGE DANS SUPABASE STORAGE
             const { error: uploadError } = await supabaseClient.storage
                 .from("product-images")
                 .upload(uploadedImagePath, imageFile, {
@@ -603,18 +517,22 @@
                 );
             }
 
-            // Informations du produit
+            // INFORMATIONS DU PRODUIT
             const product = {
                 name: document.getElementById("product-name").value.trim(),
                 description: document.getElementById("product-description").value.trim(),
                 price: Number(document.getElementById("product-price").value),
                 stock: Number(document.getElementById("product-stock").value),
                 category: document.getElementById("product-category").value,
+
+                // NOUVEAU : ÉTAT DU PRODUIT
+                condition: document.getElementById("product-condition").value,
+
                 image_url: imageData.publicUrl,
                 featured: document.getElementById("product-featured").checked
             };
 
-            // Enregistrement du produit
+            // ENREGISTREMENT DU PRODUIT
             const { error: insertError } = await supabaseClient
                 .from("products")
                 .insert(product);
@@ -637,7 +555,7 @@
         } catch (error) {
             console.error("Erreur de publication :", error);
 
-            // Suppression de l'image si la publication échoue
+            // SUPPRESSION DE L'IMAGE SI LA PUBLICATION ÉCHOUE
             if (uploadedImagePath) {
                 const { error: removeError } = await supabaseClient.storage
                     .from("product-images")

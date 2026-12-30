@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -12,17 +13,17 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="supabase.js"></script>
 
-    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
-    <script src="card-recognition.js" defer></script>
-    <script src="card-scanner-new.js" defer></script>
-
-    <script src="admin.js" defer></script>
+    <!-- Moteur du scanner automatique -->
+   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<script src="card-recognition.js" defer></script>
+<script src="card-scanner-new.js" defer></script>
+<script src="admin.js" defer></script>
 </head>
 
 <body class="admin-page">
 
     <header class="admin-header">
-        <a href="../index.html" class="admin-brand">**
+        <a href="../index.html" class="admin-brand">
             <img src="logorouge.png" alt="Vesubia">
             <span>
                 <strong>VESUBIA</strong>
@@ -35,11 +36,12 @@
                 Retour dashboard
             </a>
 
-            <button id="dashboard-logout" class="admin-logout">
+            <button id="logout-button" class="admin-logout" hidden>
                 Déconnexion
             </button>
         </div>
     </header>
+
 
     <main class="admin-container">
 
@@ -89,25 +91,25 @@
                 <p>Ajoutez une nouveauté à votre boutique.</p>
             </section>
 
+
             <form id="product-form" class="product-form">
 
-                <!-- PHOTOS ET SCANNER -->
+                <!-- 01. PHOTO DU PRODUIT -->
                 <section class="form-section scanner-section">
 
                     <div class="scanner-heading">
                         <span class="admin-eyebrow">VESUBIA DIGITAL SCAN</span>
                         <h2>01. Photo du produit</h2>
                         <p>
-                            Scannez une carte Pokémon ou photographiez
-                            simplement un autre produit.
+                            Scannez automatiquement une carte ou ajoutez
+                            une photo de votre produit.
                         </p>
                     </div>
 
+
                     <div class="scanner-upload">
 
-                        <div class="scanner-upload-icon">✧</div>
-
-                        <!-- NOUVEAU VESUBIA DIGITAL SCAN -->
+                        <!-- SCANNER AUTOMATIQUE -->
                         <div id="vesubia-auto-scanner">
 
                             <button type="button" id="auto-scan-open">
@@ -117,62 +119,25 @@
                             <div id="auto-scan-panel" hidden>
 
                                 <div class="auto-scan-camera">
-                                    <video id="auto-scan-video" autoplay playsinline muted></video>
-                                    <canvas id="auto-scan-overlay"></canvas>
-
-                                    <div id="auto-scan-status">
-                                        Placez votre carte dans le cadre
-                                    </div>
-                                </div>
-
-                                <div class="auto-scan-actions">
-                                    <button type="button" id="auto-scan-close">
-                                        Fermer
-                                    </button>
-                                </div>
-
-                            </div>
-
-                            <div id="auto-scan-result" hidden>
-                                <h3>Carte numérisée</h3>
-                                <img id="auto-scan-preview" alt="Carte numérisée">
-                                <button type="button" id="auto-scan-retry">
-                                    Recommencer
-                                </button>
-                            </div>
-
-                        </div>
-
-
-                        <!-- SCANNER DE CARTES EXISTANT -->
-                        <div id="camera-scanner" class="camera-scanner">
-
-                            <button type="button" id="open-camera-button">
-                                📷 Scanner une carte
-                            </button>
-
-                            <div id="camera-panel" hidden>
-
-                                <div class="camera-container">
 
                                     <video
-                                        id="camera-video"
+                                        id="auto-scan-video"
                                         autoplay
                                         playsinline
                                         muted
                                     ></video>
 
-                                    <div class="camera-guide"></div>
+                                    <canvas id="auto-scan-overlay"></canvas>
+
+                                    <div id="auto-scan-status">
+                                        Placez votre carte dans le cadre
+                                    </div>
 
                                 </div>
 
-                                <div class="camera-actions">
+                                <div class="auto-scan-actions">
 
-                                    <button type="button" id="capture-card-button">
-                                        📸 Prendre la photo
-                                    </button>
-
-                                    <button type="button" id="close-camera-button">
+                                    <button type="button" id="auto-scan-close">
                                         Fermer
                                     </button>
 
@@ -180,20 +145,33 @@
 
                             </div>
 
-                            <canvas id="camera-canvas" hidden></canvas>
+
+                            <div id="auto-scan-result" hidden>
+
+                                <h3>Carte numérisée</h3>
+
+                                <img
+                                    id="auto-scan-preview"
+                                    alt="Carte numérisée"
+                                >
+
+                                <button type="button" id="auto-scan-retry">
+                                    Recommencer
+                                </button>
+
+                            </div>
 
                         </div>
 
 
-                        <!-- PHOTO CLASSIQUE SANS SCANNER -->
-                        <div class="classic-product-photo"
-                             style="margin-top:30px;">
+                        <!-- PHOTO CLASSIQUE -->
+                        <div class="classic-product-photo">
 
-                            <h3>📸 Photographier un autre produit</h3>
+                            <h3>📸 Prendre une photo</h3>
 
                             <p>
-                                Pour les peluches, accessoires, objets et autres produits,
-                                prenez directement une photo sans utiliser le scanner.
+                                Pour les coffrets, boosters, accessoires
+                                et autres produits.
                             </p>
 
                             <button
@@ -201,7 +179,7 @@
                                 id="classic-camera-button"
                                 class="scanner-upload-button"
                             >
-                                📷 Prendre une photo
+                                Prendre une photo
                             </button>
 
                             <input
@@ -216,18 +194,20 @@
 
 
                         <!-- IMPORT IMAGE -->
-                        <div class="classic-product-import"
-                             style="margin-top:30px;">
+                        <div class="classic-product-import">
 
                             <h3>🖼️ Importer une image</h3>
 
                             <p>
-                                Choisissez une photo depuis votre ordinateur
+                                Sélectionnez une image depuis votre ordinateur
                                 ou votre téléphone.
                             </p>
 
-                            <label for="product-image" class="scanner-upload-button">
-                                + Choisir une photo
+                            <label
+                                for="product-image"
+                                class="scanner-upload-button"
+                            >
+                                Choisir une image
                             </label>
 
                             <input
@@ -244,56 +224,11 @@
                     </div>
 
 
-                    <!-- SCAN ET AMELIORATION -->
-                    <div class="scanner-actions">
-
-                        <button
-                            type="button"
-                            id="scan-card-button"
-                            class="publish-button"
-                        >
-                            ✨ Scanner et améliorer
-                        </button>
-
-
-                        <div class="vesubia-hd-options">
-
-                            <label for="scan-quality">
-                                QUALITÉ DU SCAN
-                            </label>
-
-                            <select id="scan-quality">
-
-                                <option value="natural">
-                                    Naturel — fidèle à l'original
-                                </option>
-
-                                <option value="balanced" selected>
-                                    Équilibré — recommandé
-                                </option>
-
-                                <option value="premium">
-                                    Premium — lumineux et détaillé
-                                </option>
-
-                            </select>
-
-                            <p>
-                                Les reflets holographiques et les détails
-                                originaux sont préservés.
-                            </p>
-
-                        </div>
-
-                    </div>
-
-
                     <!-- APERÇU -->
                     <div class="scanner-preview">
 
                         <div class="scanner-preview-heading">
-                            <h3>Aperçu de votre produit</h3>
-                            <span>AVANT / APRÈS</span>
+                            <h3>Aperçu du produit</h3>
                         </div>
 
                         <div class="scanner-preview-grid">
@@ -304,7 +239,7 @@
                             </div>
 
                             <div class="scanner-preview-card">
-                                <span>RÉSULTAT NUMÉRIQUE</span>
+                                <span>RÉSULTAT FINAL</span>
                                 <div id="image-preview" class="image-preview"></div>
                             </div>
 
@@ -315,7 +250,7 @@
                 </section>
 
 
-                <!-- INFORMATIONS PRODUIT -->
+                <!-- 02. INFORMATIONS DU PRODUIT -->
                 <section class="form-section">
 
                     <h2>02. Informations du produit</h2>
@@ -394,32 +329,37 @@
                             Choisir une catégorie
                         </option>
 
-                        <option value="boosters">
-                            Boosters
+                        <option value="boosters">Boosters</option>
+                        <option value="coffrets">Coffrets</option>
+                        <option value="displays">Displays</option>
+                        <option value="cartes">Cartes à l'unité</option>
+                        <option value="accessoires">Accessoires</option>
+
+                    </select>
+
+
+                    <!-- ÉTAT DU PRODUIT -->
+                    <label for="product-condition">
+                        État du produit
+                    </label>
+
+                    <select id="product-condition" required>
+
+                        <option value="">
+                            Choisir l'état du produit
                         </option>
 
-                        <option value="coffrets">
-                            Coffrets
-                        </option>
-
-                        <option value="displays">
-                            Displays
-                        </option>
-
-                        <option value="cartes">
-                            Cartes à l'unité
-                        </option>
-
-                        <option value="accessoires">
-                            Accessoires
-                        </option>
+                        <option value="Bon">Bon</option>
+                        <option value="Très bon">Très bon</option>
+                        <option value="Excellent">Excellent</option>
+                        <option value="Neuf">Neuf</option>
 
                     </select>
 
                 </section>
 
 
-                <!-- MISE EN AVANT -->
+                <!-- 03. MISE EN AVANT -->
                 <section class="form-section">
 
                     <h2>03. Mise en avant</h2>
@@ -432,7 +372,6 @@
                         >
 
                         <span>
-
                             <strong>
                                 Afficher ce produit à la une
                             </strong>
@@ -440,7 +379,6 @@
                             <small>
                                 Le produit pourra apparaître sur la page d'accueil.
                             </small>
-
                         </span>
 
                     </label>
@@ -448,7 +386,7 @@
                 </section>
 
 
-                <!-- BOUTONS -->
+                <!-- PUBLICATION -->
                 <div class="form-buttons">
 
                     <a href="dashboard.html" class="cancel-button">
@@ -465,7 +403,6 @@
 
                 </div>
 
-
                 <p id="form-message" role="status"></p>
 
             </form>
@@ -475,7 +412,7 @@
     </main>
 
 
-    <!-- PHOTO CLASSIQUE : TRANSFERT VERS L'IMAGE PRODUIT -->
+    <!-- TRANSFERT DE LA PHOTO CLASSIQUE -->
     <script>
     document.addEventListener("DOMContentLoaded", () => {
 
@@ -488,34 +425,24 @@
         const productImageInput =
             document.getElementById("product-image");
 
-        const originalPreview =
-            document.getElementById("original-preview");
-
-        const imagePreview =
-            document.getElementById("image-preview");
-
-        if (!classicCameraButton ||
+        if (
+            !classicCameraButton ||
             !classicCameraInput ||
-            !productImageInput) {
+            !productImageInput
+        ) {
             return;
         }
 
-
-        // OUVRIR L'APPAREIL PHOTO CLASSIQUE
         classicCameraButton.addEventListener("click", () => {
             classicCameraInput.click();
         });
 
-
-        // UTILISER LA PHOTO PRISE COMME IMAGE DU PRODUIT
         classicCameraInput.addEventListener("change", () => {
 
             const file = classicCameraInput.files[0];
 
             if (!file) return;
 
-
-            // VERIFICATION DU FORMAT
             const allowedTypes = [
                 "image/jpeg",
                 "image/png",
@@ -523,81 +450,32 @@
             ];
 
             if (!allowedTypes.includes(file.type)) {
-
                 alert("Format non accepté. Utilisez JPG, PNG ou WEBP.");
-
                 classicCameraInput.value = "";
                 return;
-
             }
 
-
-            // VERIFICATION DE LA TAILLE
             if (file.size > 5 * 1024 * 1024) {
-
                 alert("La photo ne doit pas dépasser 5 Mo.");
-
                 classicCameraInput.value = "";
                 return;
-
             }
 
-
-            // TRANSFERT VERS L'INPUT PRODUIT EXISTANT
             const transfer = new DataTransfer();
-
             transfer.items.add(file);
 
             productImageInput.files = transfer.files;
 
-
-            // DECLENCHEMENT DE L'EVENEMENT CHANGE
             productImageInput.dispatchEvent(
-                new Event("change", {
-                    bubbles: true
-                })
+                new Event("change", { bubbles: true })
             );
 
-
-            // APERÇU PHOTO CLASSIQUE
-            const previewURL = URL.createObjectURL(file);
-
-            if (originalPreview) {
-
-                originalPreview.innerHTML = `
-                    <img
-                        src="${previewURL}"
-                        alt="Photo originale du produit"
-                        style="max-width:100%;height:auto;border-radius:10px;"
-                    >
-                `;
-
-            }
-
-            if (imagePreview) {
-
-                imagePreview.innerHTML = `
-                    <img
-                        src="${previewURL}"
-                        alt="Photo du produit"
-                        style="max-width:100%;height:auto;border-radius:10px;"
-                    >
-                `;
-
-            }
-
-
-            // RESET INPUT CAMERA POUR PERMETTRE UNE NOUVELLE PHOTO
             classicCameraInput.value = "";
 
         });
 
-
     });
     </script>
-
-
-    <script src="camera-scanner.js"></script>
 
 </body>
 </html>
