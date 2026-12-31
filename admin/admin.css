@@ -1392,3 +1392,55 @@ body.admin-page h3 {
     padding: 12px 20px;
     cursor: pointer;
 }
+/* =====================================
+   VESUBIA SCANNER — TAILLE CAMÉRA
+===================================== */
+
+#auto-scan-panel {
+    width: 100%;
+}
+
+.auto-scan-camera {
+    position: relative !important;
+    width: 100% !important;
+    height: min(75vh, 700px) !important;
+    min-height: 400px !important;
+    overflow: hidden !important;
+    background: #000 !important;
+    border-radius: 16px;
+}
+
+#auto-scan-video {
+    position: absolute !important;
+    inset: 0 !important;
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none !important;
+    object-fit: cover !important;
+    object-position: center !important;
+}
+
+#auto-scan-overlay {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    pointer-events: none !important;
+}
+
+#auto-scan-status {
+    position: absolute !important;
+    z-index: 5;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    text-align: center;
+}
+
+@media (max-width: 600px) {
+    .auto-scan-camera {
+        height: 65vh !important;
+        min-height: 350px !important;
+    }
+}
