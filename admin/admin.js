@@ -662,6 +662,7 @@
                 stock: Number(document.getElementById("product-stock").value),
                 category: document.getElementById("product-category").value,
                 condition: document.getElementById("product-condition").value,
+    
                 image_url: imageData.publicUrl,
                 featured: document.getElementById("product-featured").checked
             };

@@ -13,11 +13,6 @@
    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase.js"></script>
 
-<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
-<script src="card-recognition.js" defer></script>
-
-<script id="vesubia-opencv" async src="https://docs.opencv.org/4.x/opencv.js"></script>
-<script src="card-scanner.js" defer></script>
 <script src="card-scanner-new.js" defer></script>
 <script src="admin.js" defer></script>
 </head>
@@ -340,26 +335,21 @@
                     </select>
 
 
-                    <!-- ÉTAT DU PRODUIT -->
-                    <label for="product-condition">
-                        État du produit
-                    </label>
+                    <!-- ÉTAT DE L'ARTICLE -->
+<label for="product-condition">
+    État de l'article
+</label>
 
-                    <select id="product-condition" required>
-
-                        <option value="">
-                            Choisir l'état du produit
-                        </option>
-
-                        <option value="Bon">Bon</option>
-                        <option value="Très bon">Très bon</option>
-                        <option value="Excellent">Excellent</option>
-                        <option value="Neuf">Neuf</option>
-
-                    </select>
-
-                </section>
-
+<select id="product-condition" required>
+    <option value="">Choisir l'état</option>
+    <option value="Mint">Mint</option>
+    <option value="Near Mint">Near Mint</option>
+    <option value="Excellent">Excellent</option>
+    <option value="Good">Good</option>
+    <option value="Lightly Played">Lightly Played</option>
+    <option value="Played">Played</option>
+    <option value="Poor">Poor</option>
+</select>
 
                 <!-- 03. MISE EN AVANT -->
                 <section class="form-section">
