@@ -40,6 +40,7 @@
     let retakeButton = null;
     let mode = "closed";
     let detectionFinished = false;
+    let manualCorrectionNeeded = false;
 
     function setStatus(message) {
         status.textContent = message;
@@ -98,7 +99,7 @@
         }
 
         if (validateButton) {
-            validateButton.hidden = mode !== "editor";
+            validateButton.hidden = mode !== "editor" || !manualCorrectionNeeded;
             validateButton.disabled = busy || !workerReady || !detectionFinished;
             validateButton.style.opacity = validateButton.disabled ? "0.5" : "1";
         }
@@ -347,8 +348,7 @@
 
         drawCorners();
     });
-
-    function stopDragging() {
+    *    function stopDragging() {
         if (dragging !== -1) {
             dragging = -1;
             setStatus("Cadrage ajusté. Vérifie les quatre coins.");
@@ -679,18 +679,21 @@
                     corners = data.corners;
                     drawCorners();
 
-                    setStatus(
-                        "Carte détectée automatiquement ! Vérifie les coins, puis redresse."
-                    );
+                    manualCorrectionNeeded = false;
+                    setStatus("Carte détectée ! Redressement automatique...");
+                    updateButtons();
+                    validatePhoto();
+
                 } else {
                     fallbackCorners();
+                    manualCorrectionNeeded = true;
 
                     setStatus(
                         "Contour non détecté avec certitude. Place les quatre points sur les bords de la carte."
                     );
+                    updateButtons();
                 }
 
-                updateButtons();
                 return;
             }
 
@@ -699,6 +702,7 @@
                 detectionFinished = true;
 
                 fallbackCorners();
+                manualCorrectionNeeded = true;
 
                 setStatus(
                     "Détection automatique impossible. Ajuste les quatre points manuellement."
@@ -721,8 +725,7 @@
             console.error(error);
         };
     }
-
-    async function startCamera() {
+        async function startCamera() {
         closeScanner();
 
         panel.hidden = false;
@@ -843,12 +846,13 @@
             mode = "editor";
             corners = [];
             detectionFinished = false;
+            manualCorrectionNeeded = false;
             busy = true;
 
             updateButtons();
 
             setStatus(
-                "Analyse du contour extérieur et des coins arrondis..."
+                "Analyse automatique des contours de la carte..."
             );
 
             const frame = pctx.getImageData(
@@ -884,6 +888,7 @@
 
         corners = [];
         detectionFinished = false;
+        manualCorrectionNeeded = false;
         mode = "camera";
 
         video.style.display = "block";
@@ -931,7 +936,7 @@
         busy = true;
         updateButtons();
 
-        setStatus("Redressement et détourage de la carte...");
+        setStatus("Redressement et détourage automatique de la carte...");
 
         try {
             const frame = photoCanvas
@@ -1025,8 +1030,7 @@
         context.quadraticCurveTo(x, y, x + r, y);
         context.closePath();
     }
-
-    // Bouton d'enregistrement ajouté automatiquement au résultat.
+        // Bouton d'enregistrement ajouté automatiquement au résultat.
     function ensureSaveButton() {
         if (saveButton) return;
 
