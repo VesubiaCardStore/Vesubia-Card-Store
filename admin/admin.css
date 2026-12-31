@@ -1444,3 +1444,53 @@ body.admin-page h3 {
         min-height: 350px !important;
     }
 }
+/* CORRECTION FORCÉE DU SCANNER VESUBIA */
+#auto-scan-panel {
+  width: 100% !important;
+  max-width: none !important;
+}
+
+#auto-scan-panel .auto-scan-camera {
+  position: relative !important;
+  display: block !important;
+  width: 100% !important;
+  height: 75vh !important;
+  min-height: 450px !important;
+  max-height: 800px !important;
+  overflow: hidden !important;
+  background: #000 !important;
+}
+
+#auto-scan-panel #auto-scan-video {
+  position: absolute !important;
+  inset: 0 !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  object-fit: contain !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  z-index: 1 !important;
+}
+
+#auto-scan-white-guide {
+  display: block !important;
+  z-index: 5 !important;
+}
+
+#auto-scan-panel .auto-scan-actions button {
+  display: inline-block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  position: relative !important;
+  z-index: 10 !important;
+}
+
+@media (max-width: 600px) {
+  #auto-scan-panel .auto-scan-camera {
+    height: 65vh !important;
+    min-height: 350px !important;
+  }
+}
