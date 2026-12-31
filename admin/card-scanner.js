@@ -1,9 +1,8 @@
 
 /* ==========================================
-   VESUBIA DIGITAL SCAN — V8
+   VESUBIA DIGITAL SCAN — V8.1
    Détection extérieure
    Redressement automatique
-   Recadrage sans marge
    Coins arrondis transparents
 ========================================== */
 
@@ -11,19 +10,30 @@
     "use strict";
 
     const MAX_PROCESS_SIZE = 1600;
-    const CARD_RATIO = 88 / 63;
     const MIN_CARD_AREA = 0.02;
     const MAX_CARD_AREA = 0.90;
     const CORNER_RADIUS_RATIO = 0.055;
 
     // ==========================================
-    // CHARGEMENT OPENCV
+    // OPENCV
     // ==========================================
 
+    let openCVPromise = null;
+
     function waitForOpenCV() {
-        return new Promise((resolve, reject) => {
+        if (
+            window.cv &&
+            window.cv.Mat &&
+            window.cv.imread &&
+            window.cv.warpPerspective
+        ) {
+            return Promise.resolve(window.cv);
+        }
+
+        if (openCVPromise) return openCVPromise;
+
+        openCVPromise = new Promise((resolve, reject) => {
             const startedAt = Date.now();
-            const timeout = 30000;
 
             function check() {
                 if (
@@ -36,10 +46,13 @@
                     return;
                 }
 
-                if (Date.now() - startedAt > timeout) {
+                if (Date.now() - startedAt > 45000) {
+                    openCVPromise = null;
+
                     reject(new Error(
-                        "OpenCV ne s'est pas chargé. Recharge la page et réessaie."
+                        "OpenCV ne s'est pas chargé. Vérifie ta connexion puis réessaie."
                     ));
+
                     return;
                 }
 
@@ -48,6 +61,8 @@
 
             check();
         });
+
+        return openCVPromise;
     }
 
     // ==========================================
@@ -66,6 +81,7 @@
 
             image.onerror = () => {
                 URL.revokeObjectURL(url);
+
                 reject(new Error(
                     "Impossible de lire la photographie."
                 ));
@@ -217,8 +233,8 @@
                             dimensions.height / dimensions.width;
 
                         if (
-                            ratio < 1.25 ||
-                            ratio > 1.55 ||
+                            ratio < 1.20 ||
+                            ratio > 1.65 ||
                             dimensions.width < 50 ||
                             dimensions.height < 70
                         ) {
@@ -226,7 +242,7 @@
                         }
 
                         const ratioScore =
-                            1 - Math.abs(ratio - CARD_RATIO) / 0.20;
+                            1 - Math.abs(ratio - (88 / 63)) / 0.20;
 
                         const areaScore = area / imageArea;
 
@@ -290,11 +306,7 @@
                 new cv.Size(3, 3)
             );
 
-            cv.dilate(
-                edges,
-                edges,
-                kernel
-            );
+            cv.dilate(edges, edges, kernel);
 
             cv.findContours(
                 edges,
@@ -322,7 +334,7 @@
     }
 
     // ==========================================
-    // DÉTECTION DE SECOURS — OTSU
+    // DÉTECTION DE SECOURS
     // ==========================================
 
     function detectFromThreshold(cv, source, imageArea) {
@@ -428,41 +440,34 @@
         ctx.lineTo(width - radius, 0);
 
         ctx.quadraticCurveTo(
-            width,
-            0,
-            width,
-            radius
+            width, 0,
+            width, radius
         );
 
         ctx.lineTo(width, height - radius);
 
         ctx.quadraticCurveTo(
-            width,
-            height,
-            width - radius,
-            height
+            width, height,
+            width - radius, height
         );
 
         ctx.lineTo(radius, height);
 
         ctx.quadraticCurveTo(
-            0,
-            height,
-            0,
-            height - radius
+            0, height,
+            0, height - radius
         );
 
         ctx.lineTo(0, radius);
 
         ctx.quadraticCurveTo(
-            0,
-            0,
-            radius,
-            0
+            0, 0,
+            radius, 0
         );
 
         ctx.closePath();
         ctx.fill();
+
         ctx.globalCompositeOperation = "source-over";
     }
 
@@ -475,6 +480,10 @@
             throw new Error("Fichier image invalide.");
         }
 
+        if (!file.type.startsWith("image/")) {
+            throw new Error("Le fichier sélectionné n'est pas une image.");
+        }
+
         const cv = await waitForOpenCV();
         const image = await loadImage(file);
 
@@ -482,7 +491,6 @@
             throw new Error("Photographie vide ou invalide.");
         }
 
-        // Réduction pour limiter la charge sur le téléphone
         const scale = Math.min(
             1,
             MAX_PROCESS_SIZE / Math.max(
@@ -531,14 +539,12 @@
         try {
             const imageArea = source.cols * source.rows;
 
-            // Détection principale
             let corners = detectFromEdges(
                 cv,
                 source,
                 imageArea
             );
 
-            // Détection de secours
             if (!corners) {
                 corners = detectFromThreshold(
                     cv,
@@ -553,7 +559,6 @@
                 );
             }
 
-            // Aucun agrandissement : contour détecté uniquement
             const dimensions = getDimensions(corners);
 
             const width = Math.round(dimensions.width);
@@ -569,7 +574,6 @@
                 );
             }
 
-            // Vérification des quatre coins
             const valid = corners.every(point =>
                 Number.isFinite(point.x) &&
                 Number.isFinite(point.y) &&
@@ -585,20 +589,18 @@
                 );
             }
 
-            // Points de destination
             destinationPoints = cv.matFromArray(
                 4,
                 1,
                 cv.CV_32FC2,
                 [
                     0, 0,
-                    width, 0,
-                    width, height,
-                    0, height
+                    width - 1, 0,
+                    width - 1, height - 1,
+                    0, height - 1
                 ]
             );
 
-            // Points détectés sur la photographie
             sourcePoints = cv.matFromArray(
                 4,
                 1,
@@ -611,7 +613,6 @@
                 ]
             );
 
-            // Calcul de perspective
             transform = cv.getPerspectiveTransform(
                 sourcePoints,
                 destinationPoints
@@ -629,21 +630,18 @@
                 new cv.Scalar(255, 255, 255, 255)
             );
 
-            // Export de l'image redressée
             const outputCanvas = document.createElement("canvas");
             outputCanvas.width = width;
             outputCanvas.height = height;
 
             cv.imshow(outputCanvas, result);
 
-            // Arrondi des quatre coins
             roundCardCorners(
                 outputCanvas,
                 width,
                 height
             );
 
-            // Export PNG avec transparence
             const outputFile = await new Promise((resolve, reject) => {
                 outputCanvas.toBlob(blob => {
                     if (!blob) {
@@ -664,8 +662,14 @@
                 }, "image/png");
             });
 
+            if (outputFile.size > 5 * 1024 * 1024) {
+                throw new Error(
+                    "L'image finale dépasse 5 Mo."
+                );
+            }
+
             console.log(
-                "VESUBIA DIGITAL SCAN V8 : scan terminé.",
+                "VESUBIA DIGITAL SCAN V8.1 : scan terminé.",
                 width,
                 "x",
                 height
@@ -689,6 +693,6 @@
 
     window.scanPokemonCard = scanPokemonCard;
 
-    console.log("Vesubia Digital Scan V8 chargé.");
+    console.log("Vesubia Digital Scan V8.1 chargé.");
 
 })();

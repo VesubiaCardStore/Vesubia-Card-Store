@@ -438,7 +438,7 @@
     });
 
     // ==========================================
-    // NUMÉRISATION ET AMÉLIORATION DE LA PHOTO
+    // AMÉLIORATION DE LA PHOTO
     // ==========================================
 
     async function enhanceCardImage(file, quality) {
@@ -510,6 +510,10 @@
             );
         }
     }
+
+    // ==========================================
+    // NUMÉRISATION MANUELLE SI LE BOUTON EXISTE
+    // ==========================================
 
     scanCardButton?.addEventListener("click", async () => {
         if (isProcessingImage) return;
@@ -662,7 +666,6 @@
                 stock: Number(document.getElementById("product-stock").value),
                 category: document.getElementById("product-category").value,
                 condition: document.getElementById("product-condition").value,
-    
                 image_url: imageData.publicUrl,
                 featured: document.getElementById("product-featured").checked
             };

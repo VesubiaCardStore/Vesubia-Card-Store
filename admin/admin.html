@@ -7,15 +7,14 @@
 
     <title>Administration | Vesubia Card Store</title>
     <link rel="icon" type="image/png" href="logorouge.png">
-
     <link rel="stylesheet" href="admin.css">
 
-   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supabase.js"></script>
-<script src="card-recognition.js" defer></script>
-
-<script src="card-scanner-new.js" defer></script>
-<script src="admin.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase.js"></script>
+    <script src="card-recognition.js" defer></script>
+    <script src="card-scanner.js" defer></script>
+    <script src="card-scanner-new.js" defer></script>
+    <script src="admin.js" defer></script>
 </head>
 
 <body class="admin-page">
@@ -33,25 +32,20 @@
             <a href="dashboard.html" class="admin-header-link admin-dashboard-button">
                 Retour dashboard
             </a>
-
             <button id="logout-button" class="admin-logout" hidden>
                 Déconnexion
             </button>
         </div>
     </header>
 
-
     <main class="admin-container">
 
-        <!-- CONNEXION -->
         <section id="login-section" class="form-section">
-
             <span class="admin-eyebrow">ESPACE SÉCURISÉ</span>
             <h1>Connexion administrateur</h1>
             <p>Connectez-vous pour gérer la boutique Vesubia.</p>
 
             <form id="login-form">
-
                 <label for="login-email">Adresse e-mail</label>
                 <input
                     type="email"
@@ -75,12 +69,9 @@
                 </button>
 
                 <p id="login-message" role="status"></p>
-
             </form>
         </section>
 
-
-        <!-- FORMULAIRE PRODUIT -->
         <section id="product-section" hidden>
 
             <section class="admin-welcome">
@@ -89,12 +80,9 @@
                 <p>Ajoutez une nouveauté à votre boutique.</p>
             </section>
 
-
             <form id="product-form" class="product-form">
 
-                <!-- 01. PHOTO DU PRODUIT -->
                 <section class="form-section scanner-section">
-
                     <div class="scanner-heading">
                         <span class="admin-eyebrow">VESUBIA DIGITAL SCAN</span>
                         <h2>01. Photo du produit</h2>
@@ -104,10 +92,8 @@
                         </p>
                     </div>
 
-
                     <div class="scanner-upload">
 
-                        <!-- SCANNER AUTOMATIQUE -->
                         <div id="vesubia-auto-scanner">
 
                             <button type="button" id="auto-scan-open">
@@ -115,9 +101,7 @@
                             </button>
 
                             <div id="auto-scan-panel" hidden>
-
                                 <div class="auto-scan-camera">
-
                                     <video
                                         id="auto-scan-video"
                                         autoplay
@@ -130,22 +114,16 @@
                                     <div id="auto-scan-status">
                                         Placez votre carte dans le cadre
                                     </div>
-
                                 </div>
 
                                 <div class="auto-scan-actions">
-
                                     <button type="button" id="auto-scan-close">
                                         Fermer
                                     </button>
-
                                 </div>
-
                             </div>
 
-
                             <div id="auto-scan-result" hidden>
-
                                 <h3>Carte numérisée</h3>
 
                                 <img
@@ -156,17 +134,11 @@
                                 <button type="button" id="auto-scan-retry">
                                     Recommencer
                                 </button>
-
                             </div>
-
                         </div>
 
-
-                        <!-- PHOTO CLASSIQUE -->
                         <div class="classic-product-photo">
-
                             <h3>📸 Prendre une photo</h3>
-
                             <p>
                                 Pour les coffrets, boosters, accessoires
                                 et autres produits.
@@ -187,15 +159,10 @@
                                 capture="environment"
                                 hidden
                             >
-
                         </div>
 
-
-                        <!-- IMPORT IMAGE -->
                         <div class="classic-product-import">
-
                             <h3>🖼️ Importer une image</h3>
-
                             <p>
                                 Sélectionnez une image depuis votre ordinateur
                                 ou votre téléphone.
@@ -216,21 +183,15 @@
                             >
 
                             <small>JPG, PNG ou WEBP · 5 Mo maximum</small>
-
                         </div>
-
                     </div>
 
-
-                    <!-- APERÇU -->
                     <div class="scanner-preview">
-
                         <div class="scanner-preview-heading">
                             <h3>Aperçu du produit</h3>
                         </div>
 
                         <div class="scanner-preview-grid">
-
                             <div class="scanner-preview-card">
                                 <span>PHOTO ORIGINALE</span>
                                 <div id="original-preview"></div>
@@ -240,23 +201,14 @@
                                 <span>RÉSULTAT FINAL</span>
                                 <div id="image-preview" class="image-preview"></div>
                             </div>
-
                         </div>
-
                     </div>
-
                 </section>
 
-
-                <!-- 02. INFORMATIONS DU PRODUIT -->
                 <section class="form-section">
-
                     <h2>02. Informations du produit</h2>
 
-                    <label for="product-name">
-                        Nom du produit
-                    </label>
-
+                    <label for="product-name">Nom du produit</label>
                     <input
                         type="text"
                         id="product-name"
@@ -264,11 +216,7 @@
                         required
                     >
 
-
-                    <label for="product-description">
-                        Description
-                    </label>
-
+                    <label for="product-description">Description</label>
                     <textarea
                         id="product-description"
                         rows="5"
@@ -276,15 +224,9 @@
                         required
                     ></textarea>
 
-
                     <div class="form-row">
-
                         <div>
-
-                            <label for="product-price">
-                                Prix (€)
-                            </label>
-
+                            <label for="product-price">Prix (€)</label>
                             <input
                                 type="number"
                                 id="product-price"
@@ -293,16 +235,10 @@
                                 placeholder="89.90"
                                 required
                             >
-
                         </div>
 
-
                         <div>
-
-                            <label for="product-stock">
-                                Stock disponible
-                            </label>
-
+                            <label for="product-stock">Stock disponible</label>
                             <input
                                 type="number"
                                 id="product-stock"
@@ -311,77 +247,51 @@
                                 placeholder="10"
                                 required
                             >
-
                         </div>
-
                     </div>
 
-
-                    <label for="product-category">
-                        Catégorie
-                    </label>
-
+                    <label for="product-category">Catégorie</label>
                     <select id="product-category" required>
-
-                        <option value="">
-                            Choisir une catégorie
-                        </option>
-
+                        <option value="">Choisir une catégorie</option>
                         <option value="boosters">Boosters</option>
                         <option value="coffrets">Coffrets</option>
                         <option value="displays">Displays</option>
                         <option value="cartes">Cartes à l'unité</option>
                         <option value="accessoires">Accessoires</option>
-
                     </select>
 
+                    <label for="product-condition">État de l'article</label>
+                    <select id="product-condition" required>
+                        <option value="">Choisir l'état</option>
+                        <option value="Mint">Mint</option>
+                        <option value="Near Mint">Near Mint</option>
+                        <option value="Excellent">Excellent</option>
+                        <option value="Good">Good</option>
+                        <option value="Lightly Played">Lightly Played</option>
+                        <option value="Played">Played</option>
+                        <option value="Poor">Poor</option>
+                    </select>
+                </section>
 
-                    <!-- ÉTAT DE L'ARTICLE -->
-<label for="product-condition">
-    État de l'article
-</label>
-
-<select id="product-condition" required>
-    <option value="">Choisir l'état</option>
-    <option value="Mint">Mint</option>
-    <option value="Near Mint">Near Mint</option>
-    <option value="Excellent">Excellent</option>
-    <option value="Good">Good</option>
-    <option value="Lightly Played">Lightly Played</option>
-    <option value="Played">Played</option>
-    <option value="Poor">Poor</option>
-</select>
-
-                <!-- 03. MISE EN AVANT -->
                 <section class="form-section">
-
                     <h2>03. Mise en avant</h2>
 
                     <label class="featured-option">
-
                         <input
                             type="checkbox"
                             id="product-featured"
                         >
 
                         <span>
-                            <strong>
-                                Afficher ce produit à la une
-                            </strong>
-
+                            <strong>Afficher ce produit à la une</strong>
                             <small>
                                 Le produit pourra apparaître sur la page d'accueil.
                             </small>
                         </span>
-
                     </label>
-
                 </section>
 
-
-                <!-- PUBLICATION -->
                 <div class="form-buttons">
-
                     <a href="dashboard.html" class="cancel-button">
                         Annuler
                     </a>
@@ -393,22 +303,16 @@
                     >
                         Publier le produit
                     </button>
-
                 </div>
 
                 <p id="form-message" role="status"></p>
 
             </form>
-
         </section>
-
     </main>
 
-
-    <!-- TRANSFERT DE LA PHOTO CLASSIQUE -->
     <script>
     document.addEventListener("DOMContentLoaded", () => {
-
         const classicCameraButton =
             document.getElementById("classic-camera-button");
 
@@ -431,9 +335,7 @@
         });
 
         classicCameraInput.addEventListener("change", () => {
-
             const file = classicCameraInput.files[0];
-
             if (!file) return;
 
             const allowedTypes = [
@@ -456,7 +358,6 @@
 
             const transfer = new DataTransfer();
             transfer.items.add(file);
-
             productImageInput.files = transfer.files;
 
             productImageInput.dispatchEvent(
@@ -464,9 +365,7 @@
             );
 
             classicCameraInput.value = "";
-
         });
-
     });
     </script>
 
