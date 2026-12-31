@@ -144,30 +144,63 @@
     guide.style.display = "block";
   }
 
-  function capturePhoto() {
-    if (!video.videoWidth || !video.videoHeight) return;
+ 
+ 
+function capturePhoto() {
+  if (!video.videoWidth || !video.videoHeight) return;
 
-    const canvas = document.createElement("canvas");
-    canvas.width = video.videoWidth;
-    canvas.height = video.videoHeight;
+  cameraActions.disabled = true;
+  setStatus("Capture de la photo…");
 
-    const ctx = canvas.getContext("2d");
-    ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+  const maxSize = 1600;
+  const ratio = Math.min(
+    1,
+    maxSize / Math.max(video.videoWidth, video.videoHeight)
+  );
+
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.round(video.videoWidth * ratio);
+  canvas.height = Math.round(video.videoHeight * ratio);
+
+  const ctx = canvas.getContext("2d", { alpha: false });
+  ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+  canvas.toBlob((blob) => {
+    if (!blob) {
+      cameraActions.disabled = false;
+      setStatus("Erreur pendant la capture. Réessaie.");
+      return;
+    }
+
+    if (capturedImage && capturedImage.src.startsWith("blob:")) {
+      URL.revokeObjectURL(capturedImage.src);
+    }
 
     capturedImage = new Image();
-    capturedImage.onload = showCropEditor;
-    capturedImage.src = canvas.toDataURL("image/jpeg", 0.96);
 
-    stopCamera();
-    video.style.display = "none";
+    capturedImage.onload = () => {
+      stopCamera();
+      video.style.display = "none";
 
-    const guide = $("auto-scan-white-guide");
-    if (guide) guide.style.display = "none";
+      const guide = $("auto-scan-white-guide");
+      if (guide) guide.style.display = "none";
 
-    cameraActions.style.display = "none";
-    cropActions.style.display = "flex";
-    setStatus("Déplace les quatre coins blancs pour suivre les bords de la carte.");
-  }
+      cameraActions.style.display = "none";
+      cameraActions.disabled = false;
+      cropActions.style.display = "flex";
+
+      showCropEditor();
+      setStatus("Déplace les quatre coins blancs pour suivre la carte.");
+    };
+
+    capturedImage.onerror = () => {
+      cameraActions.disabled = false;
+      setStatus("Impossible de charger la photo.");
+    };
+
+    capturedImage.src = URL.createObjectURL(blob);
+  }, "image/jpeg", 0.88);
+}
 
   function showCropEditor() {
     const cameraBox = panel.querySelector(".auto-scan-camera");
