@@ -1,6 +1,5 @@
 // ==========================================
 // VESUBIA CARD STORE - GESTION DES PRODUITS
-// Fichier : admin/products.js
 // ==========================================
 
 (() => {
@@ -10,15 +9,9 @@
     let selectedProduct = null;
     let currentUser = null;
 
-    let list;
-    let count;
-    let message;
-    let modal;
-    let editForm;
-    let closeModal;
-    let logoutButton;
+    let list, count, message, modal, editForm, closeModal, logoutButton;
 
-    const $ = (id) => document.getElementById(id);
+    const $ = id => document.getElementById(id);
 
     function showMessage(text, isError = false) {
         if (!message) return;
@@ -26,27 +19,25 @@
         message.style.color = isError ? "#ff7772" : "";
     }
 
-    function getStoragePath(publicUrl, bucket) {
-        if (typeof publicUrl !== "string") return null;
+    function getStoragePath(url) {
+        if (!url) return null;
 
-        const marker = `/storage/v1/object/public/${bucket}/`;
-        const index = publicUrl.indexOf(marker);
+        const marker = "/storage/v1/object/public/product-images/";
+        const index = url.indexOf(marker);
 
         if (index === -1) return null;
 
-        const encodedPath = publicUrl
-            .slice(index + marker.length)
-            .split("?")[0];
-
         try {
-            return decodeURIComponent(encodedPath);
+            return decodeURIComponent(
+                url.slice(index + marker.length).split("?")[0]
+            );
         } catch {
-            return encodedPath;
+            return url.slice(index + marker.length).split("?")[0];
         }
     }
 
     async function checkAdmin(user) {
-        const { data, error } = await window.supabaseClient
+        const { data, error } = await supabaseClient
             .from("admin_users")
             .select("user_id")
             .eq("user_id", user.id)
@@ -78,7 +69,6 @@
             image.alt = product.name || "Produit";
             image.loading = "lazy";
             image.onerror = () => image.remove();
-
             card.appendChild(image);
         }
 
@@ -114,19 +104,15 @@
         editButton.type = "button";
         editButton.className = "edit-product-button";
         editButton.textContent = "Modifier";
-
-        editButton.addEventListener("click", () => {
-            openEdit(product.id);
-        });
+        editButton.addEventListener("click", () => openEdit(product.id));
 
         const deleteButton = document.createElement("button");
         deleteButton.type = "button";
         deleteButton.className = "delete-product-button";
         deleteButton.textContent = "Supprimer";
-
-        deleteButton.addEventListener("click", () => {
-            deleteProduct(product.id, deleteButton);
-        });
+        deleteButton.addEventListener("click", () =>
+            deleteProduct(product.id, deleteButton)
+        );
 
         actions.append(editButton, deleteButton);
 
@@ -146,26 +132,22 @@
     }
 
     // ==========================================
-    // CHARGEMENT DES PRODUITS
+    // CHARGEMENT
     // ==========================================
 
     async function loadProducts() {
-        if (!list) return;
-
         list.textContent = "Chargement des produits...";
         showMessage("");
 
-        const { data, error } = await window.supabaseClient
+        const { data, error } = await supabaseClient
             .from("products")
             .select("*")
             .order("created_at", { ascending: false });
 
         if (error) {
-            console.error("Erreur chargement produits :", error);
-
+            console.error("Erreur chargement :", error);
             list.textContent = "Impossible de charger les produits.";
-            showMessage("Erreur Supabase : " + error.message, true);
-
+            showMessage(error.message, true);
             return;
         }
 
@@ -181,7 +163,7 @@
 
         list.replaceChildren();
 
-        if (currentProducts.length === 0) {
+        if (!currentProducts.length) {
             list.textContent = "Aucun produit pour le moment.";
             return;
         }
@@ -192,12 +174,11 @@
     }
 
     // ==========================================
-    // MODIFICATION D'UN PRODUIT
+    // MODIFICATION
     // ==========================================
 
-    function setFieldValue(id, value) {
+    function setField(id, value) {
         const field = $(id);
-
         if (!field) return;
 
         if (field.type === "checkbox") {
@@ -214,35 +195,28 @@
 
         if (!selectedProduct) return;
 
-        setFieldValue("edit-name", selectedProduct.name);
-        setFieldValue("edit-description", selectedProduct.description);
-        setFieldValue("edit-price", selectedProduct.price);
-        setFieldValue("edit-stock", selectedProduct.stock);
-        setFieldValue("edit-category", selectedProduct.category);
-        setFieldValue("edit-featured", selectedProduct.featured);
-        setFieldValue("edit-image", "");
+        setField("edit-name", selectedProduct.name);
+        setField("edit-description", selectedProduct.description);
+        setField("edit-price", selectedProduct.price);
+        setField("edit-stock", selectedProduct.stock);
+        setField("edit-category", selectedProduct.category);
+        setField("edit-featured", selectedProduct.featured);
+        setField("edit-image", "");
 
-        const editMessage = $("edit-message");
-
-        if (editMessage) {
-            editMessage.textContent = "";
+        if ($("edit-message")) {
+            $("edit-message").textContent = "";
         }
 
-        if (modal) {
-            modal.hidden = false;
-        }
+        if (modal) modal.hidden = false;
     }
 
     function hideModal() {
-        if (modal) {
-            modal.hidden = true;
-        }
-
+        if (modal) modal.hidden = true;
         selectedProduct = null;
     }
 
     // ==========================================
-    // ENREGISTRER LES MODIFICATIONS
+    // ENREGISTREMENT DES MODIFICATIONS
     // ==========================================
 
     async function saveEdit(event) {
@@ -250,41 +224,25 @@
 
         if (!selectedProduct || !currentUser) return;
 
-        const saveButton = $("save-edit-button");
+        const button = $("save-edit-button");
         const editMessage = $("edit-message");
-        const imageInput = $("edit-image");
-
-        const newImage = imageInput?.files?.[0] || null;
+        const newImage = $("edit-image")?.files?.[0] || null;
 
         if (newImage) {
-            const allowedTypes = [
-                "image/jpeg",
-                "image/png",
-                "image/webp"
-            ];
-
-            if (!allowedTypes.includes(newImage.type)) {
-                if (editMessage) {
-                    editMessage.textContent =
-                        "Format accepté : JPG, PNG ou WEBP.";
-                }
-
+            if (!["image/jpeg", "image/png", "image/webp"].includes(newImage.type)) {
+                editMessage.textContent = "Format accepté : JPG, PNG ou WEBP.";
                 return;
             }
 
             if (newImage.size > 5 * 1024 * 1024) {
-                if (editMessage) {
-                    editMessage.textContent =
-                        "La photo dépasse 5 Mo.";
-                }
-
+                editMessage.textContent = "La photo dépasse 5 Mo.";
                 return;
             }
         }
 
-        if (saveButton) {
-            saveButton.disabled = true;
-            saveButton.textContent = "Enregistrement...";
+        if (button) {
+            button.disabled = true;
+            button.textContent = "Enregistrement...";
         }
 
         let uploadedPath = null;
@@ -294,113 +252,92 @@
                 throw new Error("Accès administrateur refusé.");
             }
 
-            const priceValue = Number($("edit-price")?.value);
-            const stockValue = Number($("edit-stock")?.value);
+            const price = Number($("edit-price").value);
+            const stock = Number($("edit-stock").value);
 
-            if (!Number.isFinite(priceValue) || priceValue < 0) {
-                throw new Error("Le prix est invalide.");
+            if (!Number.isFinite(price) || price < 0) {
+                throw new Error("Prix invalide.");
             }
 
-            if (!Number.isInteger(stockValue) || stockValue < 0) {
-                throw new Error(
-                    "Le stock doit être un nombre entier positif ou nul."
-                );
+            if (!Number.isInteger(stock) || stock < 0) {
+                throw new Error("Stock invalide.");
             }
 
             const updatedProduct = {
-                name: $("edit-name")?.value.trim() || "",
-                description:
-                    $("edit-description")?.value.trim() || "",
-                price: priceValue,
-                stock: stockValue,
-                category: $("edit-category")?.value || "",
-                featured: Boolean($("edit-featured")?.checked)
+                name: $("edit-name").value.trim(),
+                description: $("edit-description").value.trim(),
+                price,
+                stock,
+                category: $("edit-category").value,
+                featured: $("edit-featured").checked
             };
 
             if (!updatedProduct.name) {
-                throw new Error("Le nom du produit est obligatoire.");
+                throw new Error("Le nom est obligatoire.");
             }
 
-            // Nouvelle photo facultative
-
             if (newImage) {
-                const extension =
-                    newImage.type === "image/jpeg" ? "jpg" :
-                    newImage.type === "image/png" ? "png" : "webp";
+                const extension = {
+                    "image/jpeg": "jpg",
+                    "image/png": "png",
+                    "image/webp": "webp"
+                }[newImage.type];
 
                 uploadedPath =
                     currentUser.id + "/" +
                     crypto.randomUUID() + "." + extension;
 
-                const { error: uploadError } =
-                    await window.supabaseClient.storage
-                        .from("product-images")
-                        .upload(uploadedPath, newImage, {
-                            contentType: newImage.type,
-                            upsert: false
-                        });
+                const { error: uploadError } = await supabaseClient.storage
+                    .from("product-images")
+                    .upload(uploadedPath, newImage, {
+                        contentType: newImage.type,
+                        upsert: false
+                    });
 
                 if (uploadError) throw uploadError;
 
-                const { data: imageData } =
-                    window.supabaseClient.storage
-                        .from("product-images")
-                        .getPublicUrl(uploadedPath);
+                const { data: imageData } = supabaseClient.storage
+                    .from("product-images")
+                    .getPublicUrl(uploadedPath);
 
                 updatedProduct.image_url = imageData.publicUrl;
             }
 
-            // Mise à jour Supabase
-
-            const { data: updatedRows, error } =
-                await window.supabaseClient
-                    .from("products")
-                    .update(updatedProduct)
-                    .eq("id", selectedProduct.id)
-                    .select("id");
+            const { data: updatedRows, error } = await supabaseClient
+                .from("products")
+                .update(updatedProduct)
+                .eq("id", selectedProduct.id)
+                .select("id");
 
             if (error) throw error;
 
             if (!updatedRows || updatedRows.length === 0) {
-                throw new Error(
-                    "Aucune ligne modifiée. Vérifie les droits RLS Supabase."
-                );
+                throw new Error("Aucun produit modifié. Vérifie les droits Supabase.");
             }
 
-            // Suppression de l'ancienne photo après réussite
-
             if (newImage) {
-                const oldPath = getStoragePath(
-                    selectedProduct.image_url,
-                    "product-images"
-                );
+                const oldPath = getStoragePath(selectedProduct.image_url);
 
                 if (oldPath) {
-                    const { error: removeError } =
-                        await window.supabaseClient.storage
-                            .from("product-images")
-                            .remove([oldPath]);
+                    const { error: removeError } = await supabaseClient.storage
+                        .from("product-images")
+                        .remove([oldPath]);
 
                     if (removeError) {
-                        console.warn(
-                            "Ancienne photo non supprimée :",
-                            removeError
-                        );
+                        console.warn("Ancienne photo non supprimée :", removeError);
                     }
                 }
             }
 
             hideModal();
-
-            showMessage("Produit modifié avec succès.");
-
+            showMessage("Produit modifié avec succès !");
             await loadProducts();
 
         } catch (error) {
-            console.error("Erreur modification produit :", error);
+            console.error(error);
 
             if (uploadedPath) {
-                await window.supabaseClient.storage
+                await supabaseClient.storage
                     .from("product-images")
                     .remove([uploadedPath]);
             }
@@ -410,16 +347,15 @@
             }
 
         } finally {
-            if (saveButton) {
-                saveButton.disabled = false;
-                saveButton.textContent =
-                    "Enregistrer les modifications";
+            if (button) {
+                button.disabled = false;
+                button.textContent = "Enregistrer les modifications";
             }
         }
     }
 
     // ==========================================
-    // SUPPRESSION D'UN PRODUIT
+    // SUPPRESSION
     // ==========================================
 
     async function deleteProduct(productId, button) {
@@ -429,61 +365,42 @@
 
         if (!product) return;
 
-        const confirmed = window.confirm(
+        if (!confirm(
             "Supprimer définitivement « " +
-            (product.name || "ce produit") +
+            product.name +
             " » ?\n\nCette action est irréversible."
-        );
+        )) return;
 
-        if (!confirmed) return;
-
-        if (button) {
-            button.disabled = true;
-            button.textContent = "Suppression...";
-        }
+        button.disabled = true;
+        button.textContent = "Suppression...";
 
         try {
             if (!(await checkAdmin(currentUser))) {
                 throw new Error("Accès administrateur refusé.");
             }
 
-            const { data: deletedRows, error } =
-                await window.supabaseClient
-                    .from("products")
-                    .delete()
-                    .eq("id", productId)
-                    .select("id");
+            const { data: deletedRows, error } = await supabaseClient
+                .from("products")
+                .delete()
+                .eq("id", productId)
+                .select("id");
 
             if (error) throw error;
 
             if (!deletedRows || deletedRows.length === 0) {
-                throw new Error(
-                    "Aucun produit supprimé. Vérifie les droits RLS Supabase."
-                );
+                throw new Error("Aucun produit supprimé. Vérifie les droits Supabase.");
             }
 
-            // Suppression de la photo
-
-            const imagePath = getStoragePath(
-                product.image_url,
-                "product-images"
-            );
+            const imagePath = getStoragePath(product.image_url);
 
             if (imagePath) {
-                const { error: imageError } =
-                    await window.supabaseClient.storage
-                        .from("product-images")
-                        .remove([imagePath]);
+                const { error: imageError } = await supabaseClient.storage
+                    .from("product-images")
+                    .remove([imagePath]);
 
                 if (imageError) {
-                    console.warn(
-                        "Produit supprimé, mais photo non supprimée :",
-                        imageError
-                    );
-
-                    showMessage(
-                        "Produit supprimé. La photo n'a pas pu être supprimée du stockage."
-                    );
+                    console.warn("Photo non supprimée :", imageError);
+                    showMessage("Produit supprimé, mais la photo est toujours stockée.");
                 } else {
                     showMessage("Produit et photo supprimés.");
                 }
@@ -494,14 +411,11 @@
             await loadProducts();
 
         } catch (error) {
-            console.error("Erreur suppression produit :", error);
-
+            console.error(error);
             showMessage("Erreur : " + error.message, true);
 
-            if (button) {
-                button.disabled = false;
-                button.textContent = "Supprimer";
-            }
+            button.disabled = false;
+            button.textContent = "Supprimer";
         }
     }
 
@@ -510,24 +424,13 @@
     // ==========================================
 
     async function logout() {
-        if (logoutButton) {
-            logoutButton.disabled = true;
-        }
+        if (logoutButton) logoutButton.disabled = true;
 
-        const { error } =
-            await window.supabaseClient.auth.signOut();
+        const { error } = await supabaseClient.auth.signOut();
 
         if (error) {
-            console.error("Erreur déconnexion :", error);
-
-            alert(
-                "Impossible de te déconnecter : " + error.message
-            );
-
-            if (logoutButton) {
-                logoutButton.disabled = false;
-            }
-
+            alert("Erreur de déconnexion : " + error.message);
+            if (logoutButton) logoutButton.disabled = false;
             return;
         }
 
@@ -535,7 +438,7 @@
     }
 
     // ==========================================
-    // INITIALISATION ET SÉCURITÉ
+    // INITIALISATION
     // ==========================================
 
     async function initializeProducts() {
@@ -547,22 +450,18 @@
         editForm = $("edit-form");
         closeModal = $("close-modal");
 
-        // Identifiant réel du bouton dans ton HTML
         logoutButton =
             $("dashboard-logout") || $("logout-button");
 
         if (!list) {
-            console.error(
-                "Élément #products-list introuvable dans products.html."
-            );
-
+            console.error("products-list introuvable.");
             return;
         }
 
-        if (!window.supabaseClient) {
-            list.textContent =
-                "Connexion Supabase indisponible : supabase.js n'est pas chargé.";
-
+        // On vérifie bien la connexion Supabase.
+        if (typeof supabaseClient === "undefined" || !supabaseClient) {
+            list.textContent = "Connexion Supabase indisponible.";
+            showMessage("Vérifie le chargement de supabase.js.", true);
             return;
         }
 
@@ -572,9 +471,7 @@
 
         if (modal) {
             modal.addEventListener("click", event => {
-                if (event.target === modal) {
-                    hideModal();
-                }
+                if (event.target === modal) hideModal();
             });
         }
 
@@ -587,8 +484,7 @@
         }
 
         try {
-            const { data, error } =
-                await window.supabaseClient.auth.getSession();
+            const { data, error } = await supabaseClient.auth.getSession();
 
             if (error || !data.session) {
                 window.location.replace("admin.html");
@@ -598,8 +494,7 @@
             currentUser = data.session.user;
 
             if (!(await checkAdmin(currentUser))) {
-                await window.supabaseClient.auth.signOut();
-
+                await supabaseClient.auth.signOut();
                 window.location.replace("admin.html");
                 return;
             }
@@ -607,24 +502,12 @@
             await loadProducts();
 
         } catch (error) {
-            console.error(
-                "Erreur initialisation gestion produits :",
-                error
-            );
-
-            list.textContent =
-                "Impossible de charger les produits.";
-
-            showMessage(
-                error.message || "Erreur inconnue.",
-                true
-            );
+            console.error("Erreur initialisation :", error);
+            list.textContent = "Impossible de charger les produits.";
+            showMessage(error.message, true);
         }
     }
 
-    document.addEventListener(
-        "DOMContentLoaded",
-        initializeProducts
-    );
+    document.addEventListener("DOMContentLoaded", initializeProducts);
 
 })();
