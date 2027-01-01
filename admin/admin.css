@@ -1494,3 +1494,91 @@ body.admin-page h3 {
     min-height: 350px !important;
   }
 }
+/* ==========================================
+   FENÊTRE DE MODIFICATION DES PRODUITS
+========================================== */
+
+#edit-modal[hidden] {
+    display: none !important;
+}
+
+#edit-modal:not([hidden]) {
+    display: flex !important;
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 99999 !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 20px !important;
+    box-sizing: border-box !important;
+    background: rgba(0, 0, 0, 0.85) !important;
+    overflow-y: auto !important;
+}
+
+#edit-modal .edit-modal-content {
+    position: relative !important;
+    width: 100% !important;
+    max-width: 650px !important;
+    max-height: 90vh !important;
+    overflow-y: auto !important;
+    padding: 30px !important;
+    box-sizing: border-box !important;
+    background: #151518 !important;
+    border: 1px solid rgba(255, 217, 40, 0.4) !important;
+    border-radius: 12px !important;
+    color: #F5F2E9 !important;
+}
+
+#edit-modal .edit-modal-content h2 {
+    color: #FFD928 !important;
+    margin-bottom: 25px !important;
+}
+
+#edit-modal .edit-modal-content label {
+    display: block !important;
+    margin: 15px 0 8px !important;
+    color: #F5F2E9 !important;
+}
+
+#edit-modal .edit-modal-content input:not([type="checkbox"]):not([type="file"]),
+#edit-modal .edit-modal-content textarea,
+#edit-modal .edit-modal-content select {
+    display: block !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    padding: 12px !important;
+    color: white !important;
+    background: #09090B !important;
+    border: 1px solid rgba(255, 217, 40, 0.3) !important;
+    border-radius: 6px !important;
+}
+
+#edit-modal .edit-modal-content .close-modal {
+    position: absolute !important;
+    top: 12px !important;
+    right: 15px !important;
+    color: #FFD928 !important;
+    background: transparent !important;
+    border: none !important;
+    font-size: 30px !important;
+    cursor: pointer !important;
+}
+
+#edit-modal .featured-option {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    margin: 20px 0 !important;
+}
+
+#edit-modal .featured-option input {
+    width: 18px !important;
+    height: 18px !important;
+    accent-color: #FFD928;
+}
+
+@media (max-width: 600px) {
+    #edit-modal .edit-modal-content {
+        padding: 22px 16px !important;
+    }
+}
