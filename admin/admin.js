@@ -273,8 +273,7 @@
             if (submitButton) submitButton.disabled = false;
         }
     });
-
-    // ==========================================
+        // ==========================================
     // DÉCONNEXION
     // ==========================================
 
@@ -350,7 +349,6 @@
             sourceImageFile = file;
             processedImageFile = file;
 
-            // Une image issue du scanner automatique est déjà redressée.
             currentImageIsRectified =
                 /^vesubia-(carte-traitee|card-final|scan)\./i.test(file.name);
 
@@ -474,7 +472,6 @@
             context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
             context.filter = "none";
 
-            // Garder le PNG pour préserver la transparence des coins arrondis.
             const keepTransparency = file.type === "image/png";
             const outputType = keepTransparency ? "image/png" : "image/jpeg";
             const extension = keepTransparency ? "png" : "jpg";
@@ -512,90 +509,30 @@
     }
 
     // ==========================================
-    // NUMÉRISATION MANUELLE SI LE BOUTON EXISTE
+    // LANCEMENT DU NOUVEAU SCANNER
     // ==========================================
 
-    scanCardButton?.addEventListener("click", async () => {
-        if (isProcessingImage) return;
+    scanCardButton?.addEventListener("click", () => {
+        const openScannerButton =
+            document.getElementById("auto-scan-open");
 
-        const file = sourceImageFile || imageInput?.files?.[0];
-
-        if (!file) {
-            setMessage(formMessage, "Ajoute ou prends d'abord une photo.", true);
-            return;
-        }
-
-        isProcessingImage = true;
-        scanCardButton.disabled = true;
-
-        const originalLabel = scanCardButton.textContent;
-        scanCardButton.textContent = "Traitement en cours...";
-
-        try {
+        if (!openScannerButton) {
             setMessage(
                 formMessage,
-                "Détection des contours et redressement de la carte..."
-            );
-
-            let rectifiedFile = file;
-
-            const alreadyRectified =
-                currentImageIsRectified ||
-                /^vesubia-(carte-traitee|card-final|scan)\./i.test(file.name);
-
-            // Ne pas recadrer une deuxième fois une image déjà traitée.
-            if (!alreadyRectified) {
-                if (typeof window.scanPokemonCard !== "function") {
-                    throw new Error(
-                        "Le moteur de numérisation est absent. Vérifie que card-scanner.js est chargé."
-                    );
-                }
-
-                rectifiedFile = await window.scanPokemonCard(file);
-            }
-
-            setMessage(
-                formMessage,
-                "Amélioration de la luminosité, du contraste et des couleurs..."
-            );
-
-            const quality =
-                document.getElementById("scan-quality")?.value || "balanced";
-
-            const finalFile = await enhanceCardImage(rectifiedFile, quality);
-
-            processedImageFile = finalFile;
-            sourceImageFile = finalFile;
-            currentImageIsRectified = true;
-
-            await renderFinalPreview(finalFile);
-
-            const transfer = new DataTransfer();
-            transfer.items.add(finalFile);
-            imageInput.files = transfer.files;
-
-            setMessage(
-                formMessage,
-                "Carte redressée et améliorée ! Tu peux vérifier l'aperçu puis publier."
-            );
-
-        } catch (error) {
-            console.error("Vesubia Digital Scan :", error);
-
-            setMessage(
-                formMessage,
-                error.message || "Une erreur est survenue pendant le traitement.",
+                "Le scanner caméra est introuvable. Vérifie que le bouton #auto-scan-open existe dans admin.html.",
                 true
             );
 
-        } finally {
-            isProcessingImage = false;
-            scanCardButton.disabled = false;
-            scanCardButton.textContent = originalLabel;
-        }
-    });
+            console.error(
+                "Vesubia Digital Scan : #auto-scan-open introuvable."
+            );
 
-    // ==========================================
+            return;
+        }
+
+        openScannerButton.click();
+    });
+        // ==========================================
     // PUBLICATION DU PRODUIT
     // ==========================================
 
