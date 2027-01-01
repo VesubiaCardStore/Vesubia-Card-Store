@@ -1,3 +1,4 @@
+
 // ==========================================
 // VESUBIA CARD STORE
 // GESTION DES PRODUITS ET CARTES RARES
@@ -251,6 +252,7 @@
 
     function closeProductEdit() {
         productModal.hidden = true;
+        productForm.reset();
         selectedProduct = null;
     }
 
@@ -723,8 +725,17 @@
 
             $("close-modal").addEventListener("click", closeProductEdit);
 
+            // Bouton Annuler du formulaire produit
+            const cancelProductButton = $("close-modal-cancel");
+
+            if (cancelProductButton) {
+                cancelProductButton.addEventListener("click", closeProductEdit);
+            }
+
             productModal.addEventListener("click", event => {
-                if (event.target === productModal) closeProductEdit();
+                if (event.target === productModal) {
+                    closeProductEdit();
+                }
             });
 
             productForm.addEventListener("submit", saveProductEdit);
@@ -733,7 +744,9 @@
             $("rare-cancel-button").addEventListener("click", closeRareEdit);
 
             $("rare-edit-modal").addEventListener("click", event => {
-                if (event.target.id === "rare-edit-modal") closeRareEdit();
+                if (event.target.id === "rare-edit-modal") {
+                    closeRareEdit();
+                }
             });
 
             logoutButton.addEventListener("click", logout);

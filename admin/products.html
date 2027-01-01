@@ -191,6 +191,132 @@
                 grid-column: auto;
             }
         }
+        /* FENÊTRE MODALE PRODUIT - MÊME DESIGN QUE CARTES RARES */
+
+#edit-modal {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 99999 !important;
+    display: none;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 15px !important;
+    background: rgba(0, 0, 0, .85) !important;
+    box-sizing: border-box !important;
+}
+
+#edit-modal[hidden] {
+    display: none !important;
+}
+
+#edit-modal:not([hidden]) {
+    display: flex !important;
+}
+
+#edit-modal .edit-modal-content {
+    position: relative;
+    width: 100%;
+    max-width: 650px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 24px;
+    box-sizing: border-box;
+    background: #191919;
+    border: 1px solid #555;
+    border-radius: 12px;
+    color: white;
+}
+
+#edit-modal h2 {
+    color: #ffd52a;
+    margin: 10px 0 25px;
+}
+
+#edit-modal #edit-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 13px;
+}
+
+#edit-modal #edit-form > label {
+    display: block;
+    font-size: 14px;
+}
+
+#edit-modal #edit-form input:not([type="checkbox"]):not([type="file"]),
+#edit-modal #edit-form textarea,
+#edit-modal #edit-form select {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 6px;
+    padding: 11px;
+    border: 1px solid #555;
+    border-radius: 6px;
+    background: #101010;
+    color: white;
+}
+
+#edit-modal #edit-form textarea {
+    min-height: 100px;
+}
+
+#edit-modal #edit-form > label[for="edit-description"],
+#edit-modal #edit-form > #edit-description,
+#edit-modal #edit-form > label[for="edit-category"],
+#edit-modal #edit-form > #edit-category,
+#edit-modal #edit-form > label[for="edit-image"],
+#edit-modal #edit-form > #edit-image,
+#edit-modal #edit-form > .featured-option,
+#edit-modal #edit-form > #save-edit-button,
+#edit-modal #edit-form > #edit-message {
+    grid-column: 1 / -1;
+}
+
+#edit-modal .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 13px;
+}
+
+#edit-modal .close-modal {
+    position: absolute;
+    top: 12px;
+    right: 15px;
+    color: white;
+    background: #444;
+    border: 0;
+    border-radius: 5px;
+    padding: 5px 10px;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+#edit-modal .featured-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#edit-modal #save-edit-button {
+    justify-self: start;
+    margin-top: 5px;
+}
+
+@media (max-width: 520px) {
+    #edit-modal .edit-modal-content {
+        padding: 20px 15px;
+    }
+
+    #edit-modal #edit-form,
+    #edit-modal .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    #edit-modal #edit-form > * {
+        grid-column: 1 !important;
+    }
+}
     </style>
 </head>
 
