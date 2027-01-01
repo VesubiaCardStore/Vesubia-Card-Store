@@ -1,50 +1,245 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gestion des produits | Vesubia Card Store</title>
-<link rel="icon" type="image/png" href="logorouge.png">
+    <title>Gestion des publications | Vesubia Card Store</title>
+    <link rel="icon" type="image/png" href="logorouge.png">
     <link rel="stylesheet" href="admin.css">
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="supabase.js"></script>
     <script src="products.js" defer></script>
+
+    <style>
+        .management-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 25px 0;
+        }
+
+        .management-tabs button {
+            padding: 13px 22px;
+            border: 1px solid #555;
+            border-radius: 7px;
+            background: #191919;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .management-tabs button.active {
+            background: #ffd52a;
+            border-color: #ffd52a;
+            color: #111;
+        }
+
+        .management-panel[hidden] {
+            display: none !important;
+        }
+
+        .rare-admin-card {
+            background: #171719;
+            border: 1px solid #393939;
+            border-radius: 10px;
+            padding: 14px;
+            color: white;
+        }
+
+        .rare-admin-card img {
+            width: 100%;
+            height: 190px;
+            object-fit: contain;
+            background: #101010;
+            border-radius: 7px;
+        }
+
+        .rare-admin-card h3 {
+            margin: 12px 0;
+        }
+
+        .rare-admin-card p {
+            overflow-wrap: anywhere;
+        }
+
+        .management-card-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 14px;
+        }
+
+        .management-card-actions button {
+            padding: 9px 12px;
+            border-radius: 6px;
+            border: 1px solid #555;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .management-edit {
+            background: #ffd52a;
+            color: #111;
+        }
+
+        .management-hide {
+            background: #333;
+            color: white;
+        }
+
+        .management-delete {
+            background: #a51f2b;
+            color: white;
+        }
+
+        .rare-edit-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 99999;
+            background: rgba(0,0,0,.85);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+        }
+
+        .rare-edit-modal.open {
+            display: flex;
+        }
+
+        .rare-edit-content {
+            width: 100%;
+            max-width: 650px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 24px;
+            background: #191919;
+            border: 1px solid #555;
+            border-radius: 12px;
+            color: white;
+        }
+
+        .rare-edit-content h2 {
+            color: #ffd52a;
+        }
+
+        .rare-edit-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 13px;
+        }
+
+        .rare-edit-grid label {
+            display: block;
+            font-size: 14px;
+        }
+
+        .rare-edit-grid input,
+        .rare-edit-grid textarea,
+        .rare-edit-grid select {
+            display: block;
+            box-sizing: border-box;
+            width: 100%;
+            margin-top: 6px;
+            padding: 11px;
+            border: 1px solid #555;
+            border-radius: 6px;
+            background: #101010;
+            color: white;
+        }
+
+        .rare-edit-grid textarea {
+            min-height: 100px;
+        }
+
+        .rare-edit-wide {
+            grid-column: 1 / -1;
+        }
+
+        .rare-edit-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .rare-edit-buttons button {
+            padding: 11px 16px;
+            border: 0;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .rare-save-button {
+            background: #ffd52a;
+            color: #111;
+        }
+
+        .rare-cancel-button {
+            background: #444;
+            color: white;
+        }
+
+        @media(max-width: 520px) {
+            .rare-edit-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .rare-edit-wide {
+                grid-column: auto;
+            }
+        }
+    </style>
 </head>
 
 <body class="admin-page">
 
-    <header class="admin-header">
-        <a href="dashboard.html" class="admin-brand">
-           <img src="logorouge.png" alt="Vesubia">
-            <span>
-                <strong>VESUBIA</strong>
-                <small>CARD STORE · ADMINISTRATION</small>
-            </span>
-        </a>
-
-       <div class="admin-header-actions">
-    <a href="dashboard.html" class="admin-header-link admin-dashboard-button">
-        Retour dashboard
+<header class="admin-header">
+    <a href="dashboard.html" class="admin-brand">
+        <img src="logorouge.png" alt="Vesubia">
+        <span>
+            <strong>VESUBIA</strong>
+            <small>CARD STORE · ADMINISTRATION</small>
+        </span>
     </a>
 
-    <button id="dashboard-logout" class="admin-logout">
-        Déconnexion
-    </button>
-</div>
-    </header>
+    <div class="admin-header-actions">
+        <a href="dashboard.html" class="admin-header-link admin-dashboard-button">
+            Retour dashboard
+        </a>
 
-    <main class="admin-container products-manager">
+        <button id="dashboard-logout" class="admin-logout">
+            Déconnexion
+        </button>
+    </div>
+</header>
 
-        <div class="admin-welcome">
-            <span class="admin-eyebrow">GESTION DU CATALOGUE</span>
-            <h1>Mes produits</h1>
-            <p>Retrouvez ici tous les produits de votre boutique.</p>
-        </div>
+<main class="admin-container products-manager">
+
+    <div class="admin-welcome">
+        <span class="admin-eyebrow">GESTION DU CATALOGUE</span>
+        <h1>Mes publications</h1>
+        <p>Gérez vos produits et vos cartes rares au même endroit.</p>
+    </div>
+
+    <div class="management-tabs">
+        <button type="button" id="tab-products" class="active">
+            Produits
+        </button>
+
+        <button type="button" id="tab-rare">
+            Cartes rares
+        </button>
+    </div>
+
+    <!-- PRODUITS CLASSIQUES -->
+    <section id="products-panel" class="management-panel">
 
         <div class="products-manager-top">
             <p id="products-count">Chargement des produits...</p>
+
             <a href="admin.html" class="publish-button">
                 + Ajouter un produit
             </a>
@@ -56,67 +251,197 @@
 
         <p id="products-message" role="status"></p>
 
-    </main>
+    </section>
 
-    <!-- FENÊTRE DE MODIFICATION -->
-    <div id="edit-modal" class="edit-modal" hidden>
-        <div class="edit-modal-content">
-            <button type="button" id="close-modal" class="close-modal"
-                    aria-label="Fermer">×</button>
+    <!-- CARTES RARES -->
+    <section id="rare-panel" class="management-panel" hidden>
 
-            <span class="admin-eyebrow">MODIFICATION</span>
-            <h2>Modifier le produit</h2>
+        <div class="products-manager-top">
+            <p id="rare-count">Chargement des cartes rares...</p>
 
-            <form id="edit-form">
-                <label for="edit-name">Nom du produit</label>
-                <input type="text" id="edit-name" required>
+            <a href="rare-cards.html" class="publish-button">
+                + Ajouter une carte rare
+            </a>
+        </div>
 
-                <label for="edit-description">Description</label>
-                <textarea id="edit-description" rows="4" required></textarea>
+        <div id="rare-list" class="admin-products-grid"></div>
 
-                <div class="form-row">
-                    <div>
-                        <label for="edit-price">Prix (€)</label>
-                        <input type="number" id="edit-price"
-                               min="0" step="0.01" required>
-                    </div>
+        <p id="rare-message" role="status"></p>
 
-                    <div>
-                        <label for="edit-stock">Stock</label>
-                        <input type="number" id="edit-stock"
-                               min="0" step="1" required>
-                    </div>
+    </section>
+
+</main>
+
+<!-- MODIFICATION PRODUIT -->
+<div id="edit-modal" class="edit-modal" hidden>
+    <div class="edit-modal-content">
+
+        <button type="button" id="close-modal" class="close-modal"
+                aria-label="Fermer">×</button>
+
+        <span class="admin-eyebrow">MODIFICATION</span>
+        <h2>Modifier le produit</h2>
+
+        <form id="edit-form">
+
+            <label for="edit-name">Nom du produit</label>
+            <input type="text" id="edit-name" required>
+
+            <label for="edit-description">Description</label>
+            <textarea id="edit-description" rows="4" required></textarea>
+
+            <div class="form-row">
+                <div>
+                    <label for="edit-price">Prix (€)</label>
+                    <input type="number" id="edit-price"
+                           min="0" step="0.01" required>
                 </div>
 
-                <label for="edit-category">Catégorie</label>
-                <select id="edit-category" required>
-                    <option value="boosters">Boosters</option>
-                    <option value="coffrets">Coffrets</option>
-                    <option value="displays">Displays</option>
-                    <option value="cartes">Cartes à l'unité</option>
-                    <option value="accessoires">Accessoires</option>
-                </select>
+                <div>
+                    <label for="edit-stock">Stock</label>
+                    <input type="number" id="edit-stock"
+                           min="0" step="1" required>
+                </div>
+            </div>
 
-                <label for="edit-image">Nouvelle photo (facultatif)</label>
-                <input type="file" id="edit-image"
-                       accept="image/jpeg,image/png,image/webp">
+            <label for="edit-category">Catégorie</label>
+            <select id="edit-category" required>
+                <option value="boosters">Boosters</option>
+                <option value="coffrets">Coffrets</option>
+                <option value="displays">Displays</option>
+                <option value="cartes">Cartes à l'unité</option>
+                <option value="accessoires">Accessoires</option>
+            </select>
 
-                <label class="featured-option">
-                    <input type="checkbox" id="edit-featured">
-                    <span>
-                        <strong>Afficher à la une</strong>
-                    </span>
+            <label for="edit-image">Nouvelle photo (facultatif)</label>
+            <input type="file" id="edit-image"
+                   accept="image/jpeg,image/png,image/webp">
+
+            <label class="featured-option">
+                <input type="checkbox" id="edit-featured">
+                <span><strong>Afficher à la une</strong></span>
+            </label>
+
+            <button type="submit" id="save-edit-button" class="publish-button">
+                Enregistrer les modifications
+            </button>
+
+            <p id="edit-message" role="status"></p>
+        </form>
+    </div>
+</div>
+
+<!-- MODIFICATION CARTE RARE -->
+<div class="rare-edit-modal" id="rare-edit-modal">
+    <div class="rare-edit-content">
+
+        <h2>Modifier la carte rare</h2>
+
+        <form id="rare-edit-form">
+
+            <div class="rare-edit-grid">
+
+                <label>
+                    Nom de la carte
+                    <input name="name" required>
                 </label>
 
-                <button type="submit" id="save-edit-button"
-                        class="publish-button">
+                <label>
+                    Extension
+                    <input name="card_set">
+                </label>
+
+                <label>
+                    Numéro
+                    <input name="card_number">
+                </label>
+
+                <label>
+                    Langue
+                    <input name="language">
+                </label>
+
+                <label>
+                    Rareté
+                    <input name="rarity">
+                </label>
+
+                <label>
+                    Classement prestige
+                    <input name="tier">
+                </label>
+
+                <label>
+                    Organisme de gradation
+                    <input name="grader">
+                </label>
+
+                <label>
+                    Note obtenue
+                    <input name="grade">
+                </label>
+
+                <label>
+                    Certification
+                    <input name="certification">
+                </label>
+
+                <label>
+                    État de la carte
+                    <select name="condition">
+                        <option value="Mint">Mint</option>
+                        <option value="Near Mint">Near Mint</option>
+                        <option value="Excellent">Excellent</option>
+                        <option value="Good">Good</option>
+                        <option value="Lightly Played">Lightly Played</option>
+                        <option value="Played">Played</option>
+                        <option value="Poor">Poor</option>
+                    </select>
+                </label>
+
+                <label>
+                    Prix (€)
+                    <input name="price" type="number" min="0" step="0.01" required>
+                </label>
+
+                <label>
+                    Stock
+                    <input name="stock" type="number" min="0" step="1" required>
+                </label>
+
+                <label class="rare-edit-wide">
+                    Description
+                    <textarea name="description"></textarea>
+                </label>
+
+                <label class="rare-edit-wide">
+                    Nouvelle photo (facultatif)
+                    <input name="image" type="file"
+                           accept="image/jpeg,image/png,image/webp">
+                </label>
+
+                <label class="rare-edit-wide">
+                    <input name="available" type="checkbox" style="width:auto">
+                    Afficher sur la boutique
+                </label>
+
+            </div>
+
+            <p id="rare-edit-message" role="status"></p>
+
+            <div class="rare-edit-buttons">
+                <button type="submit" class="rare-save-button" id="rare-save-button">
                     Enregistrer les modifications
                 </button>
 
-                <p id="edit-message" role="status"></p>
-            </form>
-        </div>
+                <button type="button" class="rare-cancel-button" id="rare-cancel-button">
+                    Annuler
+                </button>
+            </div>
+
+        </form>
     </div>
+</div>
 
 </body>
 </html>

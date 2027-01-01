@@ -7,13 +7,185 @@
     <link rel="icon" type="image/png" href="logorouge.png">
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="notifications.css">
+
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="supabase.js"></script>
     <script src="dashboard-auth.js" defer></script>
-    <link rel="stylesheet" href="notifications.css">
+
+    <style>
+        .rare-management {
+            margin-top: 25px;
+        }
+
+        .rare-management-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+            gap: 18px;
+        }
+
+        .rare-management-card {
+            background: #171719;
+            border: 1px solid #393939;
+            border-radius: 10px;
+            padding: 14px;
+            color: white;
+        }
+
+        .rare-management-card img {
+            width: 100%;
+            height: 190px;
+            object-fit: contain;
+            background: #101010;
+            border-radius: 7px;
+        }
+
+        .rare-management-card h3 {
+            margin: 12px 0 7px;
+        }
+
+        .rare-management-card p {
+            margin: 5px 0;
+            overflow-wrap: anywhere;
+        }
+
+        .rare-management-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 14px;
+        }
+
+        .rare-management-actions button {
+            padding: 9px 12px;
+            border-radius: 6px;
+            border: 1px solid #555;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .rare-edit-button {
+            background: #ffd52a;
+            color: #111;
+        }
+
+        .rare-hide-button {
+            background: #292929;
+            color: white;
+        }
+
+        .rare-delete-button {
+            background: #a51f2b;
+            color: white;
+        }
+
+        .rare-edit-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 99999;
+            background: rgba(0,0,0,.85);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+        }
+
+        .rare-edit-modal.open {
+            display: flex;
+        }
+
+        .rare-edit-content {
+            width: 100%;
+            max-width: 650px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 24px;
+            background: #191919;
+            border: 1px solid #555;
+            border-radius: 12px;
+            color: white;
+        }
+
+        .rare-edit-content h2 {
+            color: #ffd52a;
+            margin-top: 0;
+        }
+
+        .rare-edit-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 13px;
+        }
+
+        .rare-edit-grid label {
+            display: block;
+            font-size: 14px;
+        }
+
+        .rare-edit-grid input,
+        .rare-edit-grid select,
+        .rare-edit-grid textarea {
+            display: block;
+            width: 100%;
+            box-sizing: border-box;
+            margin-top: 6px;
+            padding: 11px;
+            border: 1px solid #555;
+            border-radius: 6px;
+            background: #101010;
+            color: white;
+        }
+
+        .rare-edit-grid textarea {
+            min-height: 100px;
+        }
+
+        .rare-edit-wide {
+            grid-column: 1 / -1;
+        }
+
+        .rare-edit-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .rare-edit-buttons button {
+            padding: 11px 16px;
+            border: 0;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .rare-save-button {
+            background: #ffd52a;
+            color: #111;
+        }
+
+        .rare-cancel-button {
+            background: #444;
+            color: white;
+        }
+
+        #rare-management-message {
+            margin: 15px 0;
+        }
+
+        @media(max-width: 520px) {
+            .rare-edit-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .rare-edit-wide {
+                grid-column: auto;
+            }
+        }
+    </style>
 </head>
+
 <body class="admin-page">
-    
 
 <header class="admin-header">
     <a href="../index.html" class="admin-brand">
@@ -26,7 +198,6 @@
 
     <div class="admin-header-actions">
 
-        <!-- NOTIFICATIONS -->
         <div class="notification-wrapper">
             <button type="button" id="notification-bell" aria-label="Notifications">
                 <span class="notification-bell-icon">🔔</span>
@@ -55,104 +226,642 @@
     </div>
 </header>
 
-    <main class="admin-container">
-        <section class="admin-welcome">
-            <span class="admin-eyebrow">ESPACE PROFESSIONNEL</span>
-            <h1>Tableau de bord</h1>
-            <p>Gérez votre boutique et vos nouveautés en toute simplicité.</p>
-        </section>
+<main class="admin-container">
 
-        <section class="admin-stats">
-            <button type="button" class="admin-stat stat-clickable" data-filter="all">
-                <span>Produits</span>
-                <strong id="stat-products">—</strong>
-                <small>Voir tout le catalogue</small>
-            </button>
-            <button type="button" class="admin-stat stat-clickable" data-filter="featured">
-                <span>À la une</span>
-                <strong id="stat-featured">—</strong>
-                <small>Voir les produits mis en avant</small>
-            </button>
-            <button type="button" class="admin-stat stat-clickable" data-filter="low-stock">
-                <span>Stock faible</span>
-                <strong id="stat-low-stock">—</strong>
-                <small>Voir les produits à surveiller</small>
-            </button>
-        </section>
+    <section class="admin-welcome">
+        <span class="admin-eyebrow">ESPACE PROFESSIONNEL</span>
+        <h1>Tableau de bord</h1>
+        <p>Gérez votre boutique et vos nouveautés en toute simplicité.</p>
+    </section>
 
-        <!-- CALENDRIER -->
-<section class="admin-section">
-    <div class="admin-section-heading">
-        <div>
-            <span class="admin-eyebrow">ORGANISATION</span>
-            <h2>Rendez-vous</h2>
+    <section class="admin-stats">
+        <button type="button" class="admin-stat stat-clickable" data-filter="all">
+            <span>Produits</span>
+            <strong id="stat-products">—</strong>
+            <small>Voir tout le catalogue</small>
+        </button>
+
+        <button type="button" class="admin-stat stat-clickable" data-filter="featured">
+            <span>À la une</span>
+            <strong id="stat-featured">—</strong>
+            <small>Voir les produits mis en avant</small>
+        </button>
+
+        <button type="button" class="admin-stat stat-clickable" data-filter="low-stock">
+            <span>Stock faible</span>
+            <strong id="stat-low-stock">—</strong>
+            <small>Voir les produits à surveiller</small>
+        </button>
+    </section>
+
+    <section class="admin-section">
+        <div class="admin-section-heading">
+            <div>
+                <span class="admin-eyebrow">ORGANISATION</span>
+                <h2>Rendez-vous</h2>
+            </div>
         </div>
-    </div>
 
-    <div class="admin-actions">
-        <a href="calendrier.html" class="admin-action-card">
-            <span class="admin-action-icon">▦</span>
-            <strong>Calendrier des rendez-vous</strong>
-            <small>Consulter, planifier et gérer les rendez-vous</small>
-        </a>
-    </div>
-</section>
-
-        <section id="dashboard-product-list" class="admin-section" hidden>
-            <div class="admin-section-heading">
-                <div>
-                    <span class="admin-eyebrow">GESTION DU STOCK</span>
-                    <h2 id="dashboard-list-title">Produits</h2>
-                </div>
-                <button type="button" id="close-product-list">Fermer ✕</button>
-            </div>
-            <div id="dashboard-products-content"></div>
-        </section>
-
-        <section class="admin-section">
-            <div class="admin-section-heading">
-                <div>
-                    <span class="admin-eyebrow">CATALOGUE</span>
-                    <h2>Gestion des produits</h2>
-                </div>
-            </div>
-            <div class="admin-actions">
-                <a href="admin.html" class="admin-action-card">
-                    <span class="admin-action-icon">＋</span>
-                    <strong>Ajouter un produit</strong>
-                    <small>Photo, description, prix et stock</small>
-                </a>
-                
-                <a href="products.html" class="admin-action-card">
-                    <span class="admin-action-icon">✎</span>
-                    <strong>Gérer les produits</strong>
-                    <small>Modifier ou supprimer les produits de la boutique</small>
-                </a>
-            </div>
-        </section>
-
-    
-        <!-- COLLECTION PRESTIGE -->
-<section class="admin-section">
-    <div class="admin-section-heading">
-        <div>
-            <span class="admin-eyebrow">COLLECTION PRESTIGE</span>
-            <h2>Cartes rares</h2>
+        <div class="admin-actions">
+            <a href="calendrier.html" class="admin-action-card">
+                <span class="admin-action-icon">▦</span>
+                <strong>Calendrier des rendez-vous</strong>
+                <small>Consulter, planifier et gérer les rendez-vous</small>
+            </a>
         </div>
+    </section>
+
+    <section id="dashboard-product-list" class="admin-section" hidden>
+        <div class="admin-section-heading">
+            <div>
+                <span class="admin-eyebrow">GESTION DU STOCK</span>
+                <h2 id="dashboard-list-title">Produits</h2>
+            </div>
+            <button type="button" id="close-product-list">Fermer ✕</button>
+        </div>
+
+        <div id="dashboard-products-content"></div>
+    </section>
+
+    <section class="admin-section">
+        <div class="admin-section-heading">
+            <div>
+                <span class="admin-eyebrow">CATALOGUE</span>
+                <h2>Gestion des produits</h2>
+            </div>
+        </div>
+
+        <div class="admin-actions">
+            <a href="admin.html" class="admin-action-card">
+                <span class="admin-action-icon">＋</span>
+                <strong>Ajouter un produit</strong>
+                <small>Photo, description, prix et stock</small>
+            </a>
+
+            <a href="products.html" class="admin-action-card">
+                <span class="admin-action-icon">✎</span>
+                <strong>Gérer les produits</strong>
+                <small>Modifier ou supprimer les produits de la boutique</small>
+            </a>
+        </div>
+    </section>
+
+    <section class="admin-section">
+        <div class="admin-section-heading">
+            <div>
+                <span class="admin-eyebrow">COLLECTION PRESTIGE</span>
+                <h2>Cartes rares</h2>
+            </div>
+        </div>
+
+        <div class="admin-actions">
+            <a href="rare-cards.html" class="admin-action-card">
+                <span class="admin-action-icon">✧</span>
+                <strong>Ajouter une carte rare</strong>
+                <small>Photo, gradation, prix et classement prestige</small>
+            </a>
+        </div>
+    </section>
+
+    <!-- GESTION DES CARTES RARES -->
+    <section class="admin-section rare-management" id="rare-management">
+        <div class="admin-section-heading">
+            <div>
+                <span class="admin-eyebrow">COLLECTION PRESTIGE</span>
+                <h2>Gérer les cartes rares</h2>
+            </div>
+
+            <button type="button" id="rare-refresh-button">
+                Actualiser
+            </button>
+        </div>
+
+        <p id="rare-management-message" role="status">
+            Chargement des cartes rares...
+        </p>
+
+        <div id="rare-management-list" class="rare-management-list"></div>
+    </section>
+
+</main>
+
+<!-- FENÊTRE DE MODIFICATION -->
+<div class="rare-edit-modal" id="rare-edit-modal">
+    <div class="rare-edit-content">
+        <h2>Modifier la carte rare</h2>
+
+        <form id="rare-edit-form">
+            <div class="rare-edit-grid">
+
+                <label>
+                    Nom de la carte
+                    <input name="name" required>
+                </label>
+
+                <label>
+                    Extension
+                    <input name="card_set">
+                </label>
+
+                <label>
+                    Numéro
+                    <input name="card_number">
+                </label>
+
+                <label>
+                    Langue
+                    <select name="language">
+                        <option value="Français">Français</option>
+                        <option value="Japonais">Japonais</option>
+                        <option value="Anglais">Anglais</option>
+                        <option value="Autre">Autre</option>
+                    </select>
+                </label>
+
+                <label>
+                    Rareté
+                    <input name="rarity">
+                </label>
+
+                <label>
+                    Classement prestige
+                    <select name="tier">
+                        <option value="">Aucun classement</option>
+                        <option value="bronze">Bronze</option>
+                        <option value="gold">Gold</option>
+                        <option value="diamond">Diamant</option>
+                    </select>
+                </label>
+
+                <label>
+                    Organisme de gradation
+                    <select name="grader">
+                        <option value="Non gradée">Non gradée</option>
+                        <option value="PSA">PSA</option>
+                        <option value="PCA">PCA</option>
+                        <option value="CGC">CGC</option>
+                        <option value="Beckett">Beckett (BGS)</option>
+                        <option value="Autre">Autre</option>
+                    </select>
+                </label>
+
+                <label>
+                    Note obtenue
+                    <input name="grade">
+                </label>
+
+                <label>
+                    Certification
+                    <input name="certification">
+                </label>
+
+                <label>
+                    État de la carte
+                    <select name="condition">
+                        <option value="Mint">Mint</option>
+                        <option value="Near Mint">Near Mint</option>
+                        <option value="Excellent">Excellent</option>
+                        <option value="Good">Good</option>
+                        <option value="Lightly Played">Lightly Played</option>
+                        <option value="Played">Played</option>
+                        <option value="Poor">Poor</option>
+                    </select>
+                </label>
+
+                <label>
+                    Prix (€)
+                    <input name="price" type="number" min="0" step="0.01" required>
+                </label>
+
+                <label>
+                    Stock
+                    <input name="stock" type="number" min="0" step="1" required>
+                </label>
+
+                <label class="rare-edit-wide">
+                    Description
+                    <textarea name="description"></textarea>
+                </label>
+
+                <label class="rare-edit-wide">
+                    Nouvelle photo (facultatif)
+                    <input name="image" type="file" accept="image/jpeg,image/png,image/webp">
+                </label>
+
+                <label class="rare-edit-wide">
+                    <input name="available" type="checkbox" style="width:auto">
+                    Afficher sur la boutique
+                </label>
+
+            </div>
+
+            <p id="rare-edit-message" role="status"></p>
+
+            <div class="rare-edit-buttons">
+                <button type="submit" class="rare-save-button" id="rare-save-button">
+                    Enregistrer les modifications
+                </button>
+
+                <button type="button" class="rare-cancel-button" id="rare-cancel-button">
+                    Annuler
+                </button>
+            </div>
+        </form>
     </div>
+</div>
 
-    <div class="admin-actions">
-        <a href="rare-cards.html" class="admin-action-card">
-            <span class="admin-action-icon">✧</span>
-            <strong>Ajouter une carte rare</strong>
-            <small>Photo, gradation, prix et classement prestige</small>
-        </a>
-    </div>
-</section>
+<script src="notifications.js"></script>
 
-        
-    </main>
+<script>
+(() => {
+    "use strict";
 
-    <script src="notifications.js"></script>
+    const $ = id => document.getElementById(id);
+
+    let rareCards = [];
+    let selectedRareCard = null;
+    let currentUser = null;
+
+    const list = $("rare-management-list");
+    const status = $("rare-management-message");
+    const modal = $("rare-edit-modal");
+    const form = $("rare-edit-form");
+
+    function setStatus(message, error = false) {
+        status.textContent = message;
+        status.style.color = error ? "#ff7777" : "";
+    }
+
+    function getImagePath(url) {
+        if (!url) return null;
+
+        const marker = "/storage/v1/object/public/rare-card-images/";
+        const index = url.indexOf(marker);
+
+        if (index === -1) return null;
+
+        const path = url.substring(index + marker.length).split("?")[0];
+
+        try {
+            return decodeURIComponent(path);
+        } catch {
+            return path;
+        }
+    }
+
+    async function verifyAdmin() {
+        const { data, error } = await supabaseClient.auth.getSession();
+
+        if (error || !data.session) {
+            throw new Error("Session administrateur introuvable.");
+        }
+
+        currentUser = data.session.user;
+
+        const { data: admin, error: adminError } = await supabaseClient
+            .from("admin_users")
+            .select("user_id")
+            .eq("user_id", currentUser.id)
+            .maybeSingle();
+
+        if (adminError) throw adminError;
+
+        if (!admin) {
+            throw new Error("Accès administrateur refusé.");
+        }
+    }
+
+    async function loadRareCards() {
+        list.replaceChildren();
+        setStatus("Chargement des cartes rares...");
+
+        const { data, error } = await supabaseClient
+            .from("rare_cards")
+            .select("*")
+            .order("id", { ascending: false });
+
+        if (error) {
+            console.error(error);
+            setStatus("Erreur : " + error.message, true);
+            return;
+        }
+
+        rareCards = data || [];
+
+        if (!rareCards.length) {
+            setStatus("Aucune carte rare enregistrée.");
+            return;
+        }
+
+        setStatus(rareCards.length + " carte(s) rare(s) trouvée(s).");
+
+        rareCards.forEach(card => {
+            const article = document.createElement("article");
+            article.className = "rare-management-card";
+
+            if (card.image_url) {
+                const img = document.createElement("img");
+                img.src = card.image_url;
+                img.alt = card.name || "Carte rare";
+                article.appendChild(img);
+            }
+
+            const title = document.createElement("h3");
+            title.textContent = card.name || "Carte sans nom";
+
+            const extension = document.createElement("p");
+            extension.textContent = card.card_set || "Extension non précisée";
+
+            const price = document.createElement("p");
+            price.textContent = Number(card.price || 0).toLocaleString("fr-FR", {
+                style: "currency",
+                currency: "EUR"
+            });
+
+            const stock = document.createElement("p");
+            stock.textContent = "Stock : " + (card.stock ?? 0);
+
+            const visibility = document.createElement("p");
+            visibility.textContent = card.available === false
+                ? "Masquée de la boutique"
+                : "Visible dans la boutique";
+
+            const actions = document.createElement("div");
+            actions.className = "rare-management-actions";
+
+            const edit = document.createElement("button");
+            edit.type = "button";
+            edit.className = "rare-edit-button";
+            edit.textContent = "Modifier";
+            edit.addEventListener("click", () => openEdit(card));
+
+            const hide = document.createElement("button");
+            hide.type = "button";
+            hide.className = "rare-hide-button";
+            hide.textContent = card.available === false
+                ? "Remettre en boutique"
+                : "Masquer";
+
+            hide.addEventListener("click", () => toggleVisibility(card));
+
+            const remove = document.createElement("button");
+            remove.type = "button";
+            remove.className = "rare-delete-button";
+            remove.textContent = "Supprimer";
+            remove.addEventListener("click", () => deleteCard(card, remove));
+
+            actions.append(edit, hide, remove);
+            article.append(title, extension, price, stock, visibility, actions);
+
+            if (card.image_url) {
+                article.insertBefore(article.querySelector("img"), title);
+            }
+
+            list.appendChild(article);
+        });
+    }
+
+    function openEdit(card) {
+        selectedRareCard = card;
+
+        const fields = form.elements;
+
+        [
+            "name", "card_set", "card_number", "language",
+            "rarity", "tier", "grader", "grade",
+            "certification", "condition", "price",
+            "stock", "description"
+        ].forEach(key => {
+            if (fields.namedItem(key)) {
+                fields.namedItem(key).value = card[key] ?? "";
+            }
+        });
+
+        fields.namedItem("available").checked = card.available !== false;
+        fields.namedItem("image").value = "";
+
+        $("rare-edit-message").textContent = "";
+        modal.classList.add("open");
+    }
+
+    function closeEdit() {
+        modal.classList.remove("open");
+        selectedRareCard = null;
+        form.reset();
+    }
+
+    async function saveEdit(event) {
+        event.preventDefault();
+
+        if (!selectedRareCard) return;
+
+        const button = $("rare-save-button");
+        const message = $("rare-edit-message");
+        const fields = form.elements;
+        const image = fields.namedItem("image").files[0];
+
+        const price = Number(fields.namedItem("price").value);
+        const stock = Number(fields.namedItem("stock").value);
+
+        if (!Number.isFinite(price) || price < 0 ||
+            !Number.isInteger(stock) || stock < 0) {
+            message.textContent = "Vérifie le prix et le stock.";
+            return;
+        }
+
+        if (image && (
+            !["image/jpeg", "image/png", "image/webp"].includes(image.type) ||
+            image.size > 5 * 1024 * 1024
+        )) {
+            message.textContent = "Image invalide : JPG, PNG ou WEBP, 5 Mo maximum.";
+            return;
+        }
+
+        button.disabled = true;
+        button.textContent = "Enregistrement...";
+
+        let uploadedPath = null;
+
+        try {
+            const payload = {
+                name: fields.namedItem("name").value.trim(),
+                card_set: fields.namedItem("card_set").value.trim() || null,
+                card_number: fields.namedItem("card_number").value.trim() || null,
+                language: fields.namedItem("language").value,
+                rarity: fields.namedItem("rarity").value.trim() || null,
+                tier: fields.namedItem("tier").value || null,
+                grader: fields.namedItem("grader").value,
+                grade: fields.namedItem("grade").value.trim() || null,
+                certification: fields.namedItem("certification").value.trim() || null,
+                condition: fields.namedItem("condition").value,
+                price,
+                stock,
+                description: fields.namedItem("description").value.trim() || null,
+                available: fields.namedItem("available").checked
+            };
+
+            if (!payload.name) {
+                throw new Error("Le nom de la carte est obligatoire.");
+            }
+
+            if (image) {
+                const extension = image.type === "image/jpeg" ? "jpg" :
+                    image.type === "image/png" ? "png" : "webp";
+
+                uploadedPath = currentUser.id + "/" +
+                    crypto.randomUUID() + "." + extension;
+
+                const { error: uploadError } = await supabaseClient.storage
+                    .from("rare-card-images")
+                    .upload(uploadedPath, image, {
+                        contentType: image.type,
+                        upsert: false
+                    });
+
+                if (uploadError) throw uploadError;
+
+                const { data: publicData } = supabaseClient.storage
+                    .from("rare-card-images")
+                    .getPublicUrl(uploadedPath);
+
+                payload.image_url = publicData.publicUrl;
+            }
+
+            const { data: updated, error } = await supabaseClient
+                .from("rare_cards")
+                .update(payload)
+                .eq("id", selectedRareCard.id)
+                .select("id");
+
+            if (error) throw error;
+
+            if (!updated || !updated.length) {
+                throw new Error("Aucune modification enregistrée. Vérifie les droits Supabase.");
+            }
+
+            if (image) {
+                const oldPath = getImagePath(selectedRareCard.image_url);
+
+                if (oldPath) {
+                    const { error: removeError } = await supabaseClient.storage
+                        .from("rare-card-images")
+                        .remove([oldPath]);
+
+                    if (removeError) {
+                        console.warn("Ancienne photo non supprimée :", removeError);
+                    }
+                }
+            }
+
+            closeEdit();
+            setStatus("Carte rare modifiée avec succès.");
+            await loadRareCards();
+
+        } catch (error) {
+            console.error(error);
+
+            if (uploadedPath) {
+                await supabaseClient.storage
+                    .from("rare-card-images")
+                    .remove([uploadedPath]);
+            }
+
+            message.textContent = "Erreur : " + error.message;
+
+        } finally {
+            button.disabled = false;
+            button.textContent = "Enregistrer les modifications";
+        }
+    }
+
+    async function toggleVisibility(card) {
+        const newValue = card.available === false;
+
+        if (!confirm(
+            newValue
+                ? "Remettre cette carte dans la boutique ?"
+                : "Masquer cette carte de la boutique ?"
+        )) return;
+
+        const { error } = await supabaseClient
+            .from("rare_cards")
+            .update({ available: newValue })
+            .eq("id", card.id);
+
+        if (error) {
+            alert("Erreur : " + error.message);
+            return;
+        }
+
+        await loadRareCards();
+    }
+
+    async function deleteCard(card, button) {
+        if (!confirm(
+            "Supprimer définitivement « " + card.name +
+            " » ?\n\nCette action est irréversible."
+        )) return;
+
+        button.disabled = true;
+
+        try {
+            const { data: deleted, error } = await supabaseClient
+                .from("rare_cards")
+                .delete()
+                .eq("id", card.id)
+                .select("id");
+
+            if (error) throw error;
+
+            if (!deleted || !deleted.length) {
+                throw new Error("Aucune carte supprimée. Vérifie les droits Supabase.");
+            }
+
+            const imagePath = getImagePath(card.image_url);
+
+            if (imagePath) {
+                const { error: imageError } = await supabaseClient.storage
+                    .from("rare-card-images")
+                    .remove([imagePath]);
+
+                if (imageError) {
+                    console.warn("La carte est supprimée mais sa photo reste stockée :", imageError);
+                }
+            }
+
+            setStatus("Carte rare supprimée.");
+            await loadRareCards();
+
+        } catch (error) {
+            alert("Impossible de supprimer la carte : " + error.message);
+            button.disabled = false;
+        }
+    }
+
+    $("rare-refresh-button").addEventListener("click", loadRareCards);
+    $("rare-cancel-button").addEventListener("click", closeEdit);
+    form.addEventListener("submit", saveEdit);
+
+    modal.addEventListener("click", event => {
+        if (event.target === modal) closeEdit();
+    });
+
+    document.addEventListener("DOMContentLoaded", async () => {
+        try {
+            if (typeof supabaseClient === "undefined" || !supabaseClient) {
+                throw new Error("Connexion Supabase introuvable.");
+            }
+
+            await verifyAdmin();
+            await loadRareCards();
+
+        } catch (error) {
+            console.error(error);
+            setStatus("Erreur : " + error.message, true);
+        }
+    });
+})();
+</script>
+
 </body>
 </html>
